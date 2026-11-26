@@ -1,36 +1,43 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { useCursor } from '../context/CursorContext';
 
 export default function CustomCursor() {
   const { cursorVariant } = useCursor();
   const isHovering = cursorVariant === 'hover' || cursorVariant === 'text';
   const [isVisible, setIsVisible] = useState(false);
-
-  const mouseX = useMotionValue(-100);
-  const mouseY = useMotionValue(-100);
-
-  const springConfig = { stiffness: 800, damping: 35, mass: 0.3 };
-  const cursorX = useSpring(mouseX, springConfig);
-  const cursorY = useSpring(mouseY, springConfig);
+  const dotRef = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia('(hover: none)').matches) {
+    if (
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       return;
     }
 
+    let rafId = 0;
+    let nextX = -100;
+    let nextY = -100;
+
     const updateMousePosition = (e) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      nextX = e.clientX;
+      nextY = e.clientY;
+      setIsVisible(true);
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        if (dotRef.current) {
+          dotRef.current.style.transform = `translate3d(${nextX}px, ${nextY}px, 0) translate(-50%, -50%)`;
+        }
+      });
     };
 
     const handleMouseLeave = () => setIsVisible(false);
     const handleMouseEnter = () => setIsVisible(true);
 
-    window.addEventListener('mousemove', updateMousePosition);
+    window.addEventListener('mousemove', updateMousePosition, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
 
@@ -38,32 +45,27 @@ export default function CustomCursor() {
       window.removeEventListener('mousemove', updateMousePosition);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
+      if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [mouseX, mouseY, isVisible]);
+  }, []);
 
   return (
-    <motion.div
-      className="pointer-events-none fixed inset-0 z-[9999] hidden mix-blend-difference [@media(hover:hover)]:block"
+    <div
+      className="pointer-events-none fixed inset-0 z-[9999] hidden mix-blend-difference transition-opacity duration-200 [@media(hover:hover)]:block"
       style={{ opacity: isVisible ? 1 : 0 }}
-      animate={{ opacity: isVisible ? 1 : 0 }}
-      transition={{ duration: 0.3 }}
+      aria-hidden="true"
     >
-      <motion.div
-        className="absolute left-0 top-0 flex items-center justify-center rounded-full bg-white"
+      <div
+        ref={dotRef}
+        className="absolute left-0 top-0 rounded-full bg-white transition-[width,height,opacity,filter] duration-150 ease-out"
         style={{
-          x: cursorX,
-          y: cursorY,
-          translateX: '-50%',
-          translateY: '-50%',
-        }}
-        animate={{
-          width: isHovering ? 60 : 16,
-          height: isHovering ? 60 : 16,
+          transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)',
+          width: isHovering ? 56 : 14,
+          height: isHovering ? 56 : 14,
           filter: isHovering ? 'blur(4px)' : 'blur(0px)',
           opacity: isHovering ? 0.8 : 1,
         }}
-        transition={{ type: 'spring', stiffness: 500, damping: 28, mass: 0.5 }}
       />
-    </motion.div>
+    </div>
   );
 }

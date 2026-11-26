@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import { ThemeProvider } from '@/providers/ThemeProvider';
+import ErrorBoundary from '@/components/ErrorBoundary';
+import CommandPalette from '@/components/CommandPalette';
+import projectsData from '@/data/projects.json';
 import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-inter',
   display: 'swap',
 });
@@ -16,23 +20,74 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000')
+).replace(/\/+$/, '');
+
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('theme');var r;if(s==='editorial'||s==='midnight'||s==='nordic'||s==='ember'){r=s;}else if(s==='system'){r=window.matchMedia('(prefers-color-scheme: dark)').matches?'midnight':'editorial';}else{r='editorial';}document.documentElement.setAttribute('data-theme',r);document.documentElement.style.colorScheme=(r==='midnight'||r==='ember')?'dark':'light';}catch(e){}})();`;
+
+const PERSON_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Amrit Prasad Panda',
+  url: SITE_URL,
+  jobTitle: 'Frontend Engineer & Full-Stack Web Developer',
+  sameAs: ['https://github.com/Amrit-droid-og'],
+  knowsAbout: [
+    'React',
+    'TypeScript',
+    'Three.js',
+    'WebGL',
+    'Firebase',
+    'Node.js',
+    'JavaScript',
+    'Tailwind CSS',
+  ],
+};
+
 export const metadata: Metadata = {
-  title: 'Amrit — Tech Enthusiast · Web Developer · Content Creator',
+  title: 'Amrit Prasad Panda — Creative Technologist & Full-Stack Developer',
   description:
-    "Amrit's personal portfolio — an ambitious builder who thrives on open-source, mastering tools, and building in public. Explore projects like ShikshaMitra, QuickDraft.ui, and ZertOS.",
+    'Portfolio of Amrit Prasad Panda — Creative Technologist and Full-Stack Developer focused on WebGL 3D graphics, voxel engines, real-time Firebase systems, and open-source tools.',
   icons: {
     icon: '/favicon.svg',
   },
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
-    title: 'Amrit — Portfolio',
-    description: 'Tech Enthusiast · Web Developer · Content Creator',
     type: 'website',
+    url: SITE_URL,
+    siteName: 'Amrit Prasad Panda',
+    title: 'Amrit Prasad Panda — Portfolio',
+    description: 'Creative Technologist & Full-Stack Developer',
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'Amrit Prasad Panda — Creative Technologist & Full-Stack Developer',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Amrit Prasad Panda — Portfolio',
+    description: 'Creative Technologist & Full-Stack Developer',
+    images: [`${SITE_URL}/og-image.png`],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: '#FAF8F5',
 };
+
+const TECH_FILTERS = Array.from(
+  new Set(projectsData.flatMap((p) => p.techStack))
+);
 
 export default function RootLayout({
   children,
@@ -40,8 +95,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
+      </head>
+      <body>
+        <ThemeProvider>
+          <ErrorBoundary>
+            {children}
+            <CommandPalette techFilters={TECH_FILTERS} />
+          </ErrorBoundary>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

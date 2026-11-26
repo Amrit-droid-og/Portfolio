@@ -1,0 +1,114 @@
+[
+  {
+    "id": "blockcraft",
+    "title": "BlockCraft",
+    "tagline": "High-Performance WebGL 3D Voxel Sandbox & Minecraft Clone",
+    "description": "Lightweight browser-based 3D voxel sandbox engine built with Three.js and modern JavaScript. Executes real-time chunk meshing, AABB physics, procedural texture synthesis, and multithreaded terrain computation at 60 FPS.",
+    "features": [
+      "Multi-octave simplex/Perlin noise terrain & 3D cave networks",
+      "16×16×256 chunk sections with face culling (>80% vertex reduction)",
+      "Off-thread Web Workers for terrain generation & 20 TPS fixed-step physics loop",
+      "Voxel AABB collision, DDA raycast interaction & 10-stage procedural crack animations"
+    ],
+    "techStack": ["Three.js", "WebGL", "Web Workers", "Vite"],
+    "liveUrl": "",
+    "githubUrl": "https://github.com/Amrit-droid-og/BlockCraft",
+    "status": "live",
+    "images": {
+      "cover": "/projects/blockcraft/cover.webp",
+      "gallery": [
+        "/projects/blockcraft/gallery-1.webp",
+        "/projects/blockcraft/gallery-2.webp"
+      ]
+    }
+  },
+  {
+    "id": "linkdrop",
+    "title": "LinkDrop.io",
+    "tagline": "Collaborative Event & Group Planning Platform",
+    "description": "Single-link event cards (\"Drops\") combining automated expense splitting, live collaborative itineraries, guest lists & RSVPs, group polls, and markdown notes — all synced in real time via Firebase Firestore.",
+    "features": [
+      "Instant bill splitting with minimal transaction debt graphs",
+      "Real-time itinerary timelines, RSVPs with dietary preferences & group consensus polls",
+      "Offline-first localStorage caching & zero account-wall architecture",
+      "5 built-in themes with system dark-mode detection"
+    ],
+    "techStack": ["React 18", "Firebase Firestore", "Firebase Hosting", "Tailwind CSS", "Vite 5"],
+    "liveUrl": "https://linkdrop.web.app",
+    "githubUrl": "https://github.com/Amrit-droid-og/LinkDrop",
+    "status": "live",
+    "images": {
+      "cover": "/projects/linkdrop/cover.webp",
+      "gallery": [
+        "/projects/linkdrop/gallery-1.webp",
+        "/projects/linkdrop/gallery-2.webp"
+      ]
+    }
+  },
+  {
+    "id": "trust-browser",
+    "title": "Trust-Browser",
+    "tagline": "Privacy-First Open-Source Chromium Browser",
+    "description": "Open-source Chromium-based desktop browser built for privacy. Blocks trackers, removes telemetry, and puts you in full control of your data.",
+    "features": [
+      "Full-text search for visited pages & automatic reader view",
+      "Ad & tracker blocking, dark theme & userscript support",
+      "Tasks (tab groups), bookmark tagging & password manager integration",
+      "Open-source under Apache License 2.0"
+    ],
+    "techStack": ["Electron", "Chromium", "JavaScript", "Node.js"],
+    "liveUrl": "",
+    "githubUrl": "https://github.com/Amrit-droid-og/Trust-Browser",
+    "status": "live",
+    "images": {
+      "cover": "/projects/trust-browser/cover.webp",
+      "gallery": [
+        "/projects/trust-browser/gallery-1.webp",
+        "/projects/trust-browser/gallery-2.webp"
+      ]
+    }
+  },
+  {
+    "id": "crammer-quest",
+    "title": "Crammer Quest",
+    "tagline": "Gamified CBSE Study Platform & AI Knowledge Battles",
+    "description": "Gamified CBSE study application featuring custom AI-generated study quests, multiplayer Boss Raids, interactive Feynman-technique chat, and a micro-learning quiz feed.",
+    "features": [
+      "Custom AI-generated study quests tailored to CBSE learning",
+      "Multiplayer Boss Raids for collaborative quiz battles",
+      "Interactive Feynman-technique chat & micro-learning quiz feed"
+    ],
+    "techStack": ["React", "Vite", "JavaScript", "Firebase (Functions)"],
+    "liveUrl": "",
+    "githubUrl": "https://github.com/Amrit-droid-og/CramAQuest",
+    "status": "beta",
+    "images": {
+      "cover": "/projects/crammer-quest/cover.webp",
+      "gallery": [
+        "/projects/crammer-quest/gallery-1.webp",
+        "/projects/crammer-quest/gallery-2.webp"
+      ]
+    }
+  },
+  {
+    "id": "civiclens",
+    "title": "CivicLens",
+    "tagline": "Municipal Incident Reporting & Spatial Deduplication Pipeline",
+    "description": "Python pipeline for municipal incident reporting with DBSCAN-based spatial deduplication and urgency triage.",
+    "features": [
+      "DBSCAN-based spatial deduplication for nearby municipal incident reports",
+      "Automated urgency triage pipeline"
+    ],
+    "techStack": ["Python"],
+    "liveUrl": "",
+    "githubUrl": "https://github.com/Amrit-droid-og/CivicLens",
+    "status": "live",
+    "images": {
+      "cover": "/projects/civiclens/cover.webp",
+      "gallery": [
+        "/projects/civiclens/gallery-1.webp",
+        "/projects/civiclens/gallery-2.webp"
+      ]
+    }
+  }
+]

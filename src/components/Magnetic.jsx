@@ -1,38 +1,35 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
 
-export default function Magnetic({ children, strength = 0.3, className = '' }) {
+export default function Magnetic({ children, strength = 0.25, className = '' }) {
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    const xTo = gsap.quickTo(el, 'x', {
-      duration: 0.4,
-      ease: 'elastic.out(1, 0.3)',
-    });
-    const yTo = gsap.quickTo(el, 'y', {
-      duration: 0.4,
-      ease: 'elastic.out(1, 0.3)',
-    });
+    if (
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
 
     const handleMove = (e) => {
       const rect = el.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
-      xTo((e.clientX - cx) * strength);
-      yTo((e.clientY - cy) * strength);
+      el.style.setProperty('--mx', `${((e.clientX - cx) * strength).toFixed(2)}px`);
+      el.style.setProperty('--my', `${((e.clientY - cy) * strength).toFixed(2)}px`);
     };
 
     const handleLeave = () => {
-      xTo(0);
-      yTo(0);
+      el.style.setProperty('--mx', '0px');
+      el.style.setProperty('--my', '0px');
     };
 
-    el.addEventListener('mousemove', handleMove);
+    el.addEventListener('mousemove', handleMove, { passive: true });
     el.addEventListener('mouseleave', handleLeave);
 
     return () => {
@@ -42,7 +39,7 @@ export default function Magnetic({ children, strength = 0.3, className = '' }) {
   }, [strength]);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={`magnetic-wrap ${className}`}>
       {children}
     </div>
   );

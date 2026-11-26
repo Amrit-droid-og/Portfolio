@@ -1,86 +1,65 @@
-'use client';
+import dynamic from 'next/dynamic';
+import type { ComponentType } from 'react';
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Lenis from 'lenis';
-
+import ClientDecor from './ClientDecor';
 import Navbar from './Navbar';
 import Hero from '../sections/Hero';
-import About from '../sections/About';
-import Arsenal from '../sections/Arsenal';
-import Projects from '../sections/Projects';
-import CreatorZone from '../sections/CreatorZone';
-import Contact from '../sections/Contact';
 
 import { CursorProvider } from '../context/CursorContext';
-import CustomCursor from './CustomCursor';
-import AuraBackground from './AuraBackground';
-import Preloader from './Preloader';
+
+function SectionSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="min-h-[36rem] border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-24"
+    >
+      <div className="mx-auto max-w-7xl px-6 md:px-12">
+        <div className="mb-10 h-4 w-32 rounded bg-[var(--bg-elevated)]" />
+        <div className="mb-12 h-8 w-64 rounded bg-[var(--bg-elevated)]" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="h-40 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function loadSection(loader: () => Promise<{ default: ComponentType }>) {
+  return dynamic(loader, {
+    ssr: true,
+    loading: () => <SectionSkeleton />,
+  });
+}
+
+const About = loadSection(() => import('../sections/About'));
+const Arsenal = loadSection(() => import('../sections/Arsenal'));
+const Projects = loadSection(() => import('../sections/Projects'));
+const LatestFromGithub = loadSection(() => import('../sections/LatestFromGithub'));
+const Contact = loadSection(() => import('../sections/Contact'));
 
 export default function PortfolioShell() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (loading) {
-      document.body.style.overflow = 'hidden';
-      return;
-    }
-
-    document.body.style.overflow = 'unset';
-    const lenis = new Lenis({
-      duration: 1.4,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      document.body.style.overflow = 'unset';
-    };
-  }, [loading]);
-
   return (
     <CursorProvider>
-      <Preloader onComplete={() => setLoading(false)} />
+      <div className="min-h-screen bg-[var(--bg-canvas)] font-body text-[var(--text-primary)] selection:bg-[var(--accent-primary)]/20 selection:text-[var(--text-primary)]">
+        <ClientDecor />
 
-      <AnimatePresence>
-        {!loading && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="min-h-screen bg-dark-bg font-body text-zinc-350 selection:bg-brand-blue/20 selection:text-white"
-          >
-            {/* Custom Cursor & Animated Backdrop */}
-            <CustomCursor />
-            <AuraBackground />
+        <Navbar />
 
-            {/* Floating Header */}
-            <Navbar />
+        <main id="main-content" className="relative z-10">
+          <Hero />
+          <About />
+          <Arsenal />
+          <Projects />
+          <LatestFromGithub />
+        </main>
 
-            {/* Main Content Sections */}
-            <main className="relative z-10">
-              <Hero />
-              <About />
-              <Arsenal />
-              <Projects />
-              <CreatorZone />
-            </main>
-
-            {/* Footer / Connect Section */}
-            <Contact />
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <Contact />
+      </div>
     </CursorProvider>
   );
 }

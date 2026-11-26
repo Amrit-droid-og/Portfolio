@@ -1,55 +1,83 @@
 'use client';
 
-import { useEffect } from 'react';
-import { motion, useSpring, useMotionValue } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
 export default function AuraBackground({ className = '' }) {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  // Soft spring for the glowing orb following the mouse
-  const springConfig = { damping: 50, stiffness: 100, mass: 1 };
-  const auraX = useSpring(mouseX, springConfig);
-  const auraY = useSpring(mouseY, springConfig);
+  const containerRef = useRef(null);
+  const orbRef = useRef(null);
+  const [motionEnabled, setMotionEnabled] = useState(false);
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const conn = navigator.connection;
+    const saveData = Boolean(
+      conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g'
+    );
+
+    if (reduced || saveData) return;
+
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        setMotionEnabled(isVisible);
+      },
+      { threshold: 0.01 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    let rafId = 0;
+    let nextX = 0;
+    let nextY = 0;
+
     const handleMouseMove = (e) => {
-      // Center the orb on the cursor
-      mouseX.set(e.clientX - window.innerWidth / 2);
-      mouseY.set(e.clientY - window.innerHeight / 2);
+      if (!isVisible) return;
+      nextX = e.clientX - window.innerWidth / 2;
+      nextY = e.clientY - window.innerHeight / 2;
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        if (orbRef.current) {
+          orbRef.current.style.transform = `translate3d(calc(-50% + ${nextX}px), calc(-50% + ${nextY}px), 0)`;
+        }
+      });
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
-    <div className={`pointer-events-none fixed inset-0 z-0 overflow-hidden bg-bg-primary ${className}`}>
-      <motion.div
-        className="absolute left-1/2 top-1/2 h-[60vh] w-[60vh] -translate-x-1/2 -translate-y-1/2 rounded-full"
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--bg-canvas)] ${className}`}
+    >
+      <div
+        className="aura-orb-secondary absolute inset-0 opacity-60"
         style={{
-          x: auraX,
-          y: auraY,
-          background: 'radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(139,92,246,0.1) 40%, rgba(0,0,0,0) 70%)',
-          filter: 'blur(80px)',
+          background:
+            'radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--accent-primary) 10%, transparent), transparent 70%)',
         }}
       />
-      
-      {/* Ambient static orbs for depth */}
-      <div 
-        className="absolute left-[20%] top-[20%] h-[40vh] w-[40vh] rounded-full mix-blend-screen"
-        style={{
-          background: 'radial-gradient(circle, rgba(59,130,246,0.05) 0%, rgba(0,0,0,0) 70%)',
-          filter: 'blur(60px)',
-        }}
-      />
-      <div 
-        className="absolute bottom-[10%] right-[10%] h-[50vh] w-[50vh] rounded-full mix-blend-screen"
-        style={{
-          background: 'radial-gradient(circle, rgba(147,197,253,0.05) 0%, rgba(0,0,0,0) 70%)',
-          filter: 'blur(80px)',
-        }}
-      />
+
+      {motionEnabled && (
+        <div
+          ref={orbRef}
+          className="aura-orb-primary absolute left-1/2 top-1/2 h-[55vh] w-[55vh] rounded-full transition-transform duration-500 ease-out"
+          style={{
+            transform: 'translate3d(-50%, -50%, 0)',
+            filter: 'blur(90px)',
+          }}
+        />
+      )}
     </div>
   );
 }

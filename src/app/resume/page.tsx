@@ -1,27 +1,107 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import projectsData from '@/data/projects.json';
+import ResumeActions from '@/components/ResumeActions';
+import './resume.css';
 
-export default function ResumeStubPage() {
+export const metadata: Metadata = {
+  title: 'Amrit — Resume',
+  description:
+    'ATS-friendly resume of Amrit Prasad Panda — Frontend Engineer & Full-Stack Web Developer.',
+};
+
+export default function ResumePage() {
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : 'http://localhost:3000')
+  ).replace(/\/+$/, '');
+
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center bg-dark-bg px-6 text-center text-zinc-300 dot-bg">
-      <div className="relative z-10 max-w-lg space-y-6 rounded-2xl border border-zinc-900 bg-zinc-950/80 p-8 shadow-2xl backdrop-blur-md">
-        <span className="inline-block rounded-full border border-brand-blue/25 bg-brand-blue/10 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-brand-blue">
-          /resume // Route Active
-        </span>
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-white">
-          Resume Route (Phase A Stub)
-        </h1>
-        <p className="font-body text-sm leading-relaxed text-zinc-400">
-          Next.js App Router migration stub. The full ATS-friendly, print-ready resume will be implemented here in Phase C.
-        </p>
-        <div className="pt-2">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-mono text-xs uppercase tracking-wider text-zinc-950 transition-all duration-300 hover:bg-zinc-200"
-          >
-            Back to Portfolio
-          </Link>
-        </div>
-      </div>
-    </main>
+    <div className="resume-page-wrapper">
+      <ResumeActions />
+
+      <main className="resume-document">
+        <header>
+          <h1>Amrit Prasad Panda</h1>
+          <p className="subtitle">Frontend Engineer &amp; Full-Stack Web Developer</p>
+          <p className="contact-line">
+            <a href="mailto:amritprasadpanda@gmail.com">amritprasadpanda@gmail.com</a>
+            {' | '}
+            <a href="tel:7008863071">7008863071</a>
+            {' | '}
+            Chandigarh, India
+            {' | '}
+            GitHub:{' '}
+            <a href="https://github.com/Amrit-droid-og">github.com/Amrit-droid-og</a>
+            {' | '}
+            Portfolio: {siteUrl}
+          </p>
+        </header>
+
+        <section aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Professional Summary</h2>
+          <p>
+            Creative Technologist &amp; Full-Stack Developer focused on WebGL and 3D web graphics,
+            voxel game engines, cloud systems with Firebase, and the Android ecosystem. Currently
+            architecting BlockCraft and LinkDrop.io, pushing browser boundaries to rival native
+            performance through elegant engineering using Three.js, React, Firebase, Node.js, Vite,
+            and Tailwind CSS.
+          </p>
+        </section>
+
+        <section aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical Skills</h2>
+          <ul>
+            <li>
+              <strong>Languages:</strong> JavaScript, TypeScript, Python, HTML5, CSS3
+            </li>
+            <li>
+              <strong>Frontend:</strong> React, Next.js, Tailwind CSS
+            </li>
+            <li>
+              <strong>Graphics &amp; Motion:</strong> Three.js, WebGL, GSAP, Framer Motion
+            </li>
+            <li>
+              <strong>Backend &amp; Desktop:</strong> Node.js, Firebase (Firestore), Electron
+            </li>
+            <li>
+              <strong>Tools:</strong> Git, Linux, Vite, VS Code
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Open Source &amp; Independent Engineering Projects</h2>
+          {projectsData.map((project) => {
+            const urlLabel = project.liveUrl || project.githubUrl;
+            const cleanUrl = urlLabel ? urlLabel.replace(/^https?:\/\//, '') : '';
+            const bullets = project.features ? project.features.slice(0, 2) : [];
+            return (
+              <div key={project.id}>
+                <h3>
+                  {project.title}
+                  {urlLabel && (
+                    <>
+                      {' — '}
+                      <a href={urlLabel}>{cleanUrl}</a>
+                    </>
+                  )}
+                </h3>
+                <ul>
+                  <li>{project.description}</li>
+                  {bullets.map((b) => (
+                    <li key={b}>{b}.</li>
+                  ))}
+                  <li>
+                    <strong>Tech Stack:</strong> {project.techStack.join(', ')}
+                  </li>
+                </ul>
+              </div>
+            );
+          })}
+        </section>
+      </main>
+    </div>
   );
 }
