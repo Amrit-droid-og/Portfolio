@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useCursor } from '../context/CursorContext';
@@ -15,6 +17,10 @@ export default function CustomCursor() {
   const cursorY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
+    if (window.matchMedia('(hover: none)').matches) {
+      return;
+    }
+
     const updateMousePosition = (e) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -35,14 +41,9 @@ export default function CustomCursor() {
     };
   }, [mouseX, mouseY, isVisible]);
 
-  // Handle touch devices
-  if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) {
-    return null;
-  }
-
   return (
     <motion.div
-      className="pointer-events-none fixed inset-0 z-[9999] mix-blend-difference"
+      className="pointer-events-none fixed inset-0 z-[9999] hidden mix-blend-difference [@media(hover:hover)]:block"
       style={{ opacity: isVisible ? 1 : 0 }}
       animate={{ opacity: isVisible ? 1 : 0 }}
       transition={{ duration: 0.3 }}

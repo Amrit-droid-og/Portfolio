@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { SKILLS } from '../utils/constants';
 import { motion } from 'framer-motion';

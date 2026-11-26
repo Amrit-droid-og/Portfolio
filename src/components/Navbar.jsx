@@ -1,4 +1,7 @@
+'use client';
+
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { NAV_ITEMS } from '../utils/constants';
 import { FiMenu, FiX } from 'react-icons/fi';
 import Magnetic from './Magnetic';
@@ -59,16 +62,14 @@ export default function Navbar() {
             </Magnetic>
           ))}
           <Magnetic strength={0.25}>
-            <a 
-              href="/resume.pdf" 
-              target="_blank" 
-              rel="noopener noreferrer"
+            <Link 
+              href="/resume"
               onMouseEnter={() => enterHover()}
               onMouseLeave={leaveHover}
               className="ml-2 inline-block rounded-lg border border-zinc-800 bg-zinc-950/40 px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-brand-blue transition-all duration-300 hover:border-brand-blue/40 hover:bg-brand-blue/5 hover:text-white"
             >
               Resume
-            </a>
+            </Link>
           </Magnetic>
         </nav>
 
@@ -103,17 +104,15 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
-          <a 
-            href="/resume.pdf" 
-            target="_blank" 
-            rel="noopener noreferrer"
+          <Link 
+            href="/resume"
             onClick={() => setMobileMenuOpen(false)}
             onMouseEnter={() => enterHover()}
             onMouseLeave={leaveHover}
             className="mt-2 text-center rounded-lg border border-zinc-850 bg-zinc-900/50 py-3 font-mono text-xs uppercase tracking-wider text-brand-blue"
           >
             Resume
-          </a>
+          </Link>
         </nav>
       </div>
     </motion.header>

@@ -1,4 +1,6 @@
-import { useRef, useMemo, useEffect } from 'react';
+'use client';
+
+import { useEffect } from 'react';
 import { motion, useSpring, useMotionValue } from 'framer-motion';
 
 export default function AuraBackground({ className = '' }) {

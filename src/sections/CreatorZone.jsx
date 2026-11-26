@@ -1,3 +1,5 @@
+'use client';
+
 import { YOUTUBE_VIDEOS, SOCIAL_LINKS } from '../utils/constants';
 import { FiYoutube, FiPlay, FiEye, FiClock } from 'react-icons/fi';
 import { motion } from 'framer-motion';
@@ -57,7 +59,7 @@ export default function CreatorZone() {
           className="mb-16 max-w-2xl text-zinc-400 text-sm sm:text-base leading-relaxed"
         >
           I share my building journey, developer setups, and software engineering insights on YouTube. 
-          Here are some topics I've covered recently.
+          Here are some topics I&apos;ve covered recently.
         </motion.p>
 
         {/* Videos Grid */}
@@ -109,7 +111,7 @@ export default function CreatorZone() {
                 <div className="flex flex-1 flex-col p-5 bg-zinc-950">
                   {/* Category Code Label */}
                   <span className="mb-2 font-mono text-[9px] uppercase tracking-widest text-zinc-500 select-none">
-                    // TYPE: {video.type}
+                    {'// TYPE:'} {video.type}
                   </span>
 
                   {/* Title */}

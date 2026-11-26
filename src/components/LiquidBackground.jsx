@@ -1,4 +1,6 @@
-import { useRef, useMemo, useEffect } from 'react';
+'use client';
+
+import { useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -98,11 +100,6 @@ function FluidMesh() {
 }
 
 function Scene() {
-  const { camera } = useThree();
-  useEffect(() => {
-    // Orthographic camera for full screen 2D shader
-    camera.position.z = 1;
-  }, [camera]);
   return <FluidMesh />;
 }
 

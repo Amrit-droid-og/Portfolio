@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react';
+'use client';
+
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 export default function RevealText({

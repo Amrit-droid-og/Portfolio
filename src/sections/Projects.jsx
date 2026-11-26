@@ -1,6 +1,8 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { PROJECTS } from '../utils/constants';
-import { FiExternalLink, FiGithub, FiGlobe, FiGrid } from 'react-icons/fi';
+import { FiExternalLink, FiGithub, FiGlobe } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import { useCursor } from '../context/CursorContext';
 
@@ -39,7 +41,7 @@ function TrustBrowserVisual() {
         {/* Left Side: Privacy Shields Stats */}
         <div className="col-span-1 border border-zinc-900/60 bg-zinc-950/40 rounded-lg p-2.5 flex flex-col justify-between">
           <div className="space-y-2">
-            <span className="text-[7.5px] font-bold text-zinc-500 uppercase tracking-widest block">// BLOCKED THREATS</span>
+            <span className="text-[7.5px] font-bold text-zinc-500 uppercase tracking-widest block">{'// BLOCKED THREATS'}</span>
             <div className="space-y-1.5">
               <div className="flex justify-between items-center bg-zinc-950 p-1.5 rounded border border-zinc-900">
                 <span className="text-[8px] text-zinc-400">Trackers</span>
@@ -180,20 +182,19 @@ function ARVRVisual() {
 // -------------------------------------------------------------
 // PROJECT 3: Mother-day-special Visual Simulation
 // -------------------------------------------------------------
+const INITIAL_PARTICLES = [
+  { id: 0, x: 18, y: 42, size: 3.5, delay: 0.2 },
+  { id: 1, x: 34, y: 74, size: 5.0, delay: 0.8 },
+  { id: 2, x: 52, y: 58, size: 2.8, delay: 1.4 },
+  { id: 3, x: 68, y: 82, size: 4.5, delay: 0.5 },
+  { id: 4, x: 80, y: 36, size: 3.2, delay: 1.1 },
+  { id: 5, x: 45, y: 66, size: 4.1, delay: 1.7 },
+];
+
 function MotherDayVisual() {
-  const [particles, setParticles] = useState([]);
+  const [particles, setParticles] = useState(INITIAL_PARTICLES);
 
   useEffect(() => {
-    // Generate particles
-    const initialParticles = Array.from({ length: 6 }).map((_, i) => ({
-      id: i,
-      x: Math.random() * 80 + 10,
-      y: Math.random() * 60 + 30,
-      size: Math.random() * 4 + 2,
-      delay: Math.random() * 2
-    }));
-    setParticles(initialParticles);
-
     // Drifting interval
     const interval = setInterval(() => {
       setParticles((prev) =>
@@ -254,7 +255,7 @@ function MotherDayVisual() {
           </div>
           
           <div className="mt-1.5 text-[7px] text-pink-300/80 font-mono italic max-w-[160px]">
-            "A mother is she who can take the place of all others but whose place no one else can take."
+            &quot;A mother is she who can take the place of all others but whose place no one else can take.&quot;
           </div>
 
           <div className="mt-2.5 rounded bg-pink-500/10 border border-pink-500/20 px-2 py-0.5 text-[6px] font-mono text-pink-400 uppercase tracking-wider">

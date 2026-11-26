@@ -1,3 +1,5 @@
+'use client';
+
 import { FiArrowRight, FiMail } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import Magnetic from '../components/Magnetic';
@@ -69,7 +71,7 @@ export default function Hero() {
           variants={itemVariants}
           className="mb-10 max-w-2xl font-body text-zinc-400 text-base sm:text-lg md:text-xl leading-relaxed"
         >
-          Hi, I'm <strong className="text-white font-semibold">Amrit</strong>. A frontend engineer and content creator 
+          Hi, I&apos;m <strong className="text-white font-semibold">Amrit</strong>. A frontend engineer and content creator 
           crafting high-performance user interfaces, building browser-based ecosystems, and leveling up 
           developer productivity.
         </motion.p>

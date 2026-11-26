@@ -1,23 +1,23 @@
-import React, { useState, useEffect } from 'react';
+'use client';
+
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Navbar from './components/Navbar';
 import Lenis from 'lenis';
 
-// Sections
-import Hero from './sections/Hero';
-import About from './sections/About';
-import Arsenal from './sections/Arsenal';
-import Projects from './sections/Projects';
-import CreatorZone from './sections/CreatorZone';
-import Contact from './sections/Contact';
+import Navbar from './Navbar';
+import Hero from '../sections/Hero';
+import About from '../sections/About';
+import Arsenal from '../sections/Arsenal';
+import Projects from '../sections/Projects';
+import CreatorZone from '../sections/CreatorZone';
+import Contact from '../sections/Contact';
 
-// Components & Context
-import { CursorProvider } from './context/CursorContext';
-import CustomCursor from './components/CustomCursor';
-import AuraBackground from './components/AuraBackground';
-import Preloader from './components/Preloader';
+import { CursorProvider } from '../context/CursorContext';
+import CustomCursor from './CustomCursor';
+import AuraBackground from './AuraBackground';
+import Preloader from './Preloader';
 
-export default function App() {
+export default function PortfolioShell() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -33,8 +33,8 @@ export default function App() {
       smoothWheel: true,
     });
 
-    let rafId;
-    function raf(time) {
+    let rafId: number;
+    function raf(time: number) {
       lenis.raf(time);
       rafId = requestAnimationFrame(raf);
     }
@@ -51,7 +51,7 @@ export default function App() {
   return (
     <CursorProvider>
       <Preloader onComplete={() => setLoading(false)} />
-      
+
       <AnimatePresence>
         {!loading && (
           <motion.div
@@ -75,7 +75,7 @@ export default function App() {
               <Projects />
               <CreatorZone />
             </main>
-            
+
             {/* Footer / Connect Section */}
             <Contact />
           </motion.div>
@@ -84,4 +84,3 @@ export default function App() {
     </CursorProvider>
   );
 }
-

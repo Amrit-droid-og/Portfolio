@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { SOCIAL_LINKS, EMAIL } from '../utils/constants';
 import { FiGithub, FiYoutube, FiInstagram, FiMail, FiSend } from 'react-icons/fi';
@@ -66,7 +68,7 @@ export default function Contact() {
           
           {/* Header & Quick Intro (Left Column) */}
           <motion.div variants={itemVariants} className="lg:col-span-5 space-y-6">
-            <span className="font-mono text-xs text-brand-blue uppercase tracking-widest">// CONNECT</span>
+            <span className="font-mono text-xs text-brand-blue uppercase tracking-widest">{'// CONNECT'}</span>
             <h2 className="font-display text-3xl font-extrabold text-white tracking-tight sm:text-4xl">
               Get In Touch.
             </h2>
