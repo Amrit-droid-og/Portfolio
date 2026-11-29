@@ -213,6 +213,38 @@
   html {
     scroll-behavior: auto;
   }
+
+  .hero-gradient-mesh {
+    animation: none !important;
+  }
+}
+
+@keyframes hero-mesh-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04) translate3d(0, -1.5%, 0);
+  }
+}
+
+.hero-gradient-mesh {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 22% 18%, color-mix(in srgb, var(--accent-primary) 16%, transparent), transparent 68%),
+    radial-gradient(ellipse 58% 48% at 78% 28%, color-mix(in srgb, var(--accent-secondary) 13%, transparent), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 50% 88%, color-mix(in srgb, var(--accent-primary) 8%, transparent), transparent 72%);
+  animation: hero-mesh-pulse 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+:root[data-theme='midnight'] .hero-gradient-mesh,
+:root[data-theme='ember'] .hero-gradient-mesh {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 22% 18%, color-mix(in srgb, var(--accent-primary) 22%, transparent), transparent 68%),
+    radial-gradient(ellipse 58% 48% at 78% 28%, color-mix(in srgb, var(--accent-secondary) 17%, transparent), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 50% 88%, color-mix(in srgb, var(--accent-primary) 12%, transparent), transparent 72%);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

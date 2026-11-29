@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import CommandPalette from '@/components/CommandPalette';
+import CommandPaletteLoader from '@/components/CommandPaletteLoader';
 import projectsData from '@/data/projects.json';
 import './globals.css';
 
@@ -111,7 +111,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ErrorBoundary>
             {children}
-            <CommandPalette techFilters={TECH_FILTERS} />
+            <CommandPaletteLoader techFilters={TECH_FILTERS} />
           </ErrorBoundary>
         </ThemeProvider>
       </body>

@@ -2,6 +2,7 @@ import dynamic from 'next/dynamic';
 import type { ComponentType } from 'react';
 
 import ClientDecor from './ClientDecor';
+import MotionProvider from './MotionProvider';
 import Navbar from './Navbar';
 import Hero from '../sections/Hero';
 
@@ -44,22 +45,24 @@ const Contact = loadSection(() => import('../sections/Contact'));
 
 export default function PortfolioShell() {
   return (
-    <CursorProvider>
-      <div className="min-h-screen bg-[var(--bg-canvas)] font-body text-[var(--text-primary)] selection:bg-[var(--accent-primary)]/20 selection:text-[var(--text-primary)]">
-        <ClientDecor />
+    <MotionProvider>
+      <CursorProvider>
+        <div className="min-h-screen bg-[var(--bg-canvas)] font-body text-[var(--text-primary)] selection:bg-[var(--accent-primary)]/20 selection:text-[var(--text-primary)]">
+          <ClientDecor />
 
-        <Navbar />
+          <Navbar />
 
-        <main id="main-content" className="relative z-10">
-          <Hero />
-          <About />
-          <Arsenal />
-          <Projects />
-          <LatestFromGithub />
-        </main>
+          <main id="main-content" className="relative z-10">
+            <Hero />
+            <About />
+            <Arsenal />
+            <Projects />
+            <LatestFromGithub />
+          </main>
 
-        <Contact />
-      </div>
-    </CursorProvider>
+          <Contact />
+        </div>
+      </CursorProvider>
+    </MotionProvider>
   );
 }
