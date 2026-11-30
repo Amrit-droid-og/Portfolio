@@ -1,12 +1,14 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import { m, useReducedMotion } from 'framer-motion';
 import projectsData from '@/data/projects.json';
 import { ARCHIVED_EXPERIMENTS } from '../utils/constants';
 import { FiChevronDown, FiExternalLink, FiEye, FiGithub, FiX } from '@/components/icons';
 import { useReveal } from '@/hooks/useReveal';
+import { useTilt } from '@/hooks/useTilt';
 import Magnetic from '../components/Magnetic';
 import { useCursor } from '../context/CursorContext';
 
@@ -14,132 +16,137 @@ const ProjectModal = dynamic(() => import('@/components/ProjectModal'), {
   ssr: true,
 });
 
+const LAYOUT_SPRING = {
+  type: 'spring',
+  stiffness: 320,
+  damping: 32,
+  mass: 0.85,
+};
+
 function ProjectCard({ project, onOpenModal }) {
   const { enterHover, leaveHover } = useCursor();
-  const cardRef = useRef(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const prefersReducedMotion = useReducedMotion();
+  const { ref: tiltRef, reset: resetTilt, handlers: tiltHandlers } = useTilt({
+    maxTiltDeg: 5,
+    maxParallaxPx: 8,
+  });
 
   const visibleTech = project.techStack.slice(0, 4);
   const extraCount = Math.max(0, project.techStack.length - 4);
 
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    if (
-      window.matchMedia('(hover: none)').matches ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -(py * 4), ry: px * 4 });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0 });
-    leaveHover();
+  const handleOpen = (e) => {
+    resetTilt();
+    onOpenModal(project, e.currentTarget);
   };
 
   return (
-    <article
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
+    <div
+      ref={tiltRef}
+      onMouseMove={tiltHandlers.onMouseMove}
       onMouseEnter={() => enterHover()}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-        transition: 'transform 180ms ease-out',
+      onMouseLeave={() => {
+        tiltHandlers.onMouseLeave();
+        leaveHover();
       }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm transition-colors hover:border-[var(--border-strong)]"
+      className="tilt-card h-full"
     >
-      {/* Cover Image */}
-      <div className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-        <Image
-          src={project.images.cover}
-          alt={`${project.title} project cover`}
-          width={1200}
-          height={750}
-          className="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        />
-        <span className="absolute right-3 top-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)] shadow-sm">
-          {project.status}
-        </span>
-      </div>
+      <m.article
+        layoutId={prefersReducedMotion ? undefined : `project-card-${project.id}`}
+        transition={LAYOUT_SPRING}
+        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm transition-colors hover:border-[var(--border-strong)]"
+      >
+        {/* Cover Image with shared layoutId & parallax */}
+        <m.div
+          layoutId={prefersReducedMotion ? undefined : `project-cover-${project.id}`}
+          transition={LAYOUT_SPRING}
+          className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+        >
+          <Image
+            src={project.images.cover}
+            alt={`${project.title} project cover`}
+            width={1200}
+            height={750}
+            className="tilt-parallax h-auto w-full object-cover"
+          />
+          <span className="absolute right-3 top-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)] shadow-sm">
+            {project.status}
+          </span>
+        </m.div>
 
-      {/* Card Body */}
-      <div className="flex flex-1 flex-col p-6">
-        <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-          {project.tagline}
-        </span>
+        {/* Card Body */}
+        <div className="flex flex-1 flex-col p-6">
+          <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
+            {project.tagline}
+          </span>
 
-        <h3 className="mt-1.5 font-display text-xl font-bold tracking-tight text-[var(--text-primary)]">
-          {project.title}
-        </h3>
+          <h3 className="mt-1.5 font-display text-xl font-bold tracking-tight text-[var(--text-primary)]">
+            {project.title}
+          </h3>
 
-        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-          {project.description}
-        </p>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {project.description}
+          </p>
 
-        {/* Tech Chips (Max 4 visible + "+N more") */}
-        <div className="mt-5 flex flex-wrap gap-2">
-          {visibleTech.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
-            >
-              {tech}
-            </span>
-          ))}
-          {extraCount > 0 && (
-            <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--text-muted)]">
-              +{extraCount} more
-            </span>
-          )}
-        </div>
-
-        {/* Actions */}
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 mt-6">
-          <Magnetic strength={0.14}>
-            <button
-              type="button"
-              onClick={(e) => onOpenModal(project, e.currentTarget)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-contrast)] transition-opacity hover:opacity-90 cursor-pointer"
-            >
-              <FiEye aria-hidden="true" />
-              <span>View Details</span>
-            </button>
-          </Magnetic>
-
-          <div className="flex items-center gap-2">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} source code on GitHub`}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-2 font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          {/* Tech Chips (Max 4 visible + "+N more") */}
+          <div className="mt-5 flex flex-wrap gap-2">
+            {visibleTech.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
               >
-                <FiGithub aria-hidden="true" />
-                <span>Source</span>
-              </a>
-            )}
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} live deployment`}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-2 font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)] hover:border-[var(--accent-primary)]"
-              >
-                <FiExternalLink aria-hidden="true" />
-                <span>Live</span>
-              </a>
+                {tech}
+              </span>
+            ))}
+            {extraCount > 0 && (
+              <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--text-muted)]">
+                +{extraCount} more
+              </span>
             )}
           </div>
+
+          {/* Actions */}
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 mt-6">
+            <Magnetic strength={0.14}>
+              <button
+                type="button"
+                onClick={handleOpen}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-contrast)] transition-opacity hover:opacity-90 cursor-pointer"
+              >
+                <FiEye aria-hidden="true" />
+                <span>View Details</span>
+              </button>
+            </Magnetic>
+
+            <div className="flex items-center gap-2">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} source code on GitHub`}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-2 font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  <FiGithub aria-hidden="true" />
+                  <span>Source</span>
+                </a>
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} live deployment`}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-2 font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)] hover:border-[var(--accent-primary)]"
+                >
+                  <FiExternalLink aria-hidden="true" />
+                  <span>Live</span>
+                </a>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
-    </article>
+      </m.article>
+    </div>
   );
 }
 
@@ -284,14 +291,12 @@ export default function Projects() {
         </details>
       </div>
 
-      {/* Dynamically Loaded Accessible Project Modal */}
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          triggerEl={triggerEl}
-          onClose={handleCloseModal}
-        />
-      )}
+      {/* Dynamically Loaded Accessible Project Modal with AnimatePresence */}
+      <ProjectModal
+        project={selectedProject}
+        triggerEl={triggerEl}
+        onClose={handleCloseModal}
+      />
     </section>
   );
 }

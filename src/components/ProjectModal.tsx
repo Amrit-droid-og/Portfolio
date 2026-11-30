@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import {
   FiCheck,
   FiChevronLeft,
@@ -34,22 +35,50 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
+const LAYOUT_SPRING = {
+  type: 'spring' as const,
+  stiffness: 320,
+  damping: 32,
+  mass: 0.85,
+};
+
+const CONTENT_EASE = [0.16, 1, 0.3, 1] as const;
+
 export default function ProjectModal({ project, triggerEl, onClose }: ProjectModalProps) {
+  return (
+    <AnimatePresence mode="wait">
+      {project && (
+        <ProjectModalDialog
+          key={project.id}
+          project={project}
+          triggerEl={triggerEl}
+          onClose={onClose}
+        />
+      )}
+    </AnimatePresence>
+  );
+}
+
+interface ProjectModalDialogProps {
+  project: ProjectItem;
+  triggerEl: HTMLElement | null;
+  onClose: () => void;
+}
+
+function ProjectModalDialog({ project, triggerEl, onClose }: ProjectModalDialogProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const scrollStripRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
 
-  const allImages = project
-    ? [project.images.cover, ...(project.images.gallery || [])]
-    : [];
+  const allImages = [project.images.cover, ...(project.images.gallery || [])];
 
   // Lock body scroll and focus close button on mount; restore focus on unmount
   useEffect(() => {
-    if (!project) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -63,9 +92,7 @@ export default function ProjectModal({ project, triggerEl, onClose }: ProjectMod
         requestAnimationFrame(() => triggerEl.focus());
       }
     };
-  }, [project, triggerEl]);
-
-  if (!project) return null;
+  }, [triggerEl]);
 
   const totalSlides = allImages.length;
 
@@ -122,22 +149,37 @@ export default function ProjectModal({ project, triggerEl, onClose }: ProjectMod
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-6"
+    <m.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={prefersReducedMotion ? { duration: 0.1 } : { duration: 0.24, ease: 'easeOut' }}
+      className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div
+      <m.div
         ref={dialogRef}
+        layoutId={prefersReducedMotion ? undefined : `project-card-${project.id}`}
+        initial={prefersReducedMotion ? { opacity: 0 } : undefined}
+        animate={prefersReducedMotion ? { opacity: 1 } : undefined}
+        exit={prefersReducedMotion ? { opacity: 0 } : undefined}
+        transition={prefersReducedMotion ? { duration: 0.1 } : LAYOUT_SPRING}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         onKeyDown={handleKeyDown}
-        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-6 py-4">
+        <m.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.28, delay: 0.1, ease: CONTENT_EASE }}
+          className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-6 py-4"
+        >
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)]">
@@ -161,12 +203,16 @@ export default function ProjectModal({ project, triggerEl, onClose }: ProjectMod
           >
             <FiX className="h-5 w-5" aria-hidden="true" />
           </button>
-        </div>
+        </m.div>
 
         {/* Scrollable Content */}
         <div className="overflow-y-auto p-6 space-y-6">
-          {/* Primary Cover / Active Preview */}
-          <div className="relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+          {/* Primary Cover / Active Preview with shared layoutId */}
+          <m.div
+            layoutId={prefersReducedMotion ? undefined : `project-cover-${project.id}`}
+            transition={prefersReducedMotion ? { duration: 0 } : LAYOUT_SPRING}
+            className="relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+          >
             <Image
               src={allImages[activeSlide]}
               alt={`${project.title} preview ${activeSlide + 1}`}
@@ -182,7 +228,7 @@ export default function ProjectModal({ project, triggerEl, onClose }: ProjectMod
             >
               <FiMaximize2 className="h-4 w-4" aria-hidden="true" />
             </button>
-          </div>
+          </m.div>
 
           {/* Mobile: Native CSS scroll-snap gallery + Prev/Next controls */}
           {totalSlides > 1 && (
@@ -296,18 +342,28 @@ export default function ProjectModal({ project, triggerEl, onClose }: ProjectMod
           )}
 
           {/* Description */}
-          <div>
+          <m.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
+            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.35, delay: 0.16, ease: CONTENT_EASE }}
+          >
             <h3 className="mb-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Overview
             </h3>
             <p className="text-base leading-relaxed text-[var(--text-secondary)]">
               {project.description}
             </p>
-          </div>
+          </m.div>
 
           {/* Key Features (from projects.json) */}
           {project.features && project.features.length > 0 && (
-            <div>
+            <m.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.35, delay: 0.22, ease: CONTENT_EASE }}
+            >
               <h3 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Key Capabilities
               </h3>
@@ -325,11 +381,16 @@ export default function ProjectModal({ project, triggerEl, onClose }: ProjectMod
                   </li>
                 ))}
               </ul>
-            </div>
+            </m.div>
           )}
 
           {/* Full Tech Stack */}
-          <div>
+          <m.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
+            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.35, delay: 0.28, ease: CONTENT_EASE }}
+          >
             <h3 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Tech Stack
             </h3>
@@ -343,11 +404,17 @@ export default function ProjectModal({ project, triggerEl, onClose }: ProjectMod
                 </span>
               ))}
             </div>
-          </div>
+          </m.div>
         </div>
 
         {/* Footer Links */}
-        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 px-6 py-4">
+        <m.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.3, delay: 0.32, ease: CONTENT_EASE }}
+          className="flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 px-6 py-4"
+        >
           {project.githubUrl && (
             <a
               href={project.githubUrl}
@@ -370,7 +437,7 @@ export default function ProjectModal({ project, triggerEl, onClose }: ProjectMod
               <span>Live Demo</span>
             </a>
           )}
-        </div>
+        </m.div>
 
         {/* Desktop Lightbox Zoom Overlay */}
         {lightboxOpen && (
@@ -400,7 +467,7 @@ export default function ProjectModal({ project, triggerEl, onClose }: ProjectMod
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </m.div>
+    </m.div>
   );
 }
