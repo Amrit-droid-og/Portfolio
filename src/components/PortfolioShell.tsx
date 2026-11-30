@@ -5,6 +5,7 @@ import ClientDecor from './ClientDecor';
 import MotionProvider from './MotionProvider';
 import Navbar from './Navbar';
 import Hero from '../sections/Hero';
+import Now from '../sections/Now';
 
 import { CursorProvider } from '../context/CursorContext';
 
@@ -54,6 +55,7 @@ export default function PortfolioShell() {
 
           <main id="main-content" className="relative z-10">
             <Hero />
+            <Now />
             <About />
             <Arsenal />
             <Projects />
