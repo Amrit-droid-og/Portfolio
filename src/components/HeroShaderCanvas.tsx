@@ -281,7 +281,7 @@ export default function HeroShaderCanvas() {
       className="pointer-events-none absolute inset-0 z-0 opacity-95 transition-opacity duration-700"
     >
       <Canvas
-        dpr={[1, 2]}
+        dpr={[1, 1.25]}
         frameloop={active ? 'always' : 'never'}
         gl={{
           antialias: false,

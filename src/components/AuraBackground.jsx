@@ -71,10 +71,9 @@ export default function AuraBackground({ className = '' }) {
       {motionEnabled && (
         <div
           ref={orbRef}
-          className="aura-orb-primary absolute left-1/2 top-1/2 h-[55vh] w-[55vh] rounded-full transition-transform duration-500 ease-out"
+          className="aura-orb-primary absolute left-1/2 top-1/2 h-[55vh] w-[55vh] rounded-full transition-transform duration-500 ease-out will-change-transform"
           style={{
             transform: 'translate3d(-50%, -50%, 0)',
-            filter: 'blur(90px)',
           }}
         />
       )}

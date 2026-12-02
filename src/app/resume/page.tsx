@@ -30,7 +30,7 @@ export default function ResumePage() {
             {' | '}
             <a href="tel:7008863071">7008863071</a>
             {' | '}
-            Chandigarh, India
+            Odisha, India
             {' | '}
             GitHub:{' '}
             <a href="https://github.com/Amrit-droid-og">github.com/Amrit-droid-og</a>

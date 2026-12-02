@@ -22,10 +22,7 @@ export default function LatestFromGithub() {
       <div className="mx-auto max-w-7xl px-6 md:px-12">
         {/* Section Header */}
         <div className="mb-10 flex items-center gap-4">
-          <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)]">
-            04 / Open Source
-          </span>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             Latest from GitHub
           </h2>
           <div className="h-px flex-1 bg-[var(--border-subtle)]" />

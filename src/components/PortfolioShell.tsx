@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import ClientDecor from './ClientDecor';
 import MotionProvider from './MotionProvider';
 import Navbar from './Navbar';
+import MobileBottomNav from './MobileBottomNav';
 import Hero from '../sections/Hero';
 import Now from '../sections/Now';
 
@@ -63,6 +64,7 @@ export default function PortfolioShell() {
           </main>
 
           <Contact />
+          <MobileBottomNav />
         </div>
       </CursorProvider>
     </MotionProvider>

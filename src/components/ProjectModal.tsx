@@ -69,6 +69,9 @@ function ProjectModalDialog({ project, triggerEl, onClose }: ProjectModalDialogP
   const [activeSlide, setActiveSlide] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const isMobile =
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
+  const simplifyStagger = Boolean(prefersReducedMotion || isMobile);
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -218,6 +221,7 @@ function ProjectModalDialog({ project, triggerEl, onClose }: ProjectModalDialogP
               alt={`${project.title} preview ${activeSlide + 1}`}
               width={1600}
               height={1000}
+              sizes="(max-width: 768px) 100vw, 896px"
               className="h-auto w-full object-cover"
             />
             <button
@@ -343,10 +347,10 @@ function ProjectModalDialog({ project, triggerEl, onClose }: ProjectModalDialogP
 
           {/* Description */}
           <m.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            initial={simplifyStagger ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
-            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.35, delay: 0.16, ease: CONTENT_EASE }}
+            transition={simplifyStagger ? { duration: 0.15 } : { duration: 0.35, delay: 0.16, ease: CONTENT_EASE }}
           >
             <h3 className="mb-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Overview
@@ -359,10 +363,10 @@ function ProjectModalDialog({ project, triggerEl, onClose }: ProjectModalDialogP
           {/* Key Features (from projects.json) */}
           {project.features && project.features.length > 0 && (
             <m.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={simplifyStagger ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
-              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.35, delay: 0.22, ease: CONTENT_EASE }}
+              transition={simplifyStagger ? { duration: 0.15 } : { duration: 0.35, delay: 0.22, ease: CONTENT_EASE }}
             >
               <h3 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Key Capabilities
@@ -386,10 +390,10 @@ function ProjectModalDialog({ project, triggerEl, onClose }: ProjectModalDialogP
 
           {/* Full Tech Stack */}
           <m.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            initial={simplifyStagger ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
-            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.35, delay: 0.28, ease: CONTENT_EASE }}
+            transition={simplifyStagger ? { duration: 0.15 } : { duration: 0.35, delay: 0.28, ease: CONTENT_EASE }}
           >
             <h3 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Tech Stack
@@ -409,10 +413,10 @@ function ProjectModalDialog({ project, triggerEl, onClose }: ProjectModalDialogP
 
         {/* Footer Links */}
         <m.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          initial={simplifyStagger ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
-          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.3, delay: 0.32, ease: CONTENT_EASE }}
+          transition={simplifyStagger ? { duration: 0.15 } : { duration: 0.3, delay: 0.32, ease: CONTENT_EASE }}
           className="flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 px-6 py-4"
         >
           {project.githubUrl && (

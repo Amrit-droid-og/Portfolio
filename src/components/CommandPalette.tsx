@@ -331,7 +331,7 @@ export default function CommandPalette({ techFilters = [] }: CommandPaletteProps
         aria-modal="true"
         aria-labelledby={titleId}
         onKeyDown={handleDialogKeyDown}
-        className="w-full max-w-lg rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl overflow-hidden"
+        className="glass-nav antigravity-float mobile-sheet-enter w-full max-w-lg rounded-t-3xl sm:rounded-2xl text-[var(--text-primary)] overflow-hidden"
       >
         <h2 id={titleId} className="sr-only">
           Command Palette
@@ -418,7 +418,7 @@ export default function CommandPalette({ techFilters = [] }: CommandPaletteProps
                     aria-selected={isActive}
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => void executeItem(idx)}
-                    className={`flex w-full min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                    className={`flex w-full min-h-[48px] items-center justify-between rounded-lg px-3 py-3 sm:py-2.5 text-left transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/60'
@@ -484,7 +484,7 @@ export default function CommandPalette({ techFilters = [] }: CommandPaletteProps
                     aria-selected={isActive}
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => void executeItem(idx)}
-                    className={`flex w-full min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                    className={`flex w-full min-h-[48px] items-center justify-between rounded-lg px-3 py-3 sm:py-2.5 text-left transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/60'
@@ -511,7 +511,7 @@ export default function CommandPalette({ techFilters = [] }: CommandPaletteProps
                   aria-selected={isActive}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => void executeItem(idx)}
-                  className={`flex w-full min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                  className={`flex w-full min-h-[48px] items-center justify-between rounded-lg px-3 py-3 sm:py-2.5 text-left transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/60'

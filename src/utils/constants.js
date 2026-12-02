@@ -64,7 +64,7 @@ export const ARCHIVED_EXPERIMENTS = [
 // ═══════════════════════════════════════════
 export const EMAIL = 'amritprasadpanda@gmail.com';
 export const PHONE = '7008863071';
-export const LOCATION = 'Chandigarh, India';
+export const LOCATION = 'Odisha, India';
 
 export const SOCIAL_LINKS = [
   { label: 'GitHub', url: 'https://github.com/Amrit-droid-og', icon: 'github' },

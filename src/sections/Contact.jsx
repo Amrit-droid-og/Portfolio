@@ -15,17 +15,14 @@ export default function Contact() {
   return (
     <footer
       id="contact"
-      className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] pt-24 pb-12"
+      className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] pt-24 pb-28 md:pb-12"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-12">
         <div className="mb-16 grid items-start gap-12 lg:grid-cols-12">
           {/* Static Contact Details */}
           <div className="lg:col-span-12">
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm sm:p-8">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)]">
-                04 / Connect
-              </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
                 Get in Touch
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
@@ -37,14 +34,14 @@ export default function Contact() {
                   href="mailto:amritprasadpanda@gmail.com"
                   onMouseEnter={() => enterHover()}
                   onMouseLeave={leaveHover}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-contrast)] transition-opacity hover:opacity-90 cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-semibold tracking-normal text-[var(--accent-contrast)] transition-opacity hover:opacity-90 cursor-pointer"
                 >
                   <FiMail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>amritprasadpanda@gmail.com</span>
                 </a>
 
                 <span className="font-mono text-xs text-[var(--text-secondary)]">
-                  +91 7008863071 · Chandigarh, India
+                  +91 7008863071 · Odisha, India
                 </span>
 
                 <a

@@ -26,14 +26,12 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'py-3 bg-[var(--bg-canvas)]/80 backdrop-blur-md border-b border-[var(--border-subtle)]'
-          : 'py-6 bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 md:px-12">
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
+      <div
+        className={`pointer-events-auto glass-nav antigravity-float mx-auto flex max-w-5xl items-center justify-between rounded-2xl px-5 transition-all duration-300 ${
+          scrolled ? 'py-2' : 'py-2.5'
+        }`}
+      >
         {/* Logo */}
         <Magnetic strength={0.15}>
           <a
@@ -117,9 +115,9 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Panel */}
+      {/* Floating Glassmorphic Mobile Menu Island */}
       <div
-        className={`absolute inset-x-0 top-full bg-[var(--bg-canvas)]/95 border-b border-[var(--border-subtle)] px-6 py-8 backdrop-blur-lg transition-all duration-300 md:hidden ${
+        className={`pointer-events-auto glass-island antigravity-float mx-auto mt-3 max-w-5xl rounded-2xl px-6 py-7 transition-all duration-300 md:hidden ${
           mobileMenuOpen
             ? 'opacity-100 translate-y-0 visible'
             : 'opacity-0 -translate-y-4 invisible pointer-events-none'

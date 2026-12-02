@@ -1,5 +1,4 @@
 import { SKILLS } from '@/data/skills';
-import SectionHeaderReveal from '../components/SectionHeaderReveal';
 import SkillChip from '../components/SkillChip';
 
 const CATEGORIES = [
@@ -24,11 +23,12 @@ export default function Arsenal() {
       className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-24"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-12">
-        <SectionHeaderReveal
-          label="02 / Skills"
-          title="Technical Arsenal"
-          margin="mb-10"
-        />
+        <div className="mb-10 flex items-center gap-4">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            Technical Arsenal
+          </h2>
+          <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+        </div>
 
         <p className="mb-12 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
           Core languages, frameworks, graphics APIs, and tooling used across production web apps,
@@ -41,7 +41,7 @@ export default function Arsenal() {
             return (
               <div
                 key={category.key}
-                className="flex flex-col rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm"
+                className="glass-island antigravity-float flex flex-col rounded-2xl p-6"
               >
                 <div className="mb-5">
                   <h3 className="font-display text-base font-bold text-[var(--text-primary)]">

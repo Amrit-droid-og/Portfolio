@@ -6,7 +6,7 @@ export interface TerminalCommand {
 export const TERMINAL_COMMANDS: TerminalCommand[] = [
   {
     command: '$ whoami',
-    output: 'Creative Technologist & Full-Stack Developer — Chandigarh, India.',
+    output: 'Creative Technologist & Full-Stack Developer — Odisha, India.',
   },
   {
     command: '$ cat focus.txt',

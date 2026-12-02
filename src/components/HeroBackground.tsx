@@ -50,15 +50,13 @@ export default function HeroBackground() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      {/* Graceful CSS gradient mesh fallback (subtly pulses on mobile/desktop; static on reduced-motion) */}
-      <div className="hero-gradient-mesh absolute -inset-[10%]" />
-
-      {/* WebGL fluid distortion shader (desktop + hover-capable + no reduced motion only) */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 h-full w-full overflow-hidden"
+    >
+      <div className="hero-gradient-mesh absolute inset-0 h-full w-full" />
       {enableWebGL && <HeroShaderCanvas />}
-
-      {/* Subtle architectural dot grid overlay */}
-      <div className="dot-bg absolute inset-0 opacity-60" />
+      <div className="dot-bg absolute inset-0 h-full w-full opacity-45" />
     </div>
   );
 }
