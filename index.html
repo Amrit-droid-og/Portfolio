@@ -3,20 +3,211 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amrit — Tech Enthusiast · Web Developer · Content Creator</title>
-    <meta name="description" content="Amrit's personal portfolio — an ambitious builder who thrives on open-source, mastering tools, and building in public. Explore projects like ShikshaMitra, QuickDraft.ui, and ZertOS." />
-    <meta name="theme-color" content="#050505" />
-    <meta property="og:title" content="Amrit — Portfolio" />
-    <meta property="og:description" content="Tech Enthusiast · Web Developer · Content Creator" />
+    <title>Amrit Prasad Panda — Creative Frontend Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Amrit Prasad Panda — Frontend Engineer and Creative Technologist crafting high-performance WebGL, React, and open-source web experiences."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta property="og:type" content="website" />
+    <meta property="og:title" content="Amrit Prasad Panda — Creative Frontend Engineer" />
+    <meta
+      property="og:description"
+      content="High-performance WebGL, voxel engines, real-time systems, and editorial interfaces."
+    />
+    <meta property="og:image" content="./og-image.png" />
 
-    <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <!-- Step 3: Cinematic Loader -->
+    <div id="loader" class="loader" role="status" aria-label="Loading portfolio">
+      <div class="loader__inner">
+        <span class="loader__brand">AMRIT</span>
+        <div class="loader__track" aria-hidden="true">
+          <div id="loader-progress" class="loader__bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 7: Custom Magnetic Blend-Mode Cursor -->
+    <div id="cursor" class="cursor" aria-hidden="true"></div>
+
+    <!-- Minimal Editorial Header -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="#top" class="site-brand">Amrit Prasad Panda</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#work" class="site-nav__link">Work</a>
+          <a href="#signature" class="site-nav__link">About</a>
+          <a href="#contact" class="site-nav__link">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Step 4: The Hero & Japanese Scramble -->
+      <section class="hero section" aria-labelledby="hero-heading">
+        <div class="container">
+          <p class="eyebrow">Odisha, India · Creative Frontend Engineer</p>
+          <h1
+            id="hero-heading"
+            class="hero__title"
+            data-text="I engineer high-performance digital experiences."
+            aria-label="I engineer high-performance digital experiences."
+          >
+            I engineer high-performance digital experiences.
+          </h1>
+          <p class="hero__lead">
+            Crafting browser-native 3D engines, real-time collaborative software, and disciplined
+            interfaces built for speed.
+          </p>
+        </div>
+
+        <!-- CSS-only Infinite Marquee -->
+        <div class="marquee" aria-label="Core disciplines">
+          <div class="marquee__track">
+            <span class="marquee__item">
+              FRONTEND ENGINEER ✦ THREE.JS ✦ REACT ✦ WEBGL ✦ UI/UX ✦
+            </span>
+            <span class="marquee__item" aria-hidden="true">
+              FRONTEND ENGINEER ✦ THREE.JS ✦ REACT ✦ WEBGL ✦ UI/UX ✦
+            </span>
+            <span class="marquee__item" aria-hidden="true">
+              FRONTEND ENGINEER ✦ THREE.JS ✦ REACT ✦ WEBGL ✦ UI/UX ✦
+            </span>
+            <span class="marquee__item" aria-hidden="true">
+              FRONTEND ENGINEER ✦ THREE.JS ✦ REACT ✦ WEBGL ✦ UI/UX ✦
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 5: The "Ruthless Clarity" Projects -->
+      <section id="work" class="work section" aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="work-heading" class="section-title">Selected Works</h2>
+            <p class="section-meta">Five engineered systems — click any frame to inspect</p>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- Step 6: The Signature & Footer -->
+      <section id="signature" class="signature section" aria-labelledby="signature-heading">
+        <div class="container signature__grid">
+          <div class="signature__copy">
+            <h2 id="signature-heading" class="signature__heading">
+              Let&rsquo;s build <em>something.</em>
+            </h2>
+            <p class="signature__bio">
+              I&rsquo;m Amrit — a full-stack web developer and creative technologist based in
+              Odisha, India, focused on WebGL 3D graphics, voxel game engines, real-time Firebase
+              systems, and open-source desktop tools.
+            </p>
+            <div id="contact" class="signature__contact">
+              <span class="contact-label">Direct Inquiry</span>
+              <a href="mailto:amritprasadpanda@gmail.com" class="contact-email">
+                amritprasadpanda@gmail.com
+              </a>
+              <div class="contact-links">
+                <a
+                  href="https://github.com/Amrit-droid-og"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  GitHub ↗
+                </a>
+                <span class="contact-sep" aria-hidden="true">·</span>
+                <span class="contact-location">Odisha, India</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="signature__portrait">
+            <div class="portrait-frame">
+              <img
+                src="./profile.jpg"
+                alt="Amrit Prasad Panda portrait"
+                width="815"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                class="portrait-img"
+              />
+            </div>
+            <figcaption class="portrait-caption">
+              <span class="portrait-sign">Amrit Panda</span>
+              <span class="portrait-coords">20.2961° N, 85.8245° E</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span>© <span id="footer-year">2026</span> Amrit Prasad Panda</span>
+        <span>Built in pure HTML, CSS &amp; Vanilla JS</span>
+      </div>
+    </footer>
+
+    <!-- Native HTML <dialog> for Project Inspection -->
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+      <div class="project-dialog__panel">
+        <header class="project-dialog__header">
+          <div>
+            <p id="dialog-tagline" class="project-dialog__tagline"></p>
+            <h3 id="dialog-title" class="project-dialog__title"></h3>
+          </div>
+          <button
+            id="dialog-close"
+            type="button"
+            class="project-dialog__close"
+            aria-label="Close project details"
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="project-dialog__body">
+          <p id="dialog-description" class="project-dialog__description"></p>
+          <div id="dialog-stack" class="project-dialog__stack" aria-label="Tech stack"></div>
+          <div id="dialog-gallery" class="project-dialog__gallery"></div>
+        </div>
+
+        <footer class="project-dialog__footer">
+          <a
+            id="dialog-source"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dialog-btn dialog-btn--secondary"
+          >
+            Source Code ↗
+          </a>
+          <a
+            id="dialog-live"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dialog-btn dialog-btn--primary"
+          >
+            Live Demo ↗
+          </a>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="./script.js"></script>
   </body>
 </html>
