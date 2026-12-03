@@ -2,6 +2,7 @@
    STEP 2: THE DESIGN SYSTEM (8px grid, hairline borders, light & dark)
    ═══════════════════════════════════════════════════════════════════════ */
 :root {
+  color-scheme: light dark;
   --bg-canvas: #faf8f5;
   --bg-surface: #ffffff;
   --text-ink: #1c1917;
@@ -494,20 +495,6 @@ button {
   animation-delay: -3.5s;
 }
 
-.float-item--3 {
-  top: 38%;
-  left: 3%;
-  animation-duration: 8.5s;
-  animation-delay: -2.1s;
-}
-
-.float-item--4 {
-  top: 40%;
-  left: 82%;
-  animation-duration: 10s;
-  animation-delay: -5s;
-}
-
 .float-item--5 {
   top: 64%;
   left: 6%;
@@ -520,20 +507,6 @@ button {
   left: 77%;
   animation-duration: 9.5s;
   animation-delay: -0.8s;
-}
-
-.float-item--7 {
-  top: 82%;
-  left: 22%;
-  animation-duration: 8s;
-  animation-delay: -2.7s;
-}
-
-.float-item--8 {
-  top: 81%;
-  left: 62%;
-  animation-duration: 10.5s;
-  animation-delay: -6.1s;
 }
 
 @keyframes float {
@@ -743,12 +716,6 @@ button {
     min-height: 44px;
   }
 
-  .float-item--3,
-  .float-item--6,
-  .float-item--7 {
-    display: none;
-  }
-
   .float-item {
     opacity: 0.55;
     padding: 0.32rem 0.65rem 0.32rem 0.38rem;
@@ -762,28 +729,39 @@ button {
   }
 
   .float-item--1 {
-    top: 2%;
+    top: 5%;
     left: 3%;
   }
 
   .float-item--2 {
-    top: 2%;
-    left: 56%;
-  }
-
-  .float-item--4 {
-    top: 79%;
-    left: 4%;
+    top: 5%;
+    left: auto;
+    right: 3%;
   }
 
   .float-item--5 {
-    top: 80%;
-    left: 54%;
+    top: auto;
+    bottom: calc(5vh + 4.5rem);
+    left: 3%;
   }
 
-  .float-item--8 {
-    top: 87%;
-    left: 26%;
+  .float-item--6 {
+    top: auto;
+    bottom: calc(5vh + 4.5rem);
+    left: auto;
+    right: 3%;
+  }
+}
+
+/* Short phones: keep the floating pills clear of the badge and buttons */
+@media (max-width: 768px) and (max-height: 700px) {
+  .hero__container {
+    padding-block: 3rem;
+  }
+
+  .float-item--1,
+  .float-item--2 {
+    top: 2%;
   }
 }
 
@@ -1504,6 +1482,23 @@ button {
 #anime-transition.is-entering .jp-char {
   opacity: 1;
   transform: scale(1);
+}
+
+/* Cross-fade when the device switches between light and dark */
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  body,
+  .site-header,
+  .status-badge,
+  .float-item,
+  .marquee,
+  .section,
+  .pillar-card,
+  .project-card,
+  .portrait-frame,
+  .site-footer {
+    transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
