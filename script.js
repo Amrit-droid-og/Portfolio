@@ -1,325 +1,534 @@
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const root = document.documentElement;
+// Verified portfolio project dataset
+const PROJECTS = [
+  {
+    id: 'blockcraft',
+    title: 'BlockCraft',
+    tagline: 'Proving a browser can handle a real 3D sandbox',
+    description:
+      'I wanted anyone with a laptop — even on Linux or low-end school hardware — to jump into a Minecraft-style world with zero downloads or installs. I built a custom voxel engine that splits the heavy math off the main thread so exploring endless terrain stays smooth for anyone with a link.',
+    techStack: ['Three.js', 'WebGL', 'Web Workers', 'Vite'],
+    liveUrl: '',
+    githubUrl: 'https://github.com/Amrit-droid-og/BlockCraft',
+    images: {
+      cover: './projects/blockcraft/cover.webp',
+      gallery: ['./projects/blockcraft/gallery-1.webp', './projects/blockcraft/gallery-2.webp'],
+    },
+  },
+  {
+    id: 'linkdrop',
+    title: 'LinkDrop.io',
+    tagline: 'Fixing messy group trip planning with one shared link',
+    description:
+      'Friend groups always hit the same wall when planning trips: buried polls, forgotten expenses, and five different apps. I built LinkDrop so anyone can spin up one shared page where the whole crew can split bills, vote on plans, and stay aligned without even creating an account.',
+    techStack: ['React 18', 'Firebase Firestore', 'Firebase Hosting', 'Tailwind CSS', 'Vite 5'],
+    liveUrl: 'https://linkdrop.web.app',
+    githubUrl: 'https://github.com/Amrit-droid-og/LinkDrop',
+    images: {
+      cover: './projects/linkdrop/cover.webp',
+      gallery: ['./projects/linkdrop/gallery-1.webp', './projects/linkdrop/gallery-2.webp'],
+    },
+  },
+  {
+    id: 'whisperhall-3d',
+    title: 'WhisperHall 3D',
+    tagline: 'An interactive 3D virtual library right in your browser',
+    description:
+      'I wanted online reading and quiet study spaces to feel warm and spatial instead of like another flat web page. WhisperHall 3D lets you walk through a 3D reading hall, browse interactive bookshelves, and pick up real books with friends.',
+    techStack: ['Three.js', 'WebGL', 'JavaScript', 'GitHub Pages'],
+    liveUrl: 'https://amrit-droid-og.github.io/whisperhall-3d/',
+    githubUrl: 'https://github.com/Amrit-droid-og/whisperhall-3d',
+    images: {
+      cover: './projects/whisperhall-3d/cover.webp',
+      gallery: ['./projects/whisperhall-3d/gallery-1.webp'],
+    },
+  },
+  {
+    id: 'fixzit',
+    title: 'Fixzit',
+    tagline: 'Turning strong ideas into working ventures',
+    description:
+      'Good ideas often stall because founders cannot find the right mix of engineering, design, and launch strategy. Fixzit scopes, builds, and ships full product ventures under clear, fixed packages with full IP handover.',
+    techStack: ['Product Strategy', 'UI/UX', 'Web Engineering', 'GitHub Pages'],
+    liveUrl: 'https://amrit-droid-og.github.io/Fixzit-official/',
+    githubUrl: 'https://github.com/Amrit-droid-og/Fixzit-official',
+    images: {
+      cover: './projects/fixzit/cover.webp',
+      gallery: ['./projects/fixzit/gallery-1.webp', './projects/fixzit/gallery-2.webp'],
+    },
+  },
+  {
+    id: 'arvr',
+    title: 'Night VR Forest',
+    tagline: 'An atmospheric WebVR forest experience built with A-Frame',
+    description:
+      'An interactive night-time VR road and forest scene that runs directly in desktop and mobile browsers without any app store download — built to explore spatial storytelling and lighting in WebXR.',
+    techStack: ['A-Frame', 'WebXR', '3D Graphics', 'GitHub Pages'],
+    liveUrl: 'https://amrit-droid-og.github.io/ARVR/',
+    githubUrl: 'https://github.com/Amrit-droid-og/ARVR',
+    images: {
+      cover: './projects/arvr/cover.webp',
+      gallery: ['./projects/arvr/gallery-1.webp'],
+    },
+  },
+];
 
-/* ─── Theme toggle ─────────────────────────────────────────── */
-function currentTheme() {
-  if (root.dataset.theme) return root.dataset.theme;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+const KATAKANA_CHARS = ['ア', 'カ', 'サ', 'タ', 'ナ'];
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ─── STEP 3: CINEMATIC LOADER ─── */
+function runLoader() {
+  const loader = document.getElementById('loader');
+  const bar = document.getElementById('loader-progress');
+  if (!loader || !bar) return Promise.resolve();
+
+  if (prefersReducedMotion()) {
+    bar.style.transform = 'scaleX(1)';
+    loader.classList.add('is-hidden');
+    loader.setAttribute('aria-hidden', 'true');
+    return Promise.resolve();
+  }
+
+  requestAnimationFrame(() => {
+    bar.style.transform = 'scaleX(1)';
+  });
+
+  const windowLoad =
+    document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+
+  const minDelay = new Promise((resolve) => setTimeout(resolve, 1500));
+
+  return Promise.all([windowLoad, minDelay]).then(() => {
+    loader.classList.add('is-hidden');
+    loader.setAttribute('aria-hidden', 'true');
+  });
 }
 
-function initTheme(onChange) {
-  const btn = document.querySelector('.theme-toggle');
-  if (!btn) return;
+/* ─── STEP 4: HERO JAPANESE KATAKANA SCRAMBLE (Zero CLS + Highlight Preserved) ─── */
+function renderFinalHeadline(heading, targetText, highlightWord) {
+  const start = targetText.indexOf(highlightWord);
+  if (start === -1) {
+    heading.textContent = targetText;
+    return;
+  }
+  const before = document.createTextNode(targetText.slice(0, start));
+  const span = document.createElement('span');
+  span.className = 'highlight';
+  span.textContent = highlightWord;
+  const after = document.createTextNode(targetText.slice(start + highlightWord.length));
+  heading.replaceChildren(before, span, after);
+}
 
-  const sync = () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    btn.setAttribute('aria-label', `Switch to ${next} theme`);
-  };
+function runHeroScramble() {
+  const heading = document.getElementById('hero-heading');
+  if (!heading) return;
 
-  btn.addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      /* private mode: theme just won't persist */
+  const targetText = heading.dataset.text || heading.textContent.trim();
+  const highlightWord = 'shape strategies';
+  const hiStart = targetText.indexOf(highlightWord);
+  const hiEnd = hiStart === -1 ? -1 : hiStart + highlightWord.length;
+
+  if (prefersReducedMotion()) {
+    renderFinalHeadline(heading, targetText, highlightWord);
+    return;
+  }
+
+  // Lock initial box height before swapping into monospace glyphs so CLS stays 0
+  heading.style.minHeight = `${heading.offsetHeight}px`;
+
+  const duration = 1500;
+  const startTime = performance.now();
+  const totalChars = targetText.length;
+
+  // Pre-build character slots once so rAF only mutates textContent (zero DOM rebuilds)
+  const slots = [];
+  const fragment = document.createDocumentFragment();
+  let highlightWrap = null;
+
+  for (let i = 0; i < totalChars; i += 1) {
+    const ch = targetText[i];
+    const inHighlight = hiStart !== -1 && i >= hiStart && i < hiEnd;
+
+    if (inHighlight && !highlightWrap) {
+      highlightWrap = document.createElement('span');
+      highlightWrap.className = 'highlight';
+      fragment.appendChild(highlightWrap);
+    } else if (!inHighlight) {
+      highlightWrap = null;
     }
-    sync();
-    onChange();
-  });
 
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    sync();
-    onChange();
-  });
-  sync();
-}
+    const targetParent = highlightWrap || fragment;
 
-/* ─── Mobile menu ──────────────────────────────────────────── */
-function initMenu() {
-  const btn = document.querySelector('.menu-toggle');
-  const nav = document.getElementById('site-nav');
-  if (!btn || !nav) return;
-
-  const setOpen = (open) => {
-    nav.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? 'Close' : 'Menu';
-  };
-
-  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', (e) => {
-    if (e.target.closest('a')) setOpen(false);
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      btn.focus();
+    if (ch === ' ') {
+      targetParent.appendChild(document.createTextNode(' '));
+      slots.push(null);
+    } else {
+      const span = document.createElement('span');
+      span.className = 'scramble-char';
+      span.textContent = KATAKANA_CHARS[i % KATAKANA_CHARS.length];
+      targetParent.appendChild(span);
+      slots.push({ node: span, target: ch, resolved: false });
     }
-  });
-}
+  }
 
-/* ─── Copy-to-clipboard buttons ────────────────────────────── */
-function initCopyButtons() {
-  const status = document.getElementById('copy-status');
+  heading.replaceChildren(fragment);
 
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    const original = btn.innerHTML;
-    let timer = 0;
+  function renderFrame(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const resolvedCount = Math.floor(progress * totalChars);
 
-    btn.addEventListener('click', async () => {
-      const value = btn.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(value);
-      } catch {
-        window.prompt('Copy this:', value);
-        return;
+    if (progress >= 1) {
+      renderFinalHeadline(heading, targetText, highlightWord);
+      heading.style.minHeight = '';
+      return;
+    }
+
+    const tickStep = Math.floor(elapsed / 55);
+    for (let i = 0; i < totalChars; i += 1) {
+      const slot = slots[i];
+      if (!slot || slot.resolved) continue;
+
+      if (i < resolvedCount) {
+        slot.node.className = '';
+        slot.node.textContent = slot.target;
+        slot.resolved = true;
+      } else {
+        slot.node.textContent = KATAKANA_CHARS[(i + tickStep) % KATAKANA_CHARS.length];
       }
-      btn.textContent = 'Copied';
-      btn.classList.add('is-copied');
-      if (status) status.textContent = `${btn.dataset.copyLabel || 'Text'} copied to clipboard.`;
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        btn.innerHTML = original;
-        btn.classList.remove('is-copied');
-      }, 1800);
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  requestAnimationFrame(renderFrame);
+}
+
+/* ─── STEP 5: ASYMMETRIC PROJECTS & NATIVE <dialog> ─── */
+function initProjects() {
+  const grid = document.getElementById('projects-grid');
+  const dialog = document.getElementById('project-dialog');
+  const dialogBody = document.getElementById('dialog-body');
+  const heroImgEl = document.getElementById('dialog-hero-img');
+  const closeBtn = document.getElementById('dialog-close');
+  const titleEl = document.getElementById('dialog-title');
+  const taglineEl = document.getElementById('dialog-tagline');
+  const descEl = document.getElementById('dialog-description');
+  const stackEl = document.getElementById('dialog-stack');
+  const galleryEl = document.getElementById('dialog-gallery');
+  const sourceEl = document.getElementById('dialog-source');
+  const liveEl = document.getElementById('dialog-live');
+
+  if (!grid || !dialog) return;
+
+  // Option A: 1 (full) -> 2 & 3 (50/50) -> 4 (full) -> 5 (full)
+  const fullIndices = new Set([0, 3, 4]);
+
+  PROJECTS.forEach((project, idx) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `project-card${fullIndices.has(idx) ? ' project-card--full' : ''}`;
+    card.setAttribute('aria-label', `Inspect ${project.title}`);
+
+    const techText = project.techStack.join(' · ');
+
+    card.innerHTML = `
+      <div class="project-card__media">
+        <img
+          src="${project.images.cover}"
+          alt="${project.title} screenshot"
+          width="1200"
+          height="750"
+          loading="lazy"
+          decoding="async"
+          class="project-card__img"
+        />
+        <div class="project-card__overlay" aria-hidden="true">
+          <h3 class="project-card__overlay-title">${project.title}</h3>
+          <p class="project-card__overlay-tech">${techText}</p>
+        </div>
+      </div>
+      <div class="project-card__caption">
+        <h3 class="project-card__title">${project.title}</h3>
+        <span class="project-card__meta">${techText}</span>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      triggerAnimeTransition(() => openProjectDialog(project));
+    });
+    grid.appendChild(card);
+  });
+
+  function openProjectDialog(project) {
+    if (heroImgEl) {
+      heroImgEl.src = project.images.cover;
+      heroImgEl.alt = `${project.title} screenshot`;
+    }
+    titleEl.textContent = project.title;
+    taglineEl.textContent = project.tagline;
+    descEl.textContent = project.description;
+
+    stackEl.replaceChildren(
+      ...project.techStack.map((tech) => {
+        const chip = document.createElement('span');
+        chip.className = 'stack-chip';
+        chip.textContent = tech;
+        return chip;
+      })
+    );
+
+    const galleryImages = project.images.gallery.slice(0, 2);
+    galleryEl.replaceChildren(
+      ...galleryImages.map((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${project.title} gallery preview ${i + 1}`;
+        img.width = 1200;
+        img.height = 750;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        return img;
+      })
+    );
+
+    if (project.githubUrl) {
+      sourceEl.href = project.githubUrl;
+      sourceEl.hidden = false;
+    } else {
+      sourceEl.hidden = true;
+    }
+
+    if (project.liveUrl) {
+      liveEl.href = project.liveUrl;
+      liveEl.hidden = false;
+    } else {
+      liveEl.hidden = true;
+    }
+
+    dialog.showModal();
+    if (dialogBody) {
+      dialogBody.scrollTop = 0;
+    }
+  }
+
+  closeBtn?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) {
+      dialog.close();
+    }
+  });
+}
+
+/* ─── FEATURE 1: ANIME JAPANESE CHARACTER TRANSITION ─── */
+let isTransitioning = false;
+
+function triggerAnimeTransition(onPeak) {
+  const overlay = document.getElementById('anime-transition');
+  if (!overlay || prefersReducedMotion()) {
+    onPeak();
+    return;
+  }
+  if (isTransitioning) return;
+  isTransitioning = true;
+
+  overlay.classList.remove('is-leaving', 'is-entering');
+  void overlay.offsetWidth;
+  overlay.classList.add('is-entering');
+
+  setTimeout(() => {
+    onPeak();
+    overlay.classList.add('is-leaving');
+    setTimeout(() => {
+      overlay.classList.remove('is-entering', 'is-leaving');
+      isTransitioning = false;
+    }, 300);
+  }, 400);
+}
+
+/* ─── FEATURE 3: CLIP-PATH IMAGE REVEALS ON SCROLL ─── */
+function initImageReveals() {
+  const cards = document.querySelectorAll('.project-card');
+  if (!cards.length) return;
+
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    cards.forEach((card) => card.classList.add('is-revealed'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  cards.forEach((card) => observer.observe(card));
+}
+
+/* ─── FEATURE 4: SCROLL PROGRESS BAR (Cached Layout Bounds) ─── */
+function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+  if (!bar) return;
+
+  let maxScroll = 0;
+  let rafScheduled = false;
+
+  function cacheBounds() {
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function update() {
+    rafScheduled = false;
+    const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+
+  function onScroll() {
+    if (rafScheduled) return;
+    rafScheduled = true;
+    requestAnimationFrame(update);
+  }
+
+  cacheBounds();
+  update();
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    cacheBounds();
+    onScroll();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    cacheBounds();
+    update();
+  }, { once: true });
+}
+
+/* ─── TASK 4: EDITORIAL MOBILE NAVIGATION MENU ─── */
+function initMobileMenu() {
+  const toggleBtn = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('mobile-nav');
+  if (!toggleBtn || !nav) return;
+
+  const links = Array.from(nav.querySelectorAll('.mobile-nav__link'));
+  let isOpen = false;
+
+  function openMenu() {
+    isOpen = true;
+    nav.classList.add('is-open');
+    toggleBtn.classList.add('is-open');
+    nav.setAttribute('aria-hidden', 'false');
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    if (links[0]) {
+      requestAnimationFrame(() => links[0].focus());
+    }
+  }
+
+  function closeMenu({ restoreFocus = true } = {}) {
+    if (!isOpen) return;
+    isOpen = false;
+    nav.classList.remove('is-open');
+    toggleBtn.classList.remove('is-open');
+    nav.setAttribute('aria-hidden', 'true');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if (restoreFocus) {
+      toggleBtn.focus();
+    }
+  }
+
+  function toggleMenu() {
+    if (isOpen) {
+      closeMenu({ restoreFocus: true });
+    } else {
+      openMenu();
+    }
+  }
+
+  toggleBtn.addEventListener('click', toggleMenu);
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => {
+      closeMenu({ restoreFocus: false });
     });
   });
-}
 
-/* ─── Voxel island (Canvas 2D, isometric) ──────────────────── */
-function buildIsland() {
-  const N = 9;
-  const c = (N - 1) / 2;
-  const blocks = [];
-  const add = (x, y, z, type) => blocks.push({ x, y, z, type });
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen) return;
 
-  for (let x = 0; x < N; x += 1) {
-    for (let y = 0; y < N; y += 1) {
-      const d = Math.hypot(x - c, y - c);
-      if (d > 4.4) continue;
-      if (d > 3.5) {
-        add(x, y, 0, 'water');
-        continue;
-      }
-      // Deterministic "terrain": a hill in the middle, a few bumps.
-      let h = 1;
-      if (d < 2.4) h += 1;
-      if (d < 1.2) h += 1;
-      if ((x * 7 + y * 3) % 5 === 0 && d < 3) h += 1;
-      for (let z = 0; z < h; z += 1) {
-        const top = z === h - 1;
-        let type = 'dirt';
-        if (top) type = d > 2.9 && h === 1 ? 'sand' : 'grass';
-        if (!top && z === 0 && d > 2.6) type = 'stone';
-        add(x, y, z, type);
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeMenu({ restoreFocus: true });
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusables = [toggleBtn, ...links];
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     }
-  }
-
-  // A tree on the hill.
-  const tx = 3;
-  const ty = 5;
-  const base = blocks.filter((b) => b.x === tx && b.y === ty).length;
-  add(tx, ty, base, 'wood');
-  add(tx, ty, base + 1, 'wood');
-  for (let dx = -1; dx <= 1; dx += 1) {
-    for (let dy = -1; dy <= 1; dy += 1) {
-      add(tx + dx, ty + dy, base + 2, 'leaf');
-    }
-  }
-  add(tx, ty, base + 3, 'leaf');
-
-  // Painter's order: back to front, bottom to top.
-  blocks.sort((a, b) => a.x + a.y - (b.x + b.y) || a.z - b.z || a.x - b.x);
-  return { blocks, N };
-}
-
-function shade(hex, amount) {
-  const n = parseInt(hex.slice(1), 16);
-  const f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - amount))));
-  return `rgb(${f(n >> 16)}, ${f((n >> 8) & 255)}, ${f(n & 255)})`;
-}
-
-function readPalette() {
-  const s = getComputedStyle(root);
-  const get = (name) => s.getPropertyValue(name).trim() || '#888888';
-  const types = ['grass', 'dirt', 'sand', 'water', 'wood', 'leaf', 'stone'];
-  const palette = {};
-  types.forEach((t) => {
-    const base = get(`--vox-${t}`);
-    palette[t] = { top: shade(base, -0.08), left: shade(base, 0.18), right: shade(base, 0.34) };
   });
-  // Grass blocks have dirt sides, like the real thing.
-  palette.grass.left = palette.dirt.left;
-  palette.grass.right = palette.dirt.right;
-  return palette;
 }
 
-function initVoxel() {
-  const canvas = document.querySelector('.voxel');
-  if (!canvas || !canvas.getContext) return () => {};
-  const ctx = canvas.getContext('2d');
-  const { blocks, N } = buildIsland();
+/* ─── TASK 3: DISCORD ID CLIPBOARD COPY ─── */
+function initDiscordCopy() {
+  const btn = document.getElementById('discord-copy-btn');
+  const textEl = document.getElementById('discord-copy-text');
+  if (!btn || !textEl) return;
 
-  let palette = readPalette();
-  let width = 0;
-  let height = 0;
-  let tile = 0;
-  let originX = 0;
-  let originY = 0;
-  let startTime = 0;
-  let rafId = 0;
-  let hoverCell = null;
+  const originalText = 'amrit_crazy_vinez';
+  let resetTimer = 0;
 
-  blocks.forEach((b) => {
-    b.delay = (b.x + b.y) * 45 + b.z * 60;
-    b.lift = 0;
-  });
-  const introLength = Math.max(...blocks.map((b) => b.delay)) + 600;
-
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = rect.width;
-    height = rect.height;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    tile = Math.min(width / (N - 0.6), height / 6.6);
-    originX = width / 2;
-    originY = height / 2 - tile * 1.45;
-  }
-
-  const project = (x, y, z) => [
-    originX + (x - y) * (tile / 2),
-    originY + (x + y) * (tile / 4) - z * (tile / 2),
-  ];
-
-  function drawCube(b, yOffset, alpha) {
-    const colors = palette[b.type];
-    const water = b.type === 'water';
-    const hgt = water ? 0.7 : 1;
-    const [cx, cy] = project(b.x, b.y, b.z + hgt);
-    const top = cy + yOffset;
-    const hw = tile / 2;
-    const hh = tile / 4;
-    const side = (tile / 2) * hgt;
-
-    ctx.globalAlpha = alpha;
-    ctx.lineWidth = 1;
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.12)';
-    // top face
-    ctx.fillStyle = colors.top;
-    ctx.beginPath();
-    ctx.moveTo(cx, top);
-    ctx.lineTo(cx + hw, top + hh);
-    ctx.lineTo(cx, top + hh * 2);
-    ctx.lineTo(cx - hw, top + hh);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    // left face
-    ctx.fillStyle = colors.left;
-    ctx.beginPath();
-    ctx.moveTo(cx - hw, top + hh);
-    ctx.lineTo(cx, top + hh * 2);
-    ctx.lineTo(cx, top + hh * 2 + side);
-    ctx.lineTo(cx - hw, top + hh + side);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    // right face
-    ctx.fillStyle = colors.right;
-    ctx.beginPath();
-    ctx.moveTo(cx + hw, top + hh);
-    ctx.lineTo(cx, top + hh * 2);
-    ctx.lineTo(cx, top + hh * 2 + side);
-    ctx.lineTo(cx + hw, top + hh + side);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-  }
-
-  const easeOutBack = (t) => {
-    const c1 = 1.4;
-    return 1 + (c1 + 1) * (t - 1) ** 3 + c1 * (t - 1) ** 2;
-  };
-
-  function frame() {
-    rafId = 0;
-    if (!width) return;
-    const elapsed = reducedMotion.matches ? Infinity : performance.now() - startTime;
-    let busy = elapsed < introLength;
-
-    ctx.clearRect(0, 0, width, height);
-    for (const b of blocks) {
-      const t = Math.min(Math.max((elapsed - b.delay) / 600, 0), 1);
-      if (t <= 0) continue;
-      const drop = (1 - easeOutBack(t)) * tile * 2.2;
-
-      const target = hoverCell && hoverCell.x === b.x && hoverCell.y === b.y && b.type !== 'water' ? 1 : 0;
-      b.lift += (target - b.lift) * 0.22;
-      if (Math.abs(target - b.lift) > 0.01) busy = true;
-      else b.lift = target;
-
-      drawCube(b, drop - b.lift * tile * 0.35, Math.min(t * 2.5, 1));
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(originalText);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = originalText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(textarea);
+      }
     }
 
-    if (busy) rafId = requestAnimationFrame(frame);
-  }
-
-  function schedule() {
-    if (!rafId) rafId = requestAnimationFrame(frame);
-  }
-
-  function cellAt(px, py) {
-    // Inverse projection onto the ground plane, nudged up to roughly the island surface.
-    const sx = (px - originX) / (tile / 2);
-    const sy = (py - originY + tile * 0.75) / (tile / 4);
-    const x = Math.floor((sx + sy) / 2);
-    const y = Math.floor((sy - sx) / 2);
-    if (x < 0 || y < 0 || x >= N || y >= N) return null;
-    return { x, y };
-  }
-
-  canvas.addEventListener('pointermove', (e) => {
-    if (reducedMotion.matches || e.pointerType === 'touch') return;
-    const rect = canvas.getBoundingClientRect();
-    const next = cellAt(e.clientX - rect.left, e.clientY - rect.top);
-    if (next?.x !== hoverCell?.x || next?.y !== hoverCell?.y) {
-      hoverCell = next;
-      schedule();
-    }
+    textEl.textContent = 'Copied to clipboard!';
+    btn.classList.add('is-copied');
+    clearTimeout(resetTimer);
+    resetTimer = window.setTimeout(() => {
+      textEl.textContent = originalText;
+      btn.classList.remove('is-copied');
+    }, 2000);
   });
-  canvas.addEventListener('pointerleave', () => {
-    hoverCell = null;
-    schedule();
-  });
-
-  new ResizeObserver(() => {
-    resize();
-    schedule();
-  }).observe(canvas);
-
-  resize();
-  startTime = performance.now();
-  schedule();
-  // If animation frames are throttled (background tab, slow device), still finish the intro.
-  window.setTimeout(() => frame(), introLength + 50);
-
-  return () => {
-    palette = readPalette();
-    schedule();
-  };
 }
 
-/* ─── Boot ─────────────────────────────────────────────────── */
-document.getElementById('year').textContent = String(new Date().getFullYear());
-const repaintIsland = initVoxel();
-initTheme(repaintIsland);
-initMenu();
-initCopyButtons();
+/* ─── BOOTSTRAP ─── */
+document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+initProjects();
+initImageReveals();
+initScrollProgress();
+initMobileMenu();
+initDiscordCopy();
+runLoader().then(() => {
+  runHeroScramble();
+});
