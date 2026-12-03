@@ -1,0 +1,5 @@
+# Official website of Amrit Prasad Panda
+User-agent: *
+Allow: /
+
+Sitemap: https://amrit-dev.netlify.app/sitemap.xml
