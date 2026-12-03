@@ -37,6 +37,14 @@ jobs:
       - name: Build Project
         run: npm run build
 
+      # The official site is https://amrit-dev.netlify.app. Publish a redirect here
+      # instead of a second full copy, so search engines index only the Netlify URL.
+      - name: Replace build with redirect to the Netlify site
+        run: |
+          rm -rf dist
+          mkdir dist
+          cp .github/pages-redirect/index.html .github/pages-redirect/404.html dist/
+
       - name: Setup GitHub Pages Environment
         uses: actions/configure-pages@v4
 

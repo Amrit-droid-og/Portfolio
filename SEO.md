@@ -52,11 +52,14 @@ Console property in one click, which covers Bing, DuckDuckGo and Yahoo.
 Expect days to weeks before the site appears for your name. No setup can guarantee a ranking or a
 knowledge panel; consistent, genuine references to the site are what help over time.
 
-## Duplicate copy on GitHub Pages
+## The old GitHub Pages address
 
-The same site is also published at `https://amrit-droid-og.github.io/Portfolio/`. Its canonical tag
-points to the Netlify URL, so Google should treat Netlify as the original. Link to the Netlify URL
-everywhere you can.
+`https://amrit-droid-og.github.io/Portfolio/` no longer serves a second copy of the site. The Pages
+workflow (`.github/workflows/deploy.yml`) publishes a small redirect page
+(`.github/pages-redirect/`) that sends visitors, and Google, straight to
+`https://amrit-dev.netlify.app/`, keeping any `#section` in the link. It also carries a canonical tag
+and `noindex`, so Google drops the old address and keeps only the Netlify one. The repository and
+its code are unchanged. To serve the full site there again, delete that one workflow step.
 
 ## Making your other profiles point here
 
