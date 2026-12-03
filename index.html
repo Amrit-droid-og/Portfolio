@@ -26,6 +26,9 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <!-- Feature 4: Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- Step 3: Cinematic Loader -->
     <div id="loader" class="loader" role="status" aria-label="Loading portfolio">
       <div class="loader__inner">
@@ -36,54 +39,143 @@
       </div>
     </div>
 
-    <!-- Step 7: Custom Magnetic Blend-Mode Cursor -->
-    <div id="cursor" class="cursor" aria-hidden="true"></div>
-
     <!-- Minimal Editorial Header -->
     <header class="site-header">
       <div class="container site-header__inner">
         <a href="#top" class="site-brand">Amrit Prasad Panda</a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#work" class="site-nav__link">Work</a>
-          <a href="#signature" class="site-nav__link">About</a>
-          <a href="#contact" class="site-nav__link">Contact</a>
+          <a href="#work" class="site-nav__link sweep-link">Work</a>
+          <a href="#about" class="site-nav__link sweep-link">About</a>
+          <a href="#contact" class="site-nav__link sweep-link">Contact</a>
         </nav>
       </div>
     </header>
 
+    <!-- Task 1: Minimal Fixed Mobile Hamburger Button -->
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Toggle navigation"
+    >
+      <span class="nav-toggle__line" aria-hidden="true"></span>
+      <span class="nav-toggle__line" aria-hidden="true"></span>
+    </button>
+
+    <!-- Task 2 & 3: Full-Screen Blur Mobile Navigation Overlay -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+      <ul class="mobile-nav__list">
+        <li class="mobile-nav__item">
+          <a href="#top" class="mobile-nav__link">Home</a>
+        </li>
+        <li class="mobile-nav__item">
+          <a href="#work" class="mobile-nav__link">Work</a>
+        </li>
+        <li class="mobile-nav__item">
+          <a href="#about" class="mobile-nav__link">About</a>
+        </li>
+        <li class="mobile-nav__item">
+          <a href="#contact" class="mobile-nav__link">Contact</a>
+        </li>
+      </ul>
+    </nav>
+
     <main id="top">
       <!-- Step 4: The Hero & Japanese Scramble -->
       <section class="hero section" aria-labelledby="hero-heading">
-        <div class="container">
-          <p class="eyebrow">Odisha, India · Creative Frontend Engineer</p>
+        <div class="hero__floating-bg" aria-hidden="true">
+          <div class="float-item float-item--1">
+            <span class="float-item__icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </span>
+            <span>3D Worlds</span>
+          </div>
+          <div class="float-item float-item--2">
+            <span class="float-item__icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <span>Instant Speed</span>
+          </div>
+          <div class="float-item float-item--3">
+            <span class="float-item__icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span>Privacy First</span>
+          </div>
+          <div class="float-item float-item--4">
+            <span class="float-item__icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <span>Apps &amp; Games</span>
+          </div>
+          <div class="float-item float-item--5">
+            <span class="float-item__icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span>Built by Teams</span>
+          </div>
+          <div class="float-item float-item--6">
+            <span class="float-item__icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </span>
+            <span>Real Problems Solved</span>
+          </div>
+          <div class="float-item float-item--7">
+            <span class="float-item__icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </span>
+            <span>Phone &amp; Desktop</span>
+          </div>
+          <div class="float-item float-item--8">
+            <span class="float-item__icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span>Crafted for People</span>
+          </div>
+        </div>
+        <div class="container hero__container">
+          <div class="status-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Available for new projects</span>
+          </div>
           <h1
             id="hero-heading"
             class="hero__title"
-            data-text="I engineer high-performance digital experiences."
-            aria-label="I engineer high-performance digital experiences."
+            data-text="I build software, shape strategies, and lead teams."
+            aria-label="I build software, shape strategies, and lead teams."
           >
-            I engineer high-performance digital experiences.
+            I build software, <span class="highlight">shape strategies</span>, and lead teams.
           </h1>
-          <p class="hero__lead">
-            Crafting browser-native 3D engines, real-time collaborative software, and disciplined
-            interfaces built for speed.
+          <p class="founder-roles">
+            FOUNDER OF <strong>SHIKSHA MITRA</strong>, <strong>CRAMAQUEST</strong> &amp;
+            <strong>UNTANGLO</strong>
           </p>
+          <p class="hero__lead">
+            From engineering cross-platform apps for Linux, Windows, and the web to researching
+            market trends and leading teams &mdash; I like figuring out how things work and
+            turning rough ideas into real products.
+          </p>
+          <div class="hero__actions">
+            <a href="#work" class="hero-btn hero-btn--primary">Explore Work</a>
+            <a href="#contact" class="hero-btn hero-btn--secondary sweep-link">Get in Touch</a>
+          </div>
         </div>
 
         <!-- CSS-only Infinite Marquee -->
         <div class="marquee" aria-label="Core disciplines">
           <div class="marquee__track">
             <span class="marquee__item">
-              FRONTEND ENGINEER ✦ THREE.JS ✦ REACT ✦ WEBGL ✦ UI/UX ✦
+              APPS &amp; GAMES ✦ 3D WORLDS ✦ FAST SOFTWARE ✦ REAL-WORLD PRODUCTS ✦ TEAM LEADERSHIP ✦
             </span>
             <span class="marquee__item" aria-hidden="true">
-              FRONTEND ENGINEER ✦ THREE.JS ✦ REACT ✦ WEBGL ✦ UI/UX ✦
+              APPS &amp; GAMES ✦ 3D WORLDS ✦ FAST SOFTWARE ✦ REAL-WORLD PRODUCTS ✦ TEAM LEADERSHIP ✦
             </span>
             <span class="marquee__item" aria-hidden="true">
-              FRONTEND ENGINEER ✦ THREE.JS ✦ REACT ✦ WEBGL ✦ UI/UX ✦
+              APPS &amp; GAMES ✦ 3D WORLDS ✦ FAST SOFTWARE ✦ REAL-WORLD PRODUCTS ✦ TEAM LEADERSHIP ✦
             </span>
             <span class="marquee__item" aria-hidden="true">
-              FRONTEND ENGINEER ✦ THREE.JS ✦ REACT ✦ WEBGL ✦ UI/UX ✦
+              APPS &amp; GAMES ✦ 3D WORLDS ✦ FAST SOFTWARE ✦ REAL-WORLD PRODUCTS ✦ TEAM LEADERSHIP ✦
             </span>
           </div>
         </div>
@@ -93,71 +185,167 @@
       <section id="work" class="work section" aria-labelledby="work-heading">
         <div class="container">
           <div class="section-head">
-            <h2 id="work-heading" class="section-title">Selected Works</h2>
-            <p class="section-meta">Five engineered systems — click any frame to inspect</p>
+            <h2 id="work-heading" class="section-title">Things I&rsquo;ve Built</h2>
+            <p class="section-meta">
+              Five projects I had fun putting together — click any card to peek inside
+            </p>
           </div>
 
           <div id="projects-grid" class="projects-grid"></div>
         </div>
       </section>
 
-      <!-- Step 6: The Signature & Footer -->
-      <section id="signature" class="signature section" aria-labelledby="signature-heading">
-        <div class="container signature__grid">
-          <div class="signature__copy">
-            <h2 id="signature-heading" class="signature__heading">
-              Let&rsquo;s build <em>something.</em>
-            </h2>
-            <p class="signature__bio">
-              I&rsquo;m Amrit — a full-stack web developer and creative technologist based in
-              Odisha, India, focused on WebGL 3D graphics, voxel game engines, real-time Firebase
-              systems, and open-source desktop tools.
-            </p>
-            <div id="contact" class="signature__contact">
-              <span class="contact-label">Direct Inquiry</span>
-              <a href="mailto:amritprasadpanda@gmail.com" class="contact-email">
-                amritprasadpanda@gmail.com
-              </a>
-              <div class="contact-links">
-                <a
-                  href="https://github.com/Amrit-droid-og"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-link"
-                >
-                  GitHub ↗
-                </a>
-                <span class="contact-sep" aria-hidden="true">·</span>
-                <span class="contact-location">Odisha, India</span>
-              </div>
+      <!-- Task 4: Multi-Disciplinary About Section -->
+      <section id="about" class="about section" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="about__grid">
+            <div class="about__intro">
+              <h2 id="about-heading" class="section-title">
+                A little bit <em>about me.</em>
+              </h2>
+              <p class="about__lead">
+                I&rsquo;m Amrit, a builder based in Odisha, India. Most people put engineers,
+                researchers, and team leads in separate boxes, but I&rsquo;ve always liked wearing
+                all three hats. Whether I&rsquo;m writing cross-platform code or figuring out how a
+                product actually reaches the people who need it, I care most about shipping things
+                that genuinely help.
+              </p>
             </div>
+
+            <figure class="signature__portrait">
+              <div class="portrait-frame">
+                <img
+                  src="./profile.jpg"
+                  alt="Amrit Prasad Panda portrait"
+                  width="815"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                  class="portrait-img"
+                />
+              </div>
+              <figcaption class="portrait-caption">
+                <span class="portrait-sign">Amrit Panda</span>
+                <span class="portrait-location">Odisha, India</span>
+              </figcaption>
+            </figure>
           </div>
 
-          <figure class="signature__portrait">
-            <div class="portrait-frame">
-              <img
-                src="./profile.jpg"
-                alt="Amrit Prasad Panda portrait"
-                width="815"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                class="portrait-img"
-              />
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <span class="pillar-card__index">01 · The Engineer</span>
+              <h3 class="pillar-card__title">Web, Desktop &amp; Mobile</h3>
+              <p class="pillar-card__body">
+                I build across platforms &mdash; from interactive web apps and 3D browser engines
+                to native desktop software for Linux and Windows, plus mobile apps. If a tool
+                needs to feel fast and dependable on real hardware, I want to write it.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <span class="pillar-card__index">02 · The Strategist &amp; Researcher</span>
+              <h3 class="pillar-card__title">Figuring Out What Matters</h3>
+              <p class="pillar-card__body">
+                Writing clean code doesn&rsquo;t mean much if nobody needs what you built. I dig
+                into market trends, talk to real users, and test assumptions early so we know
+                <em>what</em> to build before obsessing over <em>how</em>.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <span class="pillar-card__index">03 · The Leader</span>
+              <h3 class="pillar-card__title">Driving Products Home</h3>
+              <p class="pillar-card__body">
+                Ideas only turn into real products when a team clicks. I lead teams across Shiksha
+                Mitra, CramaQuest, and Untanglo &mdash; keeping everyone aligned, clearing
+                roadblocks, and pushing projects across the finish line.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 6: Contact & Socials -->
+      <section id="contact" class="signature section" aria-labelledby="signature-heading">
+        <div class="container">
+          <h2 id="signature-heading" class="signature__heading">
+            Let&rsquo;s build <em>something.</em>
+          </h2>
+          <p class="signature__bio">
+            Got a cool idea, need someone who can bridge code and strategy, or just want to chat?
+            Drop me a line.
+          </p>
+          <div class="contact-links">
+            <div class="contact-item">
+              <span class="contact-label">Phone</span>
+              <a href="tel:+917008863071" class="social-link social-link--phone">
+                <span class="social-link__text">+91 7008863071</span>
+                <span class="social-link__arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
-            <figcaption class="portrait-caption">
-              <span class="portrait-sign">Amrit Panda</span>
-              <span class="portrait-coords">20.2961° N, 85.8245° E</span>
-            </figcaption>
-          </figure>
+
+            <div class="contact-item">
+              <span class="contact-label">Discord</span>
+              <button
+                id="discord-copy-btn"
+                type="button"
+                class="social-link social-link--button"
+                aria-label="Copy Discord username amrit_crazy_vinez"
+              >
+                <span id="discord-copy-text" class="social-link__text">amrit_crazy_vinez</span>
+                <span class="social-link__arrow" aria-hidden="true">⎘</span>
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Instagram</span>
+              <a
+                href="https://instagram.com/amritsan.cv"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <span class="social-link__text">amritsan.cv</span>
+                <span class="social-link__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Instagram Alt</span>
+              <a
+                href="https://instagram.com/amrit_crazy_vinez"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <span class="social-link__text">amrit_crazy_vinez</span>
+                <span class="social-link__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="contact-item contact-item--wide">
+              <span class="contact-label">Email</span>
+              <a href="mailto:amritprasadpanda@gmail.com" class="social-link">
+                <span class="social-link__text">amritprasadpanda@gmail.com</span>
+                <span class="social-link__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <span>© <span id="footer-year">2026</span> Amrit Prasad Panda</span>
-        <span>Built in pure HTML, CSS &amp; Vanilla JS</span>
+        <span>© <span id="footer-year">2026</span> Amrit Prasad Panda · Odisha, India</span>
+        <a
+          href="https://github.com/Amrit-droid-og"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-link sweep-link"
+        >
+          github.com/amrit-droid-og ↗
+        </a>
       </div>
     </footer>
 
@@ -179,7 +367,19 @@
           </button>
         </header>
 
-        <div class="project-dialog__body">
+        <div id="dialog-body" class="project-dialog__body">
+          <div class="project-dialog__hero">
+            <img
+              id="dialog-hero-img"
+              src=""
+              alt=""
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              class="project-dialog__hero-img"
+            />
+          </div>
           <p id="dialog-description" class="project-dialog__description"></p>
           <div id="dialog-stack" class="project-dialog__stack" aria-label="Tech stack"></div>
           <div id="dialog-gallery" class="project-dialog__gallery"></div>
@@ -207,6 +407,11 @@
         </footer>
       </div>
     </dialog>
+
+    <!-- Feature 1: Anime Japanese Character Transition -->
+    <div id="anime-transition" aria-hidden="true">
+      <span class="jp-char">起</span>
+    </div>
 
     <script type="module" src="./script.js"></script>
   </body>
