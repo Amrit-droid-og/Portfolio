@@ -591,6 +591,22 @@ button {
   will-change: transform, opacity;
 }
 
+.hero__name {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero__slogan {
+  display: block;
+}
+
 .hero__title .highlight {
   color: var(--accent);
   font-style: italic;
@@ -612,13 +628,23 @@ button {
 }
 
 .scramble-char {
-  display: inline-block;
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+
+.scramble-char::after {
+  content: attr(data-g);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -45%);
   font-family: var(--font-mono);
-  font-size: 0.7em;
-  width: 1ch;
-  text-align: center;
-  vertical-align: baseline;
+  font-size: 0.55em;
+  font-style: normal;
+  line-height: 1;
   color: var(--accent);
+  -webkit-text-fill-color: var(--accent);
+  pointer-events: none;
 }
 
 .hero__lead {
@@ -937,6 +963,18 @@ button {
   .project-card__open:focus-visible .project-card__overlay {
     opacity: 1;
   }
+}
+
+.project-card__status,
+.project-dialog__status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.project-dialog__status {
+  margin: 0 0 var(--space-3);
 }
 
 .project-card__overlay-title {

@@ -98,7 +98,7 @@ export function createVideoFolderCard({ lenis } = {}) {
   card.className = 'project-card folder-card';
   const peeks = items
     .slice(0, 3)
-    .map((it, i) => `<img class="folder__thumb folder__thumb--${i + 1}" src="${escapeHtml(it.thumbnail)}" alt="" loading="lazy" decoding="async" />`)
+    .map((it, i) => `<img class="folder__thumb folder__thumb--${i + 1}" src="${escapeHtml(it.thumbnail)}" alt="" width="640" height="360" loading="lazy" decoding="async" />`)
     .join('');
   card.innerHTML = `
     <button type="button" class="folder" aria-expanded="false" aria-controls="video-fan"
@@ -145,7 +145,7 @@ export function createVideoFolderCard({ lenis } = {}) {
             aria-label="Play ${escapeHtml(it.title)} (${escapeHtml(it.tag)})">
             <span class="video-card__inner">
               <span class="video-card__thumb">
-                <img src="${escapeHtml(it.thumbnail)}" alt="" loading="lazy" decoding="async" />
+                <img src="${escapeHtml(it.thumbnail)}" alt="" width="640" height="360" loading="lazy" decoding="async" />
                 <span class="video-card__play">${PLAY_ICON}</span>
               </span>
               <span class="video-card__text">

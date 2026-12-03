@@ -7,6 +7,8 @@ import { createVideoFolderCard } from './video-folder.js';
 const PROJECTS = [
   {
     id: 'linkdrop',
+    status: 'Live web app · open source',
+    imageAlt: 'LinkDrop landing page reading Tame the Group Chat',
     title: 'LinkDrop',
     tagline: 'Group plans and shared expenses on one live link',
     description:
@@ -21,6 +23,8 @@ const PROJECTS = [
   },
   {
     id: 'civiclens',
+    status: 'MVP · open source',
+    imageAlt: 'CivicLens live hazard map showing clustered, colour-coded reports',
     title: 'CivicLens',
     tagline: 'One prioritised incident instead of fifty duplicate reports',
     description:
@@ -35,6 +39,8 @@ const PROJECTS = [
   },
   {
     id: 'quickdraft',
+    status: 'Private project',
+    imageAlt: 'QuickDraft landing page reading Design React UIs at Warp Speed',
     title: 'QuickDraft',
     tagline: 'Design MUI interfaces visually, export real React code',
     description:
@@ -50,6 +56,8 @@ const PROJECTS = [
   },
   {
     id: 'androidctrl',
+    status: 'Open source',
+    imageAlt: "Illustration of the Android Control app on a phone, asking to approve an AI agent's file edit",
     title: 'Android Control',
     tagline: 'Drive Claude Code, OpenCode and Antigravity from your phone',
     description:
@@ -64,6 +72,8 @@ const PROJECTS = [
   },
   {
     id: 'shikshamitra',
+    status: 'Website being rebuilt',
+    imageAlt: 'ShikshaMitra website announcing that it is being rebuilt',
     title: 'ShikshaMitra',
     tagline: 'An education startup I founded: “Learn to empower”',
     description:
@@ -139,7 +149,8 @@ function renderFinalHeadline(heading, targetText) {
 }
 
 function runHeroScramble() {
-  const heading = document.getElementById('hero-heading');
+  // Only the slogan scrambles; the name above it stays put.
+  const heading = document.getElementById('hero-heading-text');
   if (!heading) return;
 
   const targetText = heading.dataset.text || heading.textContent.trim();
@@ -184,8 +195,11 @@ function runHeroScramble() {
       slots.push(null);
     } else {
       const span = document.createElement('span');
+      // The real character holds its exact space (invisible) and the scrambled glyph is
+      // drawn on top, so the text never re-wraps while it animates: no layout shift.
       span.className = 'scramble-char';
-      span.textContent = KATAKANA_CHARS[i % KATAKANA_CHARS.length];
+      span.textContent = ch;
+      span.dataset.g = KATAKANA_CHARS[i % KATAKANA_CHARS.length];
       targetParent.appendChild(span);
       slots.push({ node: span, target: ch, resolved: false });
     }
@@ -211,10 +225,10 @@ function runHeroScramble() {
 
       if (i < resolvedCount) {
         slot.node.className = '';
-        slot.node.textContent = slot.target;
+        delete slot.node.dataset.g;
         slot.resolved = true;
       } else {
-        slot.node.textContent = KATAKANA_CHARS[(i + tickStep) % KATAKANA_CHARS.length];
+        slot.node.dataset.g = KATAKANA_CHARS[(i + tickStep) % KATAKANA_CHARS.length];
       }
     }
 
@@ -238,6 +252,7 @@ function initProjects() {
   const galleryEl = document.getElementById('dialog-gallery');
   const sourceEl = document.getElementById('dialog-source');
   const liveEl = document.getElementById('dialog-live');
+  const statusEl = document.getElementById('dialog-status');
 
   if (!grid || !dialog) return;
 
@@ -261,7 +276,7 @@ function initProjects() {
         <div class="project-card__media">
           <img
             src="${project.images.cover}"
-            alt="${project.title} cover"
+            alt="${project.imageAlt || `${project.title} by Amrit Prasad Panda`}"
             width="1200"
             height="750"
             loading="lazy"
@@ -269,7 +284,7 @@ function initProjects() {
             class="project-card__img"
           />
           <div class="project-card__overlay" aria-hidden="true">
-            <h3 class="project-card__overlay-title">${project.title}</h3>
+            <p class="project-card__overlay-title">${project.title}</p>
             <p class="project-card__overlay-tech">${techText}</p>
           </div>
         </div>
@@ -278,6 +293,7 @@ function initProjects() {
         <h3 class="project-card__title">${project.title}</h3>
         <p class="project-card__tagline">${project.tagline}</p>
         <span class="project-card__meta">${techText}</span>
+        <span class="project-card__status">${project.status}</span>
         <div class="project-card__links">${links}</div>
       </div>
     `;
@@ -294,11 +310,12 @@ function initProjects() {
   function openProjectDialog(project) {
     if (heroImgEl) {
       heroImgEl.src = project.images.cover;
-      heroImgEl.alt = `${project.title} screenshot`;
+      heroImgEl.alt = project.imageAlt || `${project.title} screenshot`;
     }
     titleEl.textContent = project.title;
     taglineEl.textContent = project.tagline;
     descEl.textContent = project.description;
+    if (statusEl) statusEl.textContent = `Status: ${project.status}`;
 
     stackEl.replaceChildren(
       ...project.techStack.map((tech) => {
