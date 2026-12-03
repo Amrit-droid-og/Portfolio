@@ -2,7 +2,7 @@
 
 An immersive, cyberpunk-modern, and premium developer portfolio website designed to showcase software engineering projects, content creation highlights, and interactive spatial simulation modules.
 
-🚀 **Live Site:** [https://amrit-droid-og.github.io/Portfolio/](https://amrit-droid-og.github.io/Portfolio/)
+🚀 **Live Site:** [https://amrit-dev.netlify.app](https://amrit-dev.netlify.app)
 
 ---
 
@@ -72,10 +72,10 @@ npm run build
 
 ## 🚀 Deployment
 
-This project is configured with **GitHub Actions** for automatic deployment to **GitHub Pages**. 
+The site is hosted on **Netlify** at [amrit-dev.netlify.app](https://amrit-dev.netlify.app).
 
-On every push to the `main` branch:
-1. The GitHub runner spins up Node.js.
-2. Installs clean dependencies (`npm ci`).
-3. Builds the production bundle (`npm run build`).
-4. Deploys the `./dist` folder assets directly to your GitHub Pages site.
+Every push to the `feat/vanilla-rebuild` branch triggers a Netlify build:
+1. Netlify installs dependencies and runs `npm run build` (Node 22, see `netlify.toml`).
+2. The `dist/` folder is published to production.
+
+Build status and logs: https://app.netlify.com/projects/amrit-dev/deploys
