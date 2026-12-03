@@ -7,7 +7,7 @@ export const PROFILE_DETAILS = {
   name: 'Amrit Prasad Panda',
   age: '[Your age]',
   experience: '[X] years building software',
-  role: 'Developer & founder',
+  role: 'Developer · Video Editor · Founder',
   location: 'Odisha, India',
 };
 

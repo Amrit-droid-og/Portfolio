@@ -1,29 +1,17 @@
 import { initSmoothScroll, initScrollObject } from './smooth-scroll.js';
 import { initProfileHud } from './profile-hud.js';
+import { createVideoFolderCard } from './video-folder.js';
 
-// Verified portfolio project dataset
+// Projects pulled from github.com/Amrit-droid-og (descriptions, stacks and links from each repo).
+// `githubUrl: ''` hides the source link (used for private repos).
 const PROJECTS = [
   {
-    id: 'blockcraft',
-    title: 'BlockCraft',
-    tagline: 'Proving a browser can handle a real 3D sandbox',
-    description:
-      'I wanted anyone with a laptop — even on Linux or low-end school hardware — to jump into a Minecraft-style world with zero downloads or installs. I built a custom voxel engine that splits the heavy math off the main thread so exploring endless terrain stays smooth for anyone with a link.',
-    techStack: ['Three.js', 'WebGL', 'Web Workers', 'Vite'],
-    liveUrl: '',
-    githubUrl: 'https://github.com/Amrit-droid-og/BlockCraft',
-    images: {
-      cover: './projects/blockcraft/cover.webp',
-      gallery: ['./projects/blockcraft/gallery-1.webp', './projects/blockcraft/gallery-2.webp'],
-    },
-  },
-  {
     id: 'linkdrop',
-    title: 'LinkDrop.io',
-    tagline: 'Fixing messy group trip planning with one shared link',
+    title: 'LinkDrop',
+    tagline: 'Group plans and shared expenses on one live link',
     description:
-      'Friend groups always hit the same wall when planning trips: buried polls, forgotten expenses, and five different apps. I built LinkDrop so anyone can spin up one shared page where the whole crew can split bills, vote on plans, and stay aligned without even creating an account.',
-    techStack: ['React 18', 'Firebase Firestore', 'Firebase Hosting', 'Tailwind CSS', 'Vite 5'],
+      'Group chats are great for talking and terrible for planning. LinkDrop turns one shared link into a live board for the whole group: automatic expense splitting that works out who owes whom, a real-time itinerary, RSVPs, polls and checklists. No downloads, no mandatory sign-up.',
+    techStack: ['React', 'Firebase Firestore', 'Tailwind CSS', 'Vite'],
     liveUrl: 'https://linkdrop.web.app',
     githubUrl: 'https://github.com/Amrit-droid-og/LinkDrop',
     images: {
@@ -32,45 +20,60 @@ const PROJECTS = [
     },
   },
   {
-    id: 'whisperhall-3d',
-    title: 'WhisperHall 3D',
-    tagline: 'An interactive 3D virtual library right in your browser',
+    id: 'civiclens',
+    title: 'CivicLens',
+    tagline: 'One prioritised incident instead of fifty duplicate reports',
     description:
-      'I wanted online reading and quiet study spaces to feel warm and spatial instead of like another flat web page. WhisperHall 3D lets you walk through a 3D reading hall, browse interactive bookshelves, and pick up real books with friends.',
-    techStack: ['Three.js', 'WebGL', 'JavaScript', 'GitHub Pages'],
-    liveUrl: 'https://amrit-droid-og.github.io/whisperhall-3d/',
-    githubUrl: 'https://github.com/Amrit-droid-og/whisperhall-3d',
+      'Cities get flooded with reports about the same pothole. CivicLens classifies incident photos, merges reports within 50 metres using DBSCAN on real-world distances, scores urgency from 0 to 100 with transparent rules (hazards near schools and hospitals escalate), and routes each incident to the right department with an audit trail.',
+    techStack: ['Python', 'Streamlit', 'DBSCAN clustering', 'Computer vision'],
+    liveUrl: '',
+    githubUrl: 'https://github.com/Amrit-droid-og/CivicLens',
     images: {
-      cover: './projects/whisperhall-3d/cover.webp',
-      gallery: ['./projects/whisperhall-3d/gallery-1.webp'],
+      cover: './projects/civiclens/cover.webp',
+      gallery: ['./projects/civiclens/gallery-1.webp', './projects/civiclens/gallery-2.webp'],
     },
   },
   {
-    id: 'fixzit',
-    title: 'Fixzit',
-    tagline: 'Turning strong ideas into working ventures',
+    id: 'quickdraft',
+    title: 'QuickDraft',
+    tagline: 'Design MUI interfaces visually, export real React code',
     description:
-      'Good ideas often stall because founders cannot find the right mix of engineering, design, and launch strategy. Fixzit scopes, builds, and ships full product ventures under clear, fixed packages with full IP handover.',
-    techStack: ['Product Strategy', 'UI/UX', 'Web Engineering', 'GitHub Pages'],
-    liveUrl: 'https://amrit-droid-og.github.io/Fixzit-official/',
-    githubUrl: 'https://github.com/Amrit-droid-og/Fixzit-official',
+      'A Canva-like builder for MUI React designers. Drag, drop and customise MUI components with their real props and themes, then export clean, production-ready React code. Built for prototyping dashboards, forms and UI kits fast.',
+    techStack: ['React', 'Material UI', 'JavaScript', 'CSS'],
+    liveUrl: '',
+    githubUrl: '', // private repository
+    private: true,
     images: {
-      cover: './projects/fixzit/cover.webp',
-      gallery: ['./projects/fixzit/gallery-1.webp', './projects/fixzit/gallery-2.webp'],
+      cover: './projects/quickdraft/cover.webp',
+      gallery: [],
     },
   },
   {
-    id: 'arvr',
-    title: 'Night VR Forest',
-    tagline: 'An atmospheric WebVR forest experience built with A-Frame',
+    id: 'androidctrl',
+    title: 'Android Control',
+    tagline: 'Drive Claude Code, OpenCode and Antigravity from your phone',
     description:
-      'An interactive night-time VR road and forest scene that runs directly in desktop and mobile browsers without any app store download — built to explore spatial storytelling and lighting in WebXR.',
-    techStack: ['A-Frame', 'WebXR', '3D Graphics', 'GitHub Pages'],
-    liveUrl: 'https://amrit-droid-og.github.io/ARVR/',
-    githubUrl: 'https://github.com/Amrit-droid-og/ARVR',
+      'Long AI coding sessions keep pausing for approvals while you are away from the desk. AndroidCtrl bridges those desktop sessions to an Android app over a private Tailscale mesh: live terminals, one-tap permission approvals, and tmux-backed sessions that survive disconnects. No cloud relay, no running costs.',
+    techStack: ['Kotlin', 'Jetpack Compose', 'TypeScript', 'Fastify', 'Tailscale'],
+    liveUrl: '',
+    githubUrl: 'https://github.com/Amrit-droid-og/androidctrl',
     images: {
-      cover: './projects/arvr/cover.webp',
-      gallery: ['./projects/arvr/gallery-1.webp'],
+      cover: './projects/androidctrl/cover.webp',
+      gallery: [],
+    },
+  },
+  {
+    id: 'trust-browser',
+    title: 'Trust Browser',
+    tagline: 'A privacy-first browser that puts you in control',
+    description:
+      'An open-source browser built for privacy: it blocks ads and trackers, strips telemetry and keeps your data yours, with an automatic reader view, tasks for grouping tabs, full-text search across visited pages and password-manager integration.',
+    techStack: ['JavaScript', 'Chromium', 'HTML & CSS'],
+    liveUrl: '',
+    githubUrl: 'https://github.com/Amrit-droid-og/Trust-Browser',
+    images: {
+      cover: './projects/trust-browser/cover.webp',
+      gallery: ['./projects/trust-browser/gallery-1.webp', './projects/trust-browser/gallery-2.webp'],
     },
   },
 ];
@@ -129,7 +132,7 @@ function runHeroScramble() {
   if (!heading) return;
 
   const targetText = heading.dataset.text || heading.textContent.trim();
-  const highlightWord = 'shape strategies';
+  const highlightWord = 'edit videos';
   const hiStart = targetText.indexOf(highlightWord);
   const hiEnd = hiStart === -1 ? -1 : hiStart + highlightWord.length;
 
@@ -226,44 +229,55 @@ function initProjects() {
 
   if (!grid || !dialog) return;
 
-  // Option A: 1 (full) -> 2 & 3 (50/50) -> 4 (full) -> 5 (full)
-  const fullIndices = new Set([0, 3, 4]);
-
-  PROJECTS.forEach((project, idx) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = `project-card${fullIndices.has(idx) ? ' project-card--full' : ''}`;
-    card.setAttribute('aria-label', `Inspect ${project.title}`);
+  PROJECTS.forEach((project) => {
+    const card = document.createElement('article');
+    card.className = 'project-card';
 
     const techText = project.techStack.join(' · ');
+    const links = [
+      project.liveUrl &&
+        `<a class="project-card__link" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">Live demo ↗<span class="visually-hidden"> for ${project.title}</span></a>`,
+      project.githubUrl &&
+        `<a class="project-card__link" href="${project.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="visually-hidden"> repository for ${project.title}</span></a>`,
+      project.private && '<span class="project-card__private">Private repo</span>',
+    ]
+      .filter(Boolean)
+      .join('');
 
     card.innerHTML = `
-      <div class="project-card__media">
-        <img
-          src="${project.images.cover}"
-          alt="${project.title} screenshot"
-          width="1200"
-          height="750"
-          loading="lazy"
-          decoding="async"
-          class="project-card__img"
-        />
-        <div class="project-card__overlay" aria-hidden="true">
-          <h3 class="project-card__overlay-title">${project.title}</h3>
-          <p class="project-card__overlay-tech">${techText}</p>
+      <button type="button" class="project-card__open" aria-label="Inspect ${project.title}">
+        <div class="project-card__media">
+          <img
+            src="${project.images.cover}"
+            alt="${project.title} cover"
+            width="1200"
+            height="750"
+            loading="lazy"
+            decoding="async"
+            class="project-card__img"
+          />
+          <div class="project-card__overlay" aria-hidden="true">
+            <h3 class="project-card__overlay-title">${project.title}</h3>
+            <p class="project-card__overlay-tech">${techText}</p>
+          </div>
         </div>
-      </div>
+      </button>
       <div class="project-card__caption">
         <h3 class="project-card__title">${project.title}</h3>
+        <p class="project-card__tagline">${project.tagline}</p>
         <span class="project-card__meta">${techText}</span>
+        <div class="project-card__links">${links}</div>
       </div>
     `;
 
-    card.addEventListener('click', () => {
+    card.querySelector('.project-card__open').addEventListener('click', () => {
       triggerAnimeTransition(() => openProjectDialog(project));
     });
     grid.appendChild(card);
   });
+
+  // 6th card: the interactive "Video Editing" folder.
+  grid.appendChild(createVideoFolderCard({ lenis }));
 
   function openProjectDialog(project) {
     if (heroImgEl) {
