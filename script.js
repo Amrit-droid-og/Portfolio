@@ -113,18 +113,28 @@ function runLoader() {
 }
 
 /* ─── STEP 4: HERO JAPANESE KATAKANA SCRAMBLE (Zero CLS + Highlight Preserved) ─── */
-function renderFinalHeadline(heading, targetText, highlightWord) {
-  const start = targetText.indexOf(highlightWord);
-  if (start === -1) {
-    heading.textContent = targetText;
-    return;
+// Phrases in the headline that get the accent colour, all treated equally.
+const HEADLINE_HIGHLIGHTS = ['build software', 'edit videos', 'found ventures'];
+
+function highlightRanges(text) {
+  return HEADLINE_HIGHLIGHTS.map((w) => [text.indexOf(w), text.indexOf(w) + w.length])
+    .filter(([a]) => a !== -1)
+    .sort((x, y) => x[0] - y[0]);
+}
+
+function renderFinalHeadline(heading, targetText) {
+  const nodes = [];
+  let pos = 0;
+  for (const [a, b] of highlightRanges(targetText)) {
+    if (a > pos) nodes.push(document.createTextNode(targetText.slice(pos, a)));
+    const span = document.createElement('span');
+    span.className = 'highlight';
+    span.textContent = targetText.slice(a, b);
+    nodes.push(span);
+    pos = b;
   }
-  const before = document.createTextNode(targetText.slice(0, start));
-  const span = document.createElement('span');
-  span.className = 'highlight';
-  span.textContent = highlightWord;
-  const after = document.createTextNode(targetText.slice(start + highlightWord.length));
-  heading.replaceChildren(before, span, after);
+  if (pos < targetText.length) nodes.push(document.createTextNode(targetText.slice(pos)));
+  heading.replaceChildren(...nodes);
 }
 
 function runHeroScramble() {
@@ -132,12 +142,11 @@ function runHeroScramble() {
   if (!heading) return;
 
   const targetText = heading.dataset.text || heading.textContent.trim();
-  const highlightWord = 'edit videos';
-  const hiStart = targetText.indexOf(highlightWord);
-  const hiEnd = hiStart === -1 ? -1 : hiStart + highlightWord.length;
+  const ranges = highlightRanges(targetText);
+  const rangeOf = (i) => ranges.findIndex(([a, b]) => i >= a && i < b);
 
   if (prefersReducedMotion()) {
-    renderFinalHeadline(heading, targetText, highlightWord);
+    renderFinalHeadline(heading, targetText);
     return;
   }
 
@@ -152,18 +161,20 @@ function runHeroScramble() {
   const slots = [];
   const fragment = document.createDocumentFragment();
   let highlightWrap = null;
+  let currentRange = -1;
 
   for (let i = 0; i < totalChars; i += 1) {
     const ch = targetText[i];
-    const inHighlight = hiStart !== -1 && i >= hiStart && i < hiEnd;
+    const r = rangeOf(i);
 
-    if (inHighlight && !highlightWrap) {
+    if (r !== -1 && r !== currentRange) {
       highlightWrap = document.createElement('span');
       highlightWrap.className = 'highlight';
       fragment.appendChild(highlightWrap);
-    } else if (!inHighlight) {
+    } else if (r === -1) {
       highlightWrap = null;
     }
+    currentRange = r;
 
     const targetParent = highlightWrap || fragment;
 
@@ -187,7 +198,7 @@ function runHeroScramble() {
     const resolvedCount = Math.floor(progress * totalChars);
 
     if (progress >= 1) {
-      renderFinalHeadline(heading, targetText, highlightWord);
+      renderFinalHeadline(heading, targetText);
       heading.style.minHeight = '';
       return;
     }

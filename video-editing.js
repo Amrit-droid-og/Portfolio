@@ -31,9 +31,9 @@ export const videoEditingProjects = [
     vertical: false,
   },
   {
-    title: 'Creator Talking-Head Edit',
-    tag: 'Talking-Head / Creator',
-    thumbnail: './video-editing/creator-talking-head.webp',
+    title: 'My Transformation – Re-edit',
+    tag: 'Re-edit',
+    thumbnail: './video-editing/my-transformation.webp',
     videoUrl: 'https://drive.google.com/file/d/1LQtxON_Pd3zOC6qhI_EBWwZ54STjZvKW/view?usp=sharing',
     vertical: false,
   },
