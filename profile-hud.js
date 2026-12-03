@@ -5,8 +5,8 @@ import { gsap } from 'gsap';
    ════════════════════════════════════════════════════════════════════ */
 export const PROFILE_DETAILS = {
   name: 'Amrit Prasad Panda',
-  age: '16',
-  experience: '5+ years',
+  age: '15',
+  experience: '4+ years',
   role: 'Developer · Video Editor · Founder',
   location: 'Odisha, India',
 };
