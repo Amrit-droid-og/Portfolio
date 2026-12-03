@@ -1540,3 +1540,224 @@ button {
     display: none !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SMOOTH SCROLL (Lenis) + SCROLL-DRIVEN OBJECT
+   ═══════════════════════════════════════════════════════════════════════ */
+/* Lenis moves the page itself; native smooth scrolling would fight it. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.scroll-object {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50; /* above content, below the sticky header; never catches clicks */
+  width: clamp(110px, 13vw, 180px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.scroll-object__glow {
+  position: absolute;
+  inset: -35%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent) 0%, transparent 65%);
+  filter: blur(8px);
+}
+
+.scroll-object__svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+.scroll-object__svg .is-hidden-edge {
+  stroke-dasharray: 4 5;
+  opacity: 0.45;
+}
+
+.scroll-object__inner {
+  opacity: 0.7;
+}
+
+.scroll-object__inner circle {
+  fill: var(--accent);
+  stroke: none;
+}
+
+/* Softer on top of text-heavy content, and on small screens. */
+.scroll-object__svg,
+.scroll-object__glow {
+  opacity: 0.75;
+}
+
+@media (max-width: 768px) {
+  .scroll-object__svg,
+  .scroll-object__glow {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-object {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PROFILE PHOTO HUD CALLOUTS
+   ═══════════════════════════════════════════════════════════════════════ */
+.hud {
+  position: relative;
+}
+
+.hud .portrait-frame {
+  cursor: pointer;
+}
+
+.hud .portrait-frame:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.hud.is-open .portrait-img {
+  filter: grayscale(0%);
+}
+
+.hud__lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hud__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 70%, transparent));
+}
+
+.hud__dot {
+  fill: var(--accent);
+  stroke: var(--bg-surface);
+  stroke-width: 2;
+  visibility: hidden;
+}
+
+.hud__ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hud.is-open .hud__ring {
+  animation: hud-pulse 1.8s ease-out 0.3s infinite;
+}
+
+@keyframes hud-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.hud__cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hud__card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  max-width: 170px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border-hairline));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-surface) 86%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hud.is-open .hud__card {
+  pointer-events: auto;
+}
+
+.hud__label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hud__value {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-ink);
+}
+
+.hud__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 3;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-canvas) 85%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.hud.is-open:not(.is-pinned) .hud__hint {
+  opacity: 0;
+}
+
+@media (max-width: 767px) {
+  .hud__card {
+    max-width: 116px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+
+  .hud__label {
+    font-size: 0.5625rem;
+  }
+
+  .hud__value {
+    font-size: 0.75rem;
+  }
+}

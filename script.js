@@ -1,3 +1,6 @@
+import { initSmoothScroll, initScrollObject } from './smooth-scroll.js';
+import { initProfileHud } from './profile-hud.js';
+
 // Verified portfolio project dataset
 const PROJECTS = [
   {
@@ -309,11 +312,13 @@ function initProjects() {
     }
 
     dialog.showModal();
+    lenis?.stop();
     if (dialogBody) {
       dialogBody.scrollTop = 0;
     }
   }
 
+  dialog.addEventListener('close', () => lenis?.start());
   closeBtn?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) {
@@ -523,6 +528,9 @@ function initDiscordCopy() {
 }
 
 /* ─── BOOTSTRAP ─── */
+const lenis = initSmoothScroll();
+initScrollObject();
+initProfileHud();
 document.getElementById('footer-year').textContent = String(new Date().getFullYear());
 initProjects();
 initImageReveals();
