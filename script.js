@@ -63,17 +63,18 @@ const PROJECTS = [
     },
   },
   {
-    id: 'trust-browser',
-    title: 'Trust Browser',
-    tagline: 'A privacy-first browser that puts you in control',
+    id: 'shikshamitra',
+    title: 'ShikshaMitra',
+    tagline: 'An education startup I founded: “Learn to empower”',
     description:
-      'An open-source browser built for privacy: it blocks ads and trackers, strips telemetry and keeps your data yours, with an automatic reader view, tasks for grouping tabs, full-text search across visited pages and password-manager integration.',
-    techStack: ['JavaScript', 'Chromium', 'HTML & CSS'],
-    liveUrl: '',
-    githubUrl: 'https://github.com/Amrit-droid-og/Trust-Browser',
+      'ShikshaMitra is an education startup I founded and built. The site is currently being rebuilt from the ground up on new technology for stability, speed and reliability, so every learner gets an experience that does not break.',
+    techStack: ['Startup', 'EdTech', 'Firebase Hosting'],
+    liveUrl: 'https://shikshamitra-edu.web.app',
+    liveLabel: 'Visit site',
+    githubUrl: '',
     images: {
-      cover: './projects/trust-browser/cover.webp',
-      gallery: ['./projects/trust-browser/gallery-1.webp', './projects/trust-browser/gallery-2.webp'],
+      cover: './projects/shikshamitra/cover.webp',
+      gallery: [],
     },
   },
 ];
@@ -247,7 +248,7 @@ function initProjects() {
     const techText = project.techStack.join(' · ');
     const links = [
       project.liveUrl &&
-        `<a class="project-card__link" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">Live demo ↗<span class="visually-hidden"> for ${project.title}</span></a>`,
+        `<a class="project-card__link" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${project.liveLabel || 'Live demo'} ↗<span class="visually-hidden"> for ${project.title}</span></a>`,
       project.githubUrl &&
         `<a class="project-card__link" href="${project.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="visually-hidden"> repository for ${project.title}</span></a>`,
       project.private && '<span class="project-card__private">Private repo</span>',
