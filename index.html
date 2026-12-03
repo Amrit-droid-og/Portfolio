@@ -2,416 +2,455 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amrit Prasad Panda — Creative Frontend Engineer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amrit Prasad Panda — Developer building 3D web experiences and products</title>
     <meta
       name="description"
-      content="Portfolio of Amrit Prasad Panda — Frontend Engineer and Creative Technologist crafting high-performance WebGL, React, and open-source web experiences."
+      content="Amrit Prasad Panda is a developer in Odisha, India who builds 3D experiences for the browser, cross-platform apps, and the products and teams behind them."
     />
+    <link rel="canonical" href="https://amrit-dev.netlify.app/" />
+    <meta name="theme-color" content="#eef1ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1513" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Amrit Prasad Panda — Creative Frontend Engineer" />
+    <meta property="og:url" content="https://amrit-dev.netlify.app/" />
+    <meta property="og:site_name" content="Amrit Prasad Panda" />
+    <meta property="og:title" content="Amrit Prasad Panda — I turn rough ideas into real products" />
     <meta
       property="og:description"
-      content="High-performance WebGL, voxel engines, real-time systems, and editorial interfaces."
+      content="Developer building 3D experiences for the browser, cross-platform apps, and the products behind them."
     />
-    <meta property="og:image" content="./og-image.png" />
+    <meta property="og:image" content="https://amrit-dev.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Amrit Prasad Panda, developer. A small voxel island next to the name." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Amrit Prasad Panda — I turn rough ideas into real products" />
+    <meta
+      name="twitter:description"
+      content="Developer building 3D experiences for the browser, cross-platform apps, and the products behind them."
+    />
+    <meta name="twitter:image" content="https://amrit-dev.netlify.app/og-image.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Amrit Prasad Panda",
+        "url": "https://amrit-dev.netlify.app/",
+        "image": "https://amrit-dev.netlify.app/profile.webp",
+        "jobTitle": "Software developer",
+        "address": { "@type": "PostalAddress", "addressRegion": "Odisha", "addressCountry": "IN" },
+        "sameAs": ["https://github.com/Amrit-droid-og", "https://instagram.com/amritsan.cv"]
+      }
+    </script>
+
+    <link rel="preload" href="./fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Apply the saved theme before first paint so there is no flash. -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') d.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <!-- Feature 4: Scroll Progress Bar -->
-    <div id="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Step 3: Cinematic Loader -->
-    <div id="loader" class="loader" role="status" aria-label="Loading portfolio">
-      <div class="loader__inner">
-        <span class="loader__brand">AMRIT</span>
-        <div class="loader__track" aria-hidden="true">
-          <div id="loader-progress" class="loader__bar"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Minimal Editorial Header -->
     <header class="site-header">
       <div class="container site-header__inner">
-        <a href="#top" class="site-brand">Amrit Prasad Panda</a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#work" class="site-nav__link sweep-link">Work</a>
-          <a href="#about" class="site-nav__link sweep-link">About</a>
-          <a href="#contact" class="site-nav__link sweep-link">Contact</a>
+        <a href="#top" class="brand" aria-label="Amrit Prasad Panda, back to top">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path class="brand__top" d="M16 3 28 9.5 16 16 4 9.5Z" />
+            <path class="brand__left" d="M4 9.5 16 16v13L4 22.5Z" />
+            <path class="brand__right" d="M28 9.5 16 16v13l12-6.5Z" />
+          </svg>
+          <span>Amrit Panda</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menu
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
         </nav>
+
+        <button type="button" class="theme-toggle" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="theme-toggle__sun">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" />
+          </svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="theme-toggle__moon">
+            <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" />
+          </svg>
+        </button>
       </div>
     </header>
 
-    <!-- Task 1: Minimal Fixed Mobile Hamburger Button -->
-    <button
-      type="button"
-      class="nav-toggle"
-      aria-expanded="false"
-      aria-controls="mobile-nav"
-      aria-label="Toggle navigation"
-    >
-      <span class="nav-toggle__line" aria-hidden="true"></span>
-      <span class="nav-toggle__line" aria-hidden="true"></span>
-    </button>
+    <main id="main">
+      <section id="top" class="hero" aria-labelledby="hero-heading">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="hero__status"><span class="dot" aria-hidden="true"></span>Available for new projects</p>
+            <h1 id="hero-heading" class="hero__title">I turn rough ideas into real products.</h1>
+            <p class="hero__lead">
+              I’m Amrit Prasad Panda, a developer in Odisha, India. I build 3D experiences that run in
+              the browser, cross-platform apps for Linux, Windows and the web, and I lead the teams
+              behind Shiksha Mitra, CramaQuest and Untanglo.
+            </p>
+            <div class="hero__actions">
+              <a href="#work" class="btn btn--primary">See my work</a>
+              <a href="#contact" class="btn btn--ghost">Get in touch</a>
+              <!-- TODO(amrit): add your résumé as public/resume.pdf, then delete the `hidden` attribute below. -->
+              <a href="./resume.pdf" class="btn btn--ghost" download hidden>Download résumé</a>
+            </div>
+          </div>
 
-    <!-- Task 2 & 3: Full-Screen Blur Mobile Navigation Overlay -->
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
-      <ul class="mobile-nav__list">
-        <li class="mobile-nav__item">
-          <a href="#top" class="mobile-nav__link">Home</a>
-        </li>
-        <li class="mobile-nav__item">
-          <a href="#work" class="mobile-nav__link">Work</a>
-        </li>
-        <li class="mobile-nav__item">
-          <a href="#about" class="mobile-nav__link">About</a>
-        </li>
-        <li class="mobile-nav__item">
-          <a href="#contact" class="mobile-nav__link">Contact</a>
-        </li>
-      </ul>
-    </nav>
-
-    <main id="top">
-      <!-- Step 4: The Hero & Japanese Scramble -->
-      <section class="hero section" aria-labelledby="hero-heading">
-        <div class="hero__floating-bg" aria-hidden="true">
-          <div class="float-item float-item--1">
-            <span class="float-item__icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            </span>
-            <span>3D Worlds</span>
-          </div>
-          <div class="float-item float-item--2">
-            <span class="float-item__icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </span>
-            <span>Instant Speed</span>
-          </div>
-          <div class="float-item float-item--3">
-            <span class="float-item__icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </span>
-            <span>Privacy First</span>
-          </div>
-          <div class="float-item float-item--4">
-            <span class="float-item__icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </span>
-            <span>Apps &amp; Games</span>
-          </div>
-          <div class="float-item float-item--5">
-            <span class="float-item__icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            <span>Built by Teams</span>
-          </div>
-          <div class="float-item float-item--6">
-            <span class="float-item__icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            </span>
-            <span>Real Problems Solved</span>
-          </div>
-          <div class="float-item float-item--7">
-            <span class="float-item__icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            </span>
-            <span>Phone &amp; Desktop</span>
-          </div>
-          <div class="float-item float-item--8">
-            <span class="float-item__icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </span>
-            <span>Crafted for People</span>
-          </div>
+          <figure class="hero__art">
+            <canvas class="voxel" width="560" height="430" aria-hidden="true"></canvas>
+            <figcaption class="hero__art-caption">
+              A voxel island drawn live with Canvas 2D, no libraries. Hover to nudge the blocks.
+            </figcaption>
+          </figure>
         </div>
-        <div class="container hero__container">
-          <div class="status-badge">
-            <span class="dot" aria-hidden="true"></span>
-            <span>Available for new projects</span>
-          </div>
-          <h1
-            id="hero-heading"
-            class="hero__title"
-            data-text="I build software, shape strategies, and lead teams."
-            aria-label="I build software, shape strategies, and lead teams."
-          >
-            I build software, <span class="highlight">shape strategies</span>, and lead teams.
-          </h1>
-          <p class="founder-roles">
-            FOUNDER OF <strong>SHIKSHA MITRA</strong>, <strong>CRAMAQUEST</strong> &amp;
-            <strong>UNTANGLO</strong>
-          </p>
-          <p class="hero__lead">
-            From engineering cross-platform apps for Linux, Windows, and the web to researching
-            market trends and leading teams &mdash; I like figuring out how things work and
-            turning rough ideas into real products.
-          </p>
-          <div class="hero__actions">
-            <a href="#work" class="hero-btn hero-btn--primary">Explore Work</a>
-            <a href="#contact" class="hero-btn hero-btn--secondary sweep-link">Get in Touch</a>
-          </div>
-        </div>
+      </section>
 
-        <!-- CSS-only Infinite Marquee -->
-        <div class="marquee" aria-label="Core disciplines">
-          <div class="marquee__track">
-            <span class="marquee__item">
-              APPS &amp; GAMES ✦ 3D WORLDS ✦ FAST SOFTWARE ✦ REAL-WORLD PRODUCTS ✦ TEAM LEADERSHIP ✦
-            </span>
-            <span class="marquee__item" aria-hidden="true">
-              APPS &amp; GAMES ✦ 3D WORLDS ✦ FAST SOFTWARE ✦ REAL-WORLD PRODUCTS ✦ TEAM LEADERSHIP ✦
-            </span>
-            <span class="marquee__item" aria-hidden="true">
-              APPS &amp; GAMES ✦ 3D WORLDS ✦ FAST SOFTWARE ✦ REAL-WORLD PRODUCTS ✦ TEAM LEADERSHIP ✦
-            </span>
-            <span class="marquee__item" aria-hidden="true">
-              APPS &amp; GAMES ✦ 3D WORLDS ✦ FAST SOFTWARE ✦ REAL-WORLD PRODUCTS ✦ TEAM LEADERSHIP ✦
-            </span>
+      <section id="about" class="section about" aria-labelledby="about-heading">
+        <div class="container about__grid">
+          <figure class="about__portrait">
+            <picture>
+              <source srcset="./profile-640.webp 640w, ./profile.webp 815w" sizes="(min-width: 900px) 320px, 70vw" type="image/webp" />
+              <img
+                src="./profile.jpg"
+                alt="Illustrated portrait of Amrit in a dark suit and tie, smiling"
+                width="815"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+
+          <div class="about__body">
+            <h2 id="about-heading" class="section-title">Engineer, researcher, team lead</h2>
+            <p class="about__lead">
+              People usually put those three in separate boxes. I like wearing all three hats: writing the
+              code, working out whether anyone actually needs it, and keeping a team moving until it ships.
+            </p>
+
+            <dl class="hats">
+              <div class="hats__item">
+                <dt>Building</dt>
+                <dd>
+                  Interactive web apps, 3D engines that run in a browser tab, native desktop software for
+                  Linux and Windows, and mobile apps. If a tool has to feel fast on real hardware, I want to
+                  write it.
+                </dd>
+              </div>
+              <div class="hats__item">
+                <dt>Researching</dt>
+                <dd>
+                  Clean code means little if nobody needs it. I study market trends, talk to users and test
+                  assumptions early, so we know <em>what</em> to build before arguing about <em>how</em>.
+                </dd>
+              </div>
+              <div class="hats__item">
+                <dt>Leading</dt>
+                <dd>
+                  I founded and lead Shiksha Mitra, CramaQuest and Untanglo: keeping people aligned,
+                  clearing roadblocks and getting work across the finish line.
+                  <!-- TODO(amrit): add one line on what each venture does, plus links. -->
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <!-- Step 5: The "Ruthless Clarity" Projects -->
-      <section id="work" class="work section" aria-labelledby="work-heading">
+      <section id="skills" class="section skills" aria-labelledby="skills-heading">
+        <div class="container">
+          <h2 id="skills-heading" class="section-title">What I work with</h2>
+          <div class="skills__grid">
+            <div class="skill-group">
+              <h3>3D in the browser</h3>
+              <ul>
+                <li>Three.js</li>
+                <li>WebGL</li>
+                <li>A-Frame and WebXR</li>
+                <li>Web Workers</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Web apps</h3>
+              <ul>
+                <li>JavaScript</li>
+                <li>React</li>
+                <li>HTML and CSS</li>
+                <li>Tailwind CSS</li>
+                <li>Firebase (Firestore, Hosting)</li>
+                <li>Vite</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Desktop and mobile</h3>
+              <ul>
+                <!-- TODO(amrit): list the languages and frameworks you use here (e.g. which toolkit for Linux/Windows apps). -->
+                <li>Native apps for Linux</li>
+                <li>Native apps for Windows</li>
+                <li>Mobile apps</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Product and people</h3>
+              <ul>
+                <li>Product strategy</li>
+                <li>Market and user research</li>
+                <li>UI and UX design</li>
+                <li>Leading teams</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="section work" aria-labelledby="work-heading">
         <div class="container">
           <div class="section-head">
-            <h2 id="work-heading" class="section-title">Things I&rsquo;ve Built</h2>
-            <p class="section-meta">
-              Five projects I had fun putting together — click any card to peek inside
+            <h2 id="work-heading" class="section-title">Selected work</h2>
+            <p class="section-head__note">
+              Five projects, each built to fix a specific annoyance. More on
+              <a href="https://github.com/Amrit-droid-og" rel="noopener">GitHub</a>.
             </p>
           </div>
 
-          <div id="projects-grid" class="projects-grid"></div>
-        </div>
-      </section>
-
-      <!-- Task 4: Multi-Disciplinary About Section -->
-      <section id="about" class="about section" aria-labelledby="about-heading">
-        <div class="container">
-          <div class="about__grid">
-            <div class="about__intro">
-              <h2 id="about-heading" class="section-title">
-                A little bit <em>about me.</em>
-              </h2>
-              <p class="about__lead">
-                I&rsquo;m Amrit, a builder based in Odisha, India. Most people put engineers,
-                researchers, and team leads in separate boxes, but I&rsquo;ve always liked wearing
-                all three hats. Whether I&rsquo;m writing cross-platform code or figuring out how a
-                product actually reaches the people who need it, I care most about shipping things
-                that genuinely help.
-              </p>
-            </div>
-
-            <figure class="signature__portrait">
-              <div class="portrait-frame">
+          <div class="projects">
+            <!--
+              TODO(amrit): for each project, consider adding your role and one real result
+              (users, stars, a launch). Only add numbers you can back up.
+            -->
+            <article class="project project--featured" aria-labelledby="p-blockcraft">
+              <div class="project__media">
+                <!-- TODO(amrit): replace this cover with an in-game screenshot; the current one shows the GitHub page. -->
                 <img
-                  src="./profile.jpg"
-                  alt="Amrit Prasad Panda portrait"
-                  width="815"
-                  height="1024"
+                  src="./projects/blockcraft/cover.webp"
+                  srcset="./projects/blockcraft/cover-720.webp 720w, ./projects/blockcraft/cover.webp 1200w"
+                  sizes="(min-width: 1000px) 640px, 100vw"
+                  alt="BlockCraft's GitHub repository page, describing a Three.js voxel sandbox engine"
+                  width="1200"
+                  height="750"
                   loading="lazy"
                   decoding="async"
-                  class="portrait-img"
                 />
               </div>
-              <figcaption class="portrait-caption">
-                <span class="portrait-sign">Amrit Panda</span>
-                <span class="portrait-location">Odisha, India</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="pillars-grid">
-            <article class="pillar-card">
-              <span class="pillar-card__index">01 · The Engineer</span>
-              <h3 class="pillar-card__title">Web, Desktop &amp; Mobile</h3>
-              <p class="pillar-card__body">
-                I build across platforms &mdash; from interactive web apps and 3D browser engines
-                to native desktop software for Linux and Windows, plus mobile apps. If a tool
-                needs to feel fast and dependable on real hardware, I want to write it.
-              </p>
+              <div class="project__body">
+                <h3 id="p-blockcraft" class="project__title">BlockCraft</h3>
+                <p class="project__problem">A Minecraft-style sandbox that runs from a link, even on low-end school laptops.</p>
+                <p>
+                  Plenty of students on Linux or old hardware can’t install sandbox games. I wrote a voxel
+                  engine with procedural terrain and chunk meshing, and moved the heavy terrain maths into
+                  Web Workers so exploring stays smooth.
+                </p>
+                <ul class="tags" aria-label="Built with">
+                  <li>Three.js</li><li>WebGL</li><li>Web Workers</li><li>Vite</li>
+                </ul>
+                <div class="project__links">
+                  <a href="https://github.com/Amrit-droid-og/BlockCraft" rel="noopener">Source code<span class="visually-hidden"> for BlockCraft</span></a>
+                </div>
+              </div>
             </article>
 
-            <article class="pillar-card">
-              <span class="pillar-card__index">02 · The Strategist &amp; Researcher</span>
-              <h3 class="pillar-card__title">Figuring Out What Matters</h3>
-              <p class="pillar-card__body">
-                Writing clean code doesn&rsquo;t mean much if nobody needs what you built. I dig
-                into market trends, talk to real users, and test assumptions early so we know
-                <em>what</em> to build before obsessing over <em>how</em>.
-              </p>
+            <article class="project" aria-labelledby="p-linkdrop">
+              <div class="project__media">
+                <img
+                  src="./projects/linkdrop/cover.webp"
+                  srcset="./projects/linkdrop/cover-720.webp 720w, ./projects/linkdrop/cover.webp 1200w"
+                  sizes="(min-width: 1000px) 600px, 100vw"
+                  alt="LinkDrop home page with the headline “Tame the Group Chat.”"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="project__body">
+                <h3 id="p-linkdrop" class="project__title">LinkDrop</h3>
+                <p class="project__problem">Group trip planning on one shared page instead of five apps.</p>
+                <p>
+                  Polls get buried and expenses get forgotten. LinkDrop gives a group one link where everyone
+                  can split bills and vote on plans, without creating an account.
+                </p>
+                <ul class="tags" aria-label="Built with">
+                  <li>React</li><li>Firebase</li><li>Tailwind CSS</li><li>Vite</li>
+                </ul>
+                <div class="project__links">
+                  <a href="https://linkdrop.web.app" rel="noopener">Live site<span class="visually-hidden"> for LinkDrop</span></a>
+                  <a href="https://github.com/Amrit-droid-og/LinkDrop" rel="noopener">Source code<span class="visually-hidden"> for LinkDrop</span></a>
+                </div>
+              </div>
             </article>
 
-            <article class="pillar-card">
-              <span class="pillar-card__index">03 · The Leader</span>
-              <h3 class="pillar-card__title">Driving Products Home</h3>
-              <p class="pillar-card__body">
-                Ideas only turn into real products when a team clicks. I lead teams across Shiksha
-                Mitra, CramaQuest, and Untanglo &mdash; keeping everyone aligned, clearing
-                roadblocks, and pushing projects across the finish line.
-              </p>
+            <article class="project" aria-labelledby="p-whisperhall">
+              <div class="project__media">
+                <img
+                  src="./projects/whisperhall-3d/cover.webp"
+                  srcset="./projects/whisperhall-3d/cover-720.webp 720w, ./projects/whisperhall-3d/cover.webp 1200w"
+                  sizes="(min-width: 1000px) 600px, 100vw"
+                  alt="WhisperHall 3D: an isometric reading hall with desks, bookshelves and avatars"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="project__body">
+                <h3 id="p-whisperhall" class="project__title">WhisperHall 3D</h3>
+                <p class="project__problem">A quiet study space you can walk around, instead of another flat page.</p>
+                <p>
+                  Walk through a 3D reading hall, browse interactive bookshelves and pick up books together
+                  with friends, all in the browser.
+                </p>
+                <ul class="tags" aria-label="Built with">
+                  <li>Three.js</li><li>WebGL</li><li>JavaScript</li>
+                </ul>
+                <div class="project__links">
+                  <a href="https://amrit-droid-og.github.io/whisperhall-3d/" rel="noopener">Live site<span class="visually-hidden"> for WhisperHall 3D</span></a>
+                  <a href="https://github.com/Amrit-droid-og/whisperhall-3d" rel="noopener">Source code<span class="visually-hidden"> for WhisperHall 3D</span></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project" aria-labelledby="p-fixzit">
+              <div class="project__media">
+                <img
+                  src="./projects/fixzit/cover.webp"
+                  srcset="./projects/fixzit/cover-720.webp 720w, ./projects/fixzit/cover.webp 1200w"
+                  sizes="(min-width: 1000px) 600px, 100vw"
+                  alt="Fixzit home page with the headline “Turning strong ideas into working ventures.”"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="project__body">
+                <h3 id="p-fixzit" class="project__title">Fixzit</h3>
+                <p class="project__problem">A product studio for founders who have the idea but not the team.</p>
+                <p>
+                  Good ideas stall without the right mix of engineering, design and launch strategy. Fixzit
+                  scopes, builds and ships products in fixed packages, with full IP handover.
+                  <!-- TODO(amrit): say what your role at Fixzit is. -->
+                </p>
+                <ul class="tags" aria-label="Built with">
+                  <li>Product strategy</li><li>UI and UX</li><li>Web engineering</li>
+                </ul>
+                <div class="project__links">
+                  <a href="https://amrit-droid-og.github.io/Fixzit-official/" rel="noopener">Live site<span class="visually-hidden"> for Fixzit</span></a>
+                  <a href="https://github.com/Amrit-droid-og/Fixzit-official" rel="noopener">Source code<span class="visually-hidden"> for Fixzit</span></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project" aria-labelledby="p-forest">
+              <div class="project__media">
+                <!-- TODO(amrit): this scene is very dark; a brighter screenshot would show it off better. -->
+                <img
+                  src="./projects/arvr/cover.webp"
+                  srcset="./projects/arvr/cover-720.webp 720w, ./projects/arvr/cover.webp 1200w"
+                  sizes="(min-width: 1000px) 600px, 100vw"
+                  alt="Night VR Forest: a dark road lit by a single streetlight between trees"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="project__body">
+                <h3 id="p-forest" class="project__title">Night VR Forest</h3>
+                <p class="project__problem">A night walk through a forest, in VR, with no app store download.</p>
+                <p>
+                  An atmospheric road-and-forest scene that runs in desktop and mobile browsers. I built it to
+                  explore spatial storytelling and lighting in WebXR.
+                </p>
+                <ul class="tags" aria-label="Built with">
+                  <li>A-Frame</li><li>WebXR</li>
+                </ul>
+                <div class="project__links">
+                  <a href="https://amrit-droid-og.github.io/ARVR/" rel="noopener">Live site<span class="visually-hidden"> for Night VR Forest</span></a>
+                  <a href="https://github.com/Amrit-droid-og/ARVR" rel="noopener">Source code<span class="visually-hidden"> for Night VR Forest</span></a>
+                </div>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Step 6: Contact & Socials -->
-      <section id="contact" class="signature section" aria-labelledby="signature-heading">
-        <div class="container">
-          <h2 id="signature-heading" class="signature__heading">
-            Let&rsquo;s build <em>something.</em>
-          </h2>
-          <p class="signature__bio">
-            Got a cool idea, need someone who can bridge code and strategy, or just want to chat?
-            Drop me a line.
-          </p>
-          <div class="contact-links">
-            <div class="contact-item">
-              <span class="contact-label">Phone</span>
-              <a href="tel:+917008863071" class="social-link social-link--phone">
-                <span class="social-link__text">+91 7008863071</span>
-                <span class="social-link__arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div class="contact-item">
-              <span class="contact-label">Discord</span>
-              <button
-                id="discord-copy-btn"
-                type="button"
-                class="social-link social-link--button"
-                aria-label="Copy Discord username amrit_crazy_vinez"
-              >
-                <span id="discord-copy-text" class="social-link__text">amrit_crazy_vinez</span>
-                <span class="social-link__arrow" aria-hidden="true">⎘</span>
+      <section id="contact" class="section contact" aria-labelledby="contact-heading">
+        <div class="container contact__grid">
+          <div>
+            <h2 id="contact-heading" class="contact__title">Have an idea worth building?</h2>
+            <p class="contact__lead">
+              Send me the idea, a role, or just a question. Email is the quickest way to reach me.
+            </p>
+            <div class="contact__actions">
+              <a href="mailto:amritprasadpanda@gmail.com" class="btn btn--primary btn--large">Email amritprasadpanda@gmail.com</a>
+              <button type="button" class="btn btn--ghost" data-copy="amritprasadpanda@gmail.com" data-copy-label="Email address">
+                Copy email address
               </button>
             </div>
-
-            <div class="contact-item">
-              <span class="contact-label">Instagram</span>
-              <a
-                href="https://instagram.com/amritsan.cv"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-              >
-                <span class="social-link__text">amritsan.cv</span>
-                <span class="social-link__arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div class="contact-item">
-              <span class="contact-label">Instagram Alt</span>
-              <a
-                href="https://instagram.com/amrit_crazy_vinez"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-              >
-                <span class="social-link__text">amrit_crazy_vinez</span>
-                <span class="social-link__arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div class="contact-item contact-item--wide">
-              <span class="contact-label">Email</span>
-              <a href="mailto:amritprasadpanda@gmail.com" class="social-link">
-                <span class="social-link__text">amritprasadpanda@gmail.com</span>
-                <span class="social-link__arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
           </div>
+
+          <ul class="elsewhere" aria-label="Other ways to reach me">
+            <li>
+              <span class="elsewhere__label">GitHub</span>
+              <a href="https://github.com/Amrit-droid-og" rel="noopener">Amrit-droid-og</a>
+            </li>
+            <!-- TODO(amrit): add your LinkedIn profile here if you have one. -->
+            <li>
+              <span class="elsewhere__label">Instagram</span>
+              <a href="https://instagram.com/amritsan.cv" rel="noopener">amritsan.cv</a>
+            </li>
+            <li>
+              <span class="elsewhere__label">Discord</span>
+              <button type="button" class="linklike" data-copy="amrit_crazy_vinez" data-copy-label="Discord username">
+                amrit_crazy_vinez <span class="linklike__hint">(copy)</span>
+              </button>
+            </li>
+            <li>
+              <span class="elsewhere__label">Phone</span>
+              <a href="tel:+917008863071">+91 70088 63071</a>
+            </li>
+          </ul>
         </div>
+        <p class="visually-hidden" role="status" aria-live="polite" id="copy-status"></p>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <span>© <span id="footer-year">2026</span> Amrit Prasad Panda · Odisha, India</span>
-        <a
-          href="https://github.com/Amrit-droid-og"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-link sweep-link"
-        >
-          github.com/amrit-droid-og ↗
-        </a>
+        <p>© <span id="year">2026</span> Amrit Prasad Panda, Odisha, India</p>
+        <a href="#top">Back to top</a>
       </div>
     </footer>
-
-    <!-- Native HTML <dialog> for Project Inspection -->
-    <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
-      <div class="project-dialog__panel">
-        <header class="project-dialog__header">
-          <div>
-            <p id="dialog-tagline" class="project-dialog__tagline"></p>
-            <h3 id="dialog-title" class="project-dialog__title"></h3>
-          </div>
-          <button
-            id="dialog-close"
-            type="button"
-            class="project-dialog__close"
-            aria-label="Close project details"
-          >
-            ✕
-          </button>
-        </header>
-
-        <div id="dialog-body" class="project-dialog__body">
-          <div class="project-dialog__hero">
-            <img
-              id="dialog-hero-img"
-              src=""
-              alt=""
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              class="project-dialog__hero-img"
-            />
-          </div>
-          <p id="dialog-description" class="project-dialog__description"></p>
-          <div id="dialog-stack" class="project-dialog__stack" aria-label="Tech stack"></div>
-          <div id="dialog-gallery" class="project-dialog__gallery"></div>
-        </div>
-
-        <footer class="project-dialog__footer">
-          <a
-            id="dialog-source"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="dialog-btn dialog-btn--secondary"
-          >
-            Source Code ↗
-          </a>
-          <a
-            id="dialog-live"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="dialog-btn dialog-btn--primary"
-          >
-            Live Demo ↗
-          </a>
-        </footer>
-      </div>
-    </dialog>
-
-    <!-- Feature 1: Anime Japanese Character Transition -->
-    <div id="anime-transition" aria-hidden="true">
-      <span class="jp-char">起</span>
-    </div>
 
     <script type="module" src="./script.js"></script>
   </body>
