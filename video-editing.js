@@ -7,48 +7,34 @@
    - thumbnail  Image path. Put files in public/video-editing/ and reference
                 them as './video-editing/your-file.webp' (or use a full https URL).
    - videoUrl   A YouTube link (watch, youtu.be or Shorts), a Vimeo link,
+                a Google Drive share link (file must be shared "Anyone with the link"),
                 or a direct .mp4 / .webm file. Leave '' while you don't have one:
                 the card then says "Video coming soon".
    - vertical   true for 9:16 videos (Reels / Shorts / TikTok) so the player
                 opens in portrait.
 
    The first three thumbnails also peek out of the closed folder.
-   Everything below is a PLACEHOLDER: replace it before deploying.
    ════════════════════════════════════════════════════════════════════ */
 export const videoEditingProjects = [
   {
-    title: 'Founder Story: Day One',
-    tag: 'Founder Documentary',
-    thumbnail: './video-editing/thumb-1.webp',
-    videoUrl: '',
+    title: '3 Steps to Lose Body Fat',
+    tag: 'YouTube Edit · Solo Psyche',
+    thumbnail: './video-editing/solo-psyche-3-steps.webp',
+    videoUrl: 'https://youtu.be/zCEISHRAYN4',
     vertical: false,
   },
   {
-    title: '60-Second Product Launch',
-    tag: 'Short-Form / Reels',
-    thumbnail: './video-editing/thumb-2.webp',
-    videoUrl: '',
-    vertical: true,
-  },
-  {
-    title: 'Creator Vlog: Behind the Build',
-    tag: 'YouTube Edit',
-    thumbnail: './video-editing/thumb-3.webp',
-    videoUrl: '',
+    title: 'Losing Skinny Fat Isn’t Complicated',
+    tag: 'YouTube Edit · Solo Psyche',
+    thumbnail: './video-editing/solo-psyche-skinny-fat.webp',
+    videoUrl: 'https://youtu.be/oPMrkKQ5aeE',
     vertical: false,
   },
   {
-    title: 'Podcast Highlights',
-    tag: 'Short-Form / Clips',
-    thumbnail: './video-editing/thumb-4.webp',
-    videoUrl: '',
-    vertical: true,
-  },
-  {
-    title: 'Brand Motion Intro',
-    tag: 'Motion Graphics',
-    thumbnail: './video-editing/thumb-5.webp',
-    videoUrl: '',
+    title: 'Creator Talking-Head Edit',
+    tag: 'Talking-Head / Creator',
+    thumbnail: './video-editing/creator-talking-head.webp',
+    videoUrl: 'https://drive.google.com/file/d/1LQtxON_Pd3zOC6qhI_EBWwZ54STjZvKW/view?usp=sharing',
     vertical: false,
   },
 ];

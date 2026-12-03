@@ -17,6 +17,8 @@ function resolveVideo(url) {
   if (yt) return { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0` };
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vimeo) return { kind: 'iframe', src: `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1` };
+  const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
+  if (drive) return { kind: 'iframe', src: `https://drive.google.com/file/d/${drive[1]}/preview` };
   if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(url)) return { kind: 'file', src: url };
   return { kind: 'link', src: url };
 }
@@ -63,7 +65,6 @@ function createVideoModal() {
       iframe.src = video.src;
       iframe.title = item.title;
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      iframe.allowFullscreen = true;
       stage.replaceChildren(iframe);
     } else if (video.kind === 'file') {
       const el = document.createElement('video');
@@ -115,6 +116,9 @@ export function createVideoFolderCard({ lenis } = {}) {
       <h3 class="project-card__title">Video Editing</h3>
       <p class="project-card__tagline">Edits for creators and founders who are building big things</p>
       <span class="project-card__meta">Short-form · Long-form · Storytelling · Motion graphics</span>
+      <div class="project-card__links">
+        <a class="project-card__link" href="#contact">For more work, contact me ↗</a>
+      </div>
     </div>`;
   const folder = card.querySelector('.folder');
 
@@ -131,6 +135,7 @@ export function createVideoFolderCard({ lenis } = {}) {
     <div class="video-fan__backdrop"></div>
     <button type="button" class="video-fan__close" aria-label="Close video folder">✕</button>
     <p class="video-fan__hint">Pick a video. Press Esc or click outside to close.</p>
+    <a class="video-fan__more" href="#contact">For more work, contact me <span aria-hidden="true">↗</span></a>
     <ul class="video-fan__list">
       ${items
         .map(
@@ -158,6 +163,7 @@ export function createVideoFolderCard({ lenis } = {}) {
   const backdrop = fan.querySelector('.video-fan__backdrop');
   const closeBtn = fan.querySelector('.video-fan__close');
   const hint = fan.querySelector('.video-fan__hint');
+  const moreLink = fan.querySelector('.video-fan__more');
   const fanItems = [...fan.querySelectorAll('.video-fan__item')];
   const cardButtons = [...fan.querySelectorAll('.video-card')];
 
@@ -225,7 +231,7 @@ export function createVideoFolderCard({ lenis } = {}) {
         },
         0.05
       )
-      .fromTo([closeBtn, hint], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.35);
+      .fromTo([closeBtn, hint, moreLink], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.35);
   }
 
   function lockScroll(lock) {
@@ -271,6 +277,7 @@ export function createVideoFolderCard({ lenis } = {}) {
       return;
     }
     // Anything that isn't a card (backdrop, gaps, the ✕) collapses the fan.
+    // The "contact me" link also closes it, then the page scrolls to #contact.
     close();
   });
 
@@ -281,7 +288,7 @@ export function createVideoFolderCard({ lenis } = {}) {
       close();
     } else if (e.key === 'Tab') {
       // Keep keyboard focus inside the open fan.
-      const focusables = [closeBtn, ...cardButtons];
+      const focusables = [closeBtn, ...cardButtons, moreLink];
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (e.shiftKey && document.activeElement === first) {

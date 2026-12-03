@@ -2072,7 +2072,7 @@ html.video-fan-open {
 .video-fan__hint {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  top: 24px;
   z-index: 30;
   margin: 0;
   transform: translateX(-50%);
@@ -2083,6 +2083,39 @@ html.video-fan-open {
   font-size: 0.6875rem;
   white-space: nowrap;
   color: var(--text-muted);
+}
+
+.video-fan__more {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  transform: translateX(-50%);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border-hairline));
+  border-radius: 999px;
+  background: var(--bg-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent);
+  box-shadow: 0 10px 30px rgba(10, 8, 20, 0.25);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.video-fan__more:hover,
+.video-fan__more:focus-visible {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Phones: the ✕ and the stack are self-explanatory, so drop the hint */
+.video-fan.is-stacked .video-fan__hint {
+  display: none;
 }
 
 .video-fan__list {
