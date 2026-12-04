@@ -442,7 +442,7 @@ button {
   position: relative;
   overflow: hidden;
   border-top: 0;
-  padding-top: var(--space-3);
+  padding-top: 0;
   padding-bottom: 0;
   min-height: calc(100vh - 64px);
   display: flex;
@@ -536,11 +536,11 @@ button {
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
-  padding-block: var(--space-4);
+  padding-block: var(--space-6) var(--space-8);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   text-align: center;
 }
 
@@ -710,7 +710,7 @@ button {
   }
 
   .hero__container {
-    padding-block: 2.25rem 2.75rem;
+    padding-block: 1.25rem 2.75rem;
   }
 
   /* No floating pills on phones */
