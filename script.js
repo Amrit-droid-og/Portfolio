@@ -6,6 +6,23 @@ import { createVideoFolderCard } from './video-folder.js';
 // `githubUrl: ''` hides the source link (used for private repos).
 const PROJECTS = [
   {
+    id: 'mendalto',
+    status: 'Startup · live',
+    imageAlt: 'Mendalto homepage reading You have the business vision. We build the tech.',
+    title: 'Mendalto',
+    tagline: 'The technical co-founder for non-tech founders',
+    description:
+      "Technical co-founder service that turns non-technical founders' ideas into launched MVPs: architecture, design, engineering and launch.",
+    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Postgres', 'Vercel'],
+    liveUrl: 'https://mendalto.vercel.app',
+    liveLabel: 'Visit Mendalto',
+    githubUrl: '',
+    images: {
+      cover: './projects/mendalto/cover.webp',
+      gallery: [],
+    },
+  },
+  {
     id: 'linkdrop',
     status: 'Live web app · open source',
     imageAlt: 'LinkDrop landing page reading Tame the Group Chat',

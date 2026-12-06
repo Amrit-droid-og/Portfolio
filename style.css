@@ -1419,6 +1419,12 @@ button {
   color: var(--accent);
 }
 
+/* Links inside running text (hero lead, about cards): accent colour + the sweep underline */
+.inline-link {
+  color: var(--accent);
+  font-weight: 500;
+}
+
 .signature__portrait {
   margin: 0;
   max-width: 380px;
