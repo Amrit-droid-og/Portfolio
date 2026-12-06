@@ -147,6 +147,27 @@
           "position": 1,
           "item": {
             "@type": "SoftwareSourceCode",
+            "name": "ContextBridge",
+            "description": "An Android app that captures a whole Claude, ChatGPT or DeepSeek conversation and turns it into a handoff prompt, so you can continue in any other AI exactly where you left off.",
+            "codeRepository": "https://github.com/Amrit-droid-og/ContextBridge",
+            "programmingLanguage": [
+              "Kotlin"
+            ],
+            "runtimePlatform": "Android",
+            "version": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "image": "https://amrit-dev.netlify.app/projects/contextbridge/posters/card-1200x630.png",
+            "author": {
+              "@id": "https://amrit-dev.netlify.app/#person"
+            },
+            "url": "https://amrit-droid-og.github.io/ContextBridge/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareSourceCode",
             "name": "LinkDrop",
             "description": "Group plans and shared expenses on one live link: expense splitting, a real-time itinerary, RSVPs, polls and checklists.",
             "codeRepository": "https://github.com/Amrit-droid-og/LinkDrop",
@@ -162,7 +183,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "item": {
             "@type": "SoftwareSourceCode",
             "name": "CivicLens",
@@ -178,7 +199,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "item": {
             "@type": "CreativeWork",
             "name": "QuickDraft",
@@ -190,7 +211,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "item": {
             "@type": "SoftwareSourceCode",
             "name": "Android Control",
@@ -207,7 +228,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "item": {
             "@type": "Organization",
             "name": "ShikshaMitra",
@@ -221,7 +242,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "item": {
             "@id": "https://mendalto.vercel.app/#organization"
           }
@@ -386,7 +407,7 @@
           <div class="section-head">
             <h2 id="work-heading" class="section-title">Things I&rsquo;ve Built &amp; Cut</h2>
             <p class="section-meta">
-              Six things I&rsquo;ve built and founded, plus a folder of edits. Open any card to look inside.
+              Seven things I&rsquo;ve built and founded, plus a folder of edits. Open any card to look inside.
             </p>
           </div>
 
@@ -632,6 +653,18 @@
               decoding="async"
               class="project-dialog__hero-img"
             />
+            <video
+              id="dialog-hero-video"
+              class="project-dialog__hero-video"
+              width="1080"
+              height="1920"
+              muted
+              loop
+              playsinline
+              controls
+              preload="none"
+              hidden
+            ></video>
           </div>
           <p id="dialog-description" class="project-dialog__description"></p>
           <p id="dialog-status" class="project-dialog__status"></p>
@@ -658,6 +691,31 @@
           >
             Live Demo ↗
           </a>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Screenshot lightbox (featured project gallery) -->
+    <dialog id="shot-lightbox" class="project-dialog shot-lightbox" aria-labelledby="shot-lightbox-title" data-lenis-prevent>
+      <div class="project-dialog__panel">
+        <header class="project-dialog__header">
+          <div>
+            <p id="shot-lightbox-counter" class="project-dialog__tagline"></p>
+            <h3 id="shot-lightbox-title" class="project-dialog__title"></h3>
+          </div>
+          <button id="shot-lightbox-close" type="button" class="project-dialog__close" aria-label="Close screenshot">
+            ✕
+          </button>
+        </header>
+        <div class="project-dialog__body shot-lightbox__body">
+          <picture>
+            <source id="shot-lightbox-source" type="image/webp" />
+            <img id="shot-lightbox-img" class="shot-lightbox__img" alt="" width="540" height="1111" decoding="async" />
+          </picture>
+        </div>
+        <footer class="project-dialog__footer shot-lightbox__footer">
+          <button id="shot-lightbox-prev" type="button" class="dialog-btn dialog-btn--secondary">← Previous</button>
+          <button id="shot-lightbox-next" type="button" class="dialog-btn dialog-btn--secondary">Next →</button>
         </footer>
       </div>
     </dialog>

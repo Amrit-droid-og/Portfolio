@@ -4,7 +4,65 @@ import { createVideoFolderCard } from './video-folder.js';
 
 // Projects pulled from github.com/Amrit-droid-og (descriptions, stacks and links from each repo).
 // `githubUrl: ''` hides the source link (used for private repos).
+const CB = './projects/contextbridge';
 const PROJECTS = [
+  {
+    // Featured: renders full width with key points, buttons and a screenshot strip.
+    id: 'contextbridge',
+    featured: true,
+    status: 'v0.3.0 · open source',
+    imageAlt:
+      'ContextBridge poster: the app logo and the tagline "Hit the AI chat limit? Don’t start over." beside three phone screenshots of the app',
+    title: 'ContextBridge',
+    tagline: 'Hit the AI chat limit? Don’t start over.',
+    oneLiner:
+      'An Android app that captures a whole Claude, ChatGPT or DeepSeek conversation and turns it into a handoff prompt, so you can continue in any other AI exactly where you left off.',
+    description:
+      'An Android app that captures a whole Claude, ChatGPT or DeepSeek conversation and turns it into a handoff prompt, so you can continue in any other AI exactly where you left off. I designed and built it end to end: the app, the capture engine, the release pipeline, the demo video and the project page.',
+    keyPoints: [
+      ['One tap', 'a floating Capture button scrolls and reads every message for you.'],
+      ['A real handoff', 'goal, decisions, current state, next steps and exact details in one prompt.'],
+      ['No API key needed', 'let an AI app you already use write the prompt, or bring your own key.'],
+      ['Private by design', 'no servers, no account, no tracking; chats stay on the phone.'],
+    ],
+    techStack: [
+      'Kotlin',
+      'Jetpack Compose',
+      'Android AccessibilityService',
+      'Gesture-based scrolling',
+      'Paragraph-level stitching',
+      'OkHttp',
+      'EncryptedSharedPreferences',
+      'GitHub Actions CI',
+      'MIT license',
+    ],
+    overlayTech: 'Kotlin · Jetpack Compose · AccessibilityService',
+    liveUrl: 'https://amrit-droid-og.github.io/ContextBridge/',
+    liveLabel: 'View project',
+    downloadUrl: 'https://github.com/Amrit-droid-og/ContextBridge/releases/latest',
+    privacyUrl: 'https://github.com/Amrit-droid-og/ContextBridge/blob/main/PRIVACY.md',
+    githubUrl: 'https://github.com/Amrit-droid-og/ContextBridge',
+    video: { src: `${CB}/demo.mp4`, poster: `${CB}/demo-poster.jpg` },
+    images: {
+      cover: `${CB}/posters/hero-1920x1080.webp`,
+      coverFallback: `${CB}/posters/hero-1920x1080.png`,
+      // Desktop puts the poster beside a tall column of text, so a square crop fits better there.
+      coverSquare: `${CB}/posters/square-1080x1080.webp`,
+      gallery: [],
+    },
+    screenshots: [
+      ['1-setup-guide', 'Setup guide', 'Four guided steps, including turning on the floating capture button'],
+      ['2-home', 'Home', 'Show the capture button and find every saved capture'],
+      ['3-transcript', 'Transcript', 'The captured chat, with ways to make a handoff prompt'],
+      ['4-handoff', 'Handoff prompt', 'Copy or share the prompt, or open it straight in another AI'],
+      ['5-settings-byok', 'Settings', 'Optional: bring your own API key, stored encrypted on the phone'],
+    ].map(([file, caption, detail]) => ({
+      webp: `${CB}/screenshots/${file}.webp`,
+      png: `${CB}/screenshots/${file}.png`,
+      caption,
+      alt: `ContextBridge ${caption.toLowerCase()} screen. ${detail}.`,
+    })),
+  },
   {
     id: 'mendalto',
     status: 'Startup · live',
@@ -270,12 +328,30 @@ function initProjects() {
   const sourceEl = document.getElementById('dialog-source');
   const liveEl = document.getElementById('dialog-live');
   const statusEl = document.getElementById('dialog-status');
+  const heroVideoEl = document.getElementById('dialog-hero-video');
 
   if (!grid || !dialog) return;
+
+  const lightbox = initScreenshotLightbox();
 
   PROJECTS.forEach((project) => {
     const card = document.createElement('article');
     card.className = 'project-card';
+
+    if (project.featured) {
+      card.classList.add('project-card--featured');
+      card.innerHTML = featuredCardHTML(project);
+      card.querySelector('.project-card__open').addEventListener('click', () => {
+        triggerAnimeTransition(() => openProjectDialog(project));
+      });
+      card.querySelectorAll('.project-card__shot').forEach((btn) => {
+        btn.addEventListener('click', () =>
+          lightbox?.open(project.screenshots, Number(btn.dataset.index), btn)
+        );
+      });
+      grid.appendChild(card);
+      return;
+    }
 
     const techText = project.techStack.join(' · ');
     const links = [
@@ -328,6 +404,23 @@ function initProjects() {
     if (heroImgEl) {
       heroImgEl.src = project.images.cover;
       heroImgEl.alt = project.imageAlt || `${project.title} screenshot`;
+      heroImgEl.hidden = Boolean(project.video);
+    }
+    // Projects with a demo video play it in place of the cover. The file is only
+    // requested once the dialog opens (preload="none" until a src is set).
+    if (heroVideoEl) {
+      if (project.video) {
+        heroVideoEl.poster = project.video.poster;
+        if (heroVideoEl.getAttribute('src') !== project.video.src) heroVideoEl.src = project.video.src;
+        heroVideoEl.setAttribute('aria-label', `${project.title} demo video`);
+        heroVideoEl.hidden = false;
+        heroVideoEl.closest('.project-dialog__hero')?.classList.add('project-dialog__hero--video');
+        if (!prefersReducedMotion()) heroVideoEl.play().catch(() => {});
+      } else {
+        heroVideoEl.pause();
+        heroVideoEl.hidden = true;
+        heroVideoEl.closest('.project-dialog__hero')?.classList.remove('project-dialog__hero--video');
+      }
     }
     titleEl.textContent = project.title;
     taglineEl.textContent = project.tagline;
@@ -366,6 +459,7 @@ function initProjects() {
 
     if (project.liveUrl) {
       liveEl.href = project.liveUrl;
+      liveEl.textContent = `${project.liveLabel || 'Live Demo'} ↗`;
       liveEl.hidden = false;
     } else {
       liveEl.hidden = true;
@@ -378,13 +472,133 @@ function initProjects() {
     }
   }
 
-  dialog.addEventListener('close', () => lenis?.start());
+  dialog.addEventListener('close', () => {
+    heroVideoEl?.pause();
+    lenis?.start();
+  });
   closeBtn?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) {
       dialog.close();
     }
   });
+}
+
+/* Featured project card: same parts as the other cards (media button, caption,
+   links) plus key points, stack chips, action buttons and a screenshot strip. */
+function featuredCardHTML(p) {
+  const points = p.keyPoints
+    .map(([lead, text]) => `<li><strong>${lead}:</strong> ${text}</li>`)
+    .join('');
+  const chips = p.techStack.map((t) => `<span class="stack-chip">${t}</span>`).join('');
+  const shots = p.screenshots
+    .map(
+      (s, i) => `
+      <li class="project-card__shot-item">
+        <button type="button" class="project-card__shot" data-index="${i}" aria-label="Enlarge screenshot: ${s.caption}">
+          <picture>
+            <source srcset="${s.webp}" type="image/webp" />
+            <img src="${s.png}" alt="${s.alt}" width="540" height="1111" loading="lazy" decoding="async" />
+          </picture>
+        </button>
+        <span class="project-card__shot-caption">${s.caption}</span>
+      </li>`
+    )
+    .join('');
+
+  return `
+    <button type="button" class="project-card__open" aria-label="Inspect ${p.title} and watch the demo video">
+      <div class="project-card__media">
+        <picture>
+          <source media="(min-width: 1100px)" srcset="${p.images.coverSquare}" type="image/webp" />
+          <source srcset="${p.images.cover}" type="image/webp" />
+          <img
+            src="${p.images.coverFallback}"
+            alt="${p.imageAlt}"
+            width="1920"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+            class="project-card__img"
+          />
+        </picture>
+        <div class="project-card__overlay" aria-hidden="true">
+          <p class="project-card__overlay-title">${p.title}</p>
+          <p class="project-card__overlay-tech">Watch the demo · ${p.overlayTech}</p>
+        </div>
+      </div>
+    </button>
+    <div class="project-card__caption">
+      <span class="project-card__status">Featured · ${p.status}</span>
+      <h3 class="project-card__title">${p.title}</h3>
+      <p class="project-card__tagline project-card__tagline--lead">${p.tagline}</p>
+      <p class="project-card__summary">${p.oneLiner}</p>
+      <ul class="project-card__points">${points}</ul>
+      <div class="project-card__chips" aria-label="Tech stack">${chips}</div>
+      <div class="project-card__actions">
+        <a class="dialog-btn dialog-btn--primary" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">${p.liveLabel} ↗<span class="visually-hidden"> page for ${p.title}</span></a>
+        <a class="dialog-btn dialog-btn--secondary" href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer">Download APK ↗<span class="visually-hidden"> of ${p.title}, latest release</span></a>
+        <a class="dialog-btn dialog-btn--secondary" href="${p.githubUrl}" target="_blank" rel="noopener noreferrer">Source on GitHub ↗<span class="visually-hidden"> for ${p.title}</span></a>
+      </div>
+      <div class="project-card__links">
+        <a class="project-card__link" href="${p.privacyUrl}" target="_blank" rel="noopener noreferrer">Privacy policy ↗<span class="visually-hidden"> for ${p.title}</span></a>
+      </div>
+    </div>
+    <div class="project-card__gallery">
+      <p class="project-card__gallery-label" id="${p.id}-shots-label">Screenshots · tap to enlarge</p>
+      <ul class="project-card__shots" aria-labelledby="${p.id}-shots-label">${shots}</ul>
+    </div>
+  `;
+}
+
+/* Screenshot lightbox: native <dialog> (focus trap + Esc), prev/next buttons and arrow keys. */
+function initScreenshotLightbox() {
+  const box = document.getElementById('shot-lightbox');
+  if (!box) return null;
+  const img = document.getElementById('shot-lightbox-img');
+  const source = document.getElementById('shot-lightbox-source');
+  const title = document.getElementById('shot-lightbox-title');
+  const counter = document.getElementById('shot-lightbox-counter');
+  const prev = document.getElementById('shot-lightbox-prev');
+  const next = document.getElementById('shot-lightbox-next');
+  let items = [];
+  let index = 0;
+  let opener = null;
+
+  const show = (i) => {
+    index = (i + items.length) % items.length;
+    const s = items[index];
+    source.srcset = s.webp;
+    img.src = s.png;
+    img.alt = s.alt;
+    title.textContent = s.caption;
+    counter.textContent = `${index + 1} / ${items.length}`;
+  };
+
+  prev.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  document.getElementById('shot-lightbox-close').addEventListener('click', () => box.close());
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+  box.addEventListener('click', (e) => {
+    if (e.target === box) box.close();
+  });
+  box.addEventListener('close', () => {
+    lenis?.start();
+    opener?.focus();
+  });
+
+  return {
+    open(list, i, from) {
+      items = list;
+      opener = from;
+      show(i);
+      box.showModal();
+      lenis?.stop();
+    },
+  };
 }
 
 /* ─── FEATURE 1: ANIME JAPANESE CHARACTER TRANSITION ─── */

@@ -1020,6 +1020,209 @@ button {
   color: var(--text-muted);
 }
 
+/* ─── Featured project card (first in the grid, spans every column) ─── */
+.project-card--featured {
+  grid-column: 1 / -1;
+}
+
+.project-card--featured .project-card__media {
+  aspect-ratio: 16 / 9;
+}
+
+.project-card--featured picture {
+  display: contents;
+}
+
+.project-card--featured .project-card__caption {
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.project-card--featured .project-card__title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.project-card__tagline--lead {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--text-ink);
+}
+
+.project-card__summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.project-card__points {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.project-card__points li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.project-card__points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent);
+}
+
+.project-card__points strong {
+  font-weight: 600;
+  color: var(--text-ink);
+}
+
+.project-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+
+.project-card--featured .project-card__links {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Screenshot strip: scrolls sideways, snaps to each phone */
+.project-card__gallery {
+  min-width: 0;
+  padding: var(--space-2) 0 var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.project-card__gallery-label {
+  margin: 0 var(--space-3) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.project-card__shots {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 4px var(--space-3) var(--space-1);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-3);
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.project-card__shot-item {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 6px;
+  width: 132px;
+  scroll-snap-align: start;
+}
+
+.project-card__shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  cursor: zoom-in;
+  transition: border-color 200ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-card__shot:hover,
+.project-card__shot:focus-visible {
+  border-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .project-card__shot:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.project-card__shot-caption {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .project-card__shot-item {
+    width: 150px;
+  }
+}
+
+/* Desktop: poster left, details right, screenshots underneath */
+@media (min-width: 1100px) {
+  .project-card--featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  /* Poster fills the full height of the text column */
+  .project-card--featured .project-card__open,
+  .project-card--featured .project-card__media {
+    height: 100%;
+  }
+
+  .project-card--featured .project-card__media {
+    aspect-ratio: auto;
+    min-height: 420px;
+  }
+
+  .project-card--featured .project-card__caption {
+    border-top: 0;
+    border-left: 1px solid var(--border-hairline);
+    padding: var(--space-4);
+  }
+
+  .project-card--featured .project-card__gallery {
+    grid-column: 1 / -1;
+  }
+
+  .project-card__shots {
+    justify-content: space-between;
+  }
+
+  .project-card__shot-item {
+    width: calc((100% - 4 * var(--space-2)) / 5);
+    max-width: 200px;
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════════════════
    NATIVE <dialog> PROJECT MODAL
    ═══════════════════════════════════════════════════════════════════════ */
@@ -1108,6 +1311,49 @@ button {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
+}
+
+.project-dialog__hero-img[hidden],
+.project-dialog__hero-video[hidden] {
+  display: none;
+}
+
+/* Portrait demo video, centred on a dark stage */
+.project-dialog__hero--video {
+  background-color: #0f0c29;
+}
+
+.project-dialog__hero-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(68vh, 640px);
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  background-color: #0f0c29;
+}
+
+/* Screenshot lightbox reuses the project dialog shell */
+.shot-lightbox {
+  width: min(92vw, 520px);
+}
+
+.shot-lightbox__body {
+  align-items: center;
+}
+
+.shot-lightbox__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(90vh - 220px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+}
+
+.shot-lightbox__footer {
+  justify-content: space-between;
 }
 
 .project-dialog__description {
