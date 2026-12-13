@@ -2,7 +2,8 @@
    Every design uses only the colour tokens from style.css, so light and dark both follow the device. */
 
 :root {
-  --font-slogan: 'Bricolage Grotesque', system-ui, sans-serif;
+  /* SF Pro comes with Apple devices and can't be served as a web font; others get Inter. */
+  --font-slogan: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro', 'Inter', system-ui, sans-serif;
   --slogan-weight: 700;
   --line: color-mix(in srgb, var(--text-ink) 28%, transparent);
 }

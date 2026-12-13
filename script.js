@@ -825,7 +825,7 @@ function initDesignPicker() {
   if (!picker) return;
   const root = document.documentElement;
   picker.value = root.dataset.design;
-  if (!picker.value) picker.value = root.dataset.design = 'paper'; // unknown saved value
+  if (!picker.value) picker.value = root.dataset.design = 'classic'; // unknown saved value
   picker.addEventListener('change', () => {
     root.dataset.design = picker.value;
     try {
