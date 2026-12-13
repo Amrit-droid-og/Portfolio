@@ -6,7 +6,57 @@ import { createVideoFolderCard } from './video-folder.js';
 // `githubUrl: ''` hides the source link (used for private repos).
 const CB = './projects/contextbridge';
 const SS = './projects/skillshelf';
+const RL = './projects/relay';
 const PROJECTS = [
+  {
+    id: 'relay',
+    featured: true,
+    status: 'v1.0 released',
+    title: 'Relay',
+    tagline: 'Your phone and PC, working as one.',
+    oneLiner:
+      'A low-latency, end-to-end encrypted companion app that lets an Android phone and a PC share windows, input, clipboard, files and notifications. No account, works offline on your Wi-Fi.',
+    description:
+      'Relay connects an Android phone to a Linux or Windows PC over the local network. I built the whole stack myself: a Rust daemon and CLI on the PC, a Rust + egui desktop app, and an Android app with a Kotlin UI over a Rust core (JNI). Everything is end-to-end encrypted with pinned-key pairing via QR code; there is no account and no cloud server.',
+    sections: [
+      ['What it does', [
+        'Streams any PC window to the phone as 60 fps hardware-encoded H.264 over WebRTC; on KDE Plasma it captures windows directly, with no permission prompt per window',
+        'Controls the PC from the phone: touchpad mode with an on-screen pointer, tap-to-click, keyboard, and a USB/Bluetooth mouse and keyboard plugged into the phone',
+        'Shows and controls the phone’s screen from the PC’s desktop app',
+        'Clipboard sync both ways, including automatic phone→PC when you copy, with history',
+        'File transfer and file browsing in both directions',
+        'Phone notifications, battery and incoming calls on the PC; media and volume control; find my phone / find my PC; remote commands; presentation remote',
+        'Signed, automatic updates for the PC and Android apps',
+      ]],
+      ['How it’s built', [
+        'Rust workspace: daemon (relayd), CLI, desktop GUI (eframe/egui), protocol (protobuf, versioned with golden test vectors), video pipeline (GStreamer with VA-API/NVENC/QSV)',
+        'Transport: WebRTC (str0m) with TLS-pinned pairing; adaptive bitrate tuned for static desktop content; latency measured and logged per change',
+        'Android: Kotlin UI, MediaCodec low-latency decoding, Rust core over JNI, accessibility service for remote control, MediaProjection for screen sharing',
+        'Linux integration: KWin scripting + zkde_screencast Wayland protocol, uinput, MPRIS, systemd user service; Windows host cross-compiled with llvm-mingw',
+        '130+ automated tests; every feature verified on a real phone',
+      ]],
+      ['Platforms', [
+        'Android 10+',
+        'Linux (x86_64, tested on KDE Plasma 6 / Wayland)',
+        'Windows 10/11 (x86_64, beta)',
+      ]],
+    ],
+    techStack: ['Rust', 'Kotlin', 'Android', 'WebRTC', 'Linux', 'Windows'],
+    overlayTech: 'Rust · Kotlin · WebRTC',
+    liveUrl: 'https://github.com/Amrit-droid-og/relay-releases/releases/latest',
+    liveLabel: 'Download Relay',
+    githubUrl: '',
+    video: { src: `${RL}/ad.mp4`, poster: `${RL}/poster.webp`, wide: true },
+    imageAlt:
+      'Relay poster: the app’s name and artwork advertising a companion app that joins an Android phone and a PC',
+    images: {
+      poster: true,
+      cover: `${RL}/poster.webp`,
+      coverFallback: `${RL}/poster.png`,
+      gallery: [],
+    },
+    screenshots: [],
+  },
   {
     id: 'skillshelf',
     featured: true,
@@ -367,6 +417,7 @@ function initProjects() {
   const sourceEl = document.getElementById('dialog-source');
   const liveEl = document.getElementById('dialog-live');
   const statusEl = document.getElementById('dialog-status');
+  const sectionsEl = document.getElementById('dialog-sections');
   const heroVideoEl = document.getElementById('dialog-hero-video');
 
   if (!grid || !dialog) return;
@@ -379,6 +430,7 @@ function initProjects() {
 
     if (project.featured) {
       card.classList.add('project-card--featured');
+      if (project.images?.poster) card.classList.add('project-card--poster');
       card.innerHTML = featuredCardHTML(project);
       // A card with an inline ad video has no media button and no dialog.
       card.querySelector('.project-card__open')?.addEventListener('click', () => {
@@ -453,6 +505,7 @@ function initProjects() {
         heroVideoEl.poster = project.video.poster;
         if (heroVideoEl.getAttribute('src') !== project.video.src) heroVideoEl.src = project.video.src;
         heroVideoEl.setAttribute('aria-label', `${project.title} demo video`);
+        heroVideoEl.classList.toggle('project-dialog__hero-video--wide', Boolean(project.video.wide));
         heroVideoEl.hidden = false;
         heroVideoEl.closest('.project-dialog__hero')?.classList.add('project-dialog__hero--video');
         if (!prefersReducedMotion()) heroVideoEl.play().catch(() => {});
@@ -466,6 +519,15 @@ function initProjects() {
     taglineEl.textContent = project.tagline;
     descEl.textContent = project.description;
     if (statusEl) statusEl.textContent = `Status: ${project.status}`;
+    sectionsEl?.replaceChildren(
+      ...(project.sections || []).flatMap(([heading, items]) => {
+        const h = document.createElement('h4');
+        h.textContent = heading;
+        const list = document.createElement('ul');
+        list.append(...items.map((text) => Object.assign(document.createElement('li'), { textContent: text })));
+        return [h, list];
+      })
+    );
 
     stackEl.replaceChildren(
       ...project.techStack.map((tech) => {
@@ -527,7 +589,7 @@ function initProjects() {
 /* Featured project card: same parts as the other cards (media button, caption,
    links) plus key points, stack chips, action buttons and a screenshot strip. */
 function featuredCardHTML(p) {
-  const points = p.keyPoints
+  const points = (p.keyPoints || [])
     .map(([lead, text]) => `<li><strong>${lead}:</strong> ${text}</li>`)
     .join('');
   const chips = p.techStack.map((t) => `<span class="stack-chip">${t}</span>`).join('');
@@ -556,13 +618,13 @@ function featuredCardHTML(p) {
     <button type="button" class="project-card__open" aria-label="Inspect ${p.title} and watch the demo video">
       <div class="project-card__media">
         <picture>
-          <source media="(min-width: 1100px)" srcset="${p.images.coverSquare}" type="image/webp" />
+          ${p.images.coverSquare ? `<source media="(min-width: 1100px)" srcset="${p.images.coverSquare}" type="image/webp" />` : ''}
           <source srcset="${p.images.cover}" type="image/webp" />
           <img
             src="${p.images.coverFallback}"
             alt="${p.imageAlt}"
-            width="1920"
-            height="1080"
+            width="${p.images.poster ? 1080 : 1920}"
+            height="${p.images.poster ? 1350 : 1080}"
             loading="lazy"
             decoding="async"
             class="project-card__img"
@@ -576,13 +638,13 @@ function featuredCardHTML(p) {
     </button>`;
 
   const button = (href, style, label, hidden) =>
-    `<a class="dialog-btn dialog-btn--${style}" href="${href}" target="_blank" rel="noopener noreferrer">${label} ↗<span class="visually-hidden"> ${hidden}</span></a>`;
+    href && `<a class="dialog-btn dialog-btn--${style}" href="${href}" target="_blank" rel="noopener noreferrer">${label} ↗<span class="visually-hidden"> ${hidden}</span></a>`;
   const actions = p.ad
     ? button(p.githubUrl, 'primary', 'View on GitHub', `for ${p.title}`) +
       button(p.liveUrl, 'secondary', 'Visit website', `for ${p.title}`)
     : button(p.liveUrl, 'primary', p.liveLabel, `page for ${p.title}`) +
-      button(p.downloadUrl, 'secondary', 'Download APK', `of ${p.title}, latest release`) +
-      button(p.githubUrl, 'secondary', 'Source on GitHub', `for ${p.title}`);
+      (button(p.downloadUrl, 'secondary', 'Download APK', `of ${p.title}, latest release`) || '') +
+      (button(p.githubUrl, 'secondary', 'Source on GitHub', `for ${p.title}`) || '');
 
   return `
     ${media}
@@ -591,17 +653,17 @@ function featuredCardHTML(p) {
       <h3 class="project-card__title">${p.icon ? `<img class="project-card__icon" src="${p.icon}" alt="${p.title} icon" width="48" height="48" /> ` : ''}${p.title}</h3>
       <p class="project-card__tagline project-card__tagline--lead">${p.tagline}</p>
       <p class="project-card__summary">${p.oneLiner}</p>
-      <ul class="project-card__points">${points}</ul>
+      ${points ? `<ul class="project-card__points">${points}</ul>` : ''}
       <div class="project-card__chips" aria-label="Tech stack">${chips}</div>
       <div class="project-card__actions">${actions}</div>
       ${p.privacyUrl ? `<div class="project-card__links">
         <a class="project-card__link" href="${p.privacyUrl}" target="_blank" rel="noopener noreferrer">Privacy policy ↗<span class="visually-hidden"> for ${p.title}</span></a>
       </div>` : ''}
     </div>
-    <div class="project-card__gallery">
+    ${shots ? `<div class="project-card__gallery">
       <p class="project-card__gallery-label" id="${p.id}-shots-label">${p.galleryLabel || 'Screenshots · tap to enlarge'}</p>
       <ul class="project-card__shots" aria-labelledby="${p.id}-shots-label">${shots}</ul>
-    </div>
+    </div>` : ''}
   `;
 }
 

@@ -1376,6 +1376,27 @@ button {
   justify-content: space-between;
 }
 
+.project-dialog__hero-video--wide {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.project-dialog__sections {
+  color: var(--text-muted);
+}
+
+.project-dialog__sections h4 {
+  margin: var(--space-3) 0 var(--space-2);
+  color: inherit;
+}
+
+.project-dialog__sections ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
 .project-dialog__description {
   margin: 0;
   font-size: 1rem;
@@ -2614,5 +2635,22 @@ html.video-fan-open {
   .video-card__inner,
   .video-card__play {
     transition: none !important;
+  }
+}
+
+/* Featured card with a portrait poster: show all of it instead of cropping. */
+.project-card--featured.project-card--poster .project-card__media {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  min-height: 0;
+}
+
+@media (min-width: 1100px) {
+  .project-card--featured.project-card--poster {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .project-card--poster .project-card__caption {
+    justify-content: center;
   }
 }
