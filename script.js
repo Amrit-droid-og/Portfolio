@@ -118,7 +118,7 @@ const PROJECTS = [
   },
   {
     id: 'linkdrop',
-    status: 'Live web app · open source',
+    status: 'Live web app',
     imageAlt: 'LinkDrop landing page reading Tame the Group Chat',
     title: 'LinkDrop',
     tagline: 'Group plans and shared expenses on one live link',
@@ -126,7 +126,7 @@ const PROJECTS = [
       'Group chats are great for talking and terrible for planning. LinkDrop turns one shared link into a live board for the whole group: automatic expense splitting that works out who owes whom, a real-time itinerary, RSVPs, polls and checklists. No downloads, no mandatory sign-up.',
     techStack: ['React', 'Firebase Firestore', 'Tailwind CSS', 'Vite'],
     liveUrl: 'https://linkdrop.web.app',
-    githubUrl: 'https://github.com/Amrit-droid-og/LinkDrop',
+    githubUrl: '',
     images: {
       cover: './projects/linkdrop/cover.webp',
       gallery: ['./projects/linkdrop/gallery-1.webp', './projects/linkdrop/gallery-2.webp'],
@@ -204,13 +204,16 @@ const KATAKANA_CHARS = ['ア', 'カ', 'サ', 'タ', 'ナ'];
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// The loader, headline scramble and page transition belong to the classic design only.
+const isClassic = () => document.documentElement.dataset.design === 'classic';
+
 /* ─── STEP 3: CINEMATIC LOADER ─── */
 function runLoader() {
   const loader = document.getElementById('loader');
   const bar = document.getElementById('loader-progress');
   if (!loader || !bar) return Promise.resolve();
 
-  if (prefersReducedMotion()) {
+  if (prefersReducedMotion() || !isClassic()) {
     bar.style.transform = 'scaleX(1)';
     loader.classList.add('is-hidden');
     loader.setAttribute('aria-hidden', 'true');
@@ -268,7 +271,7 @@ function runHeroScramble() {
   const ranges = highlightRanges(targetText);
   const rangeOf = (i) => ranges.findIndex(([a, b]) => i >= a && i < b);
 
-  if (prefersReducedMotion()) {
+  if (prefersReducedMotion() || !isClassic()) {
     renderFinalHeadline(heading, targetText);
     return;
   }
@@ -657,7 +660,7 @@ let isTransitioning = false;
 
 function triggerAnimeTransition(onPeak) {
   const overlay = document.getElementById('anime-transition');
-  if (!overlay || prefersReducedMotion()) {
+  if (!overlay || prefersReducedMotion() || !isClassic()) {
     onPeak();
     return;
   }
@@ -816,6 +819,24 @@ function initMobileMenu() {
   });
 }
 
+/* ─── DESIGN PICKER (styles in designs.css) ─── */
+function initDesignPicker() {
+  const picker = document.getElementById('design-picker');
+  if (!picker) return;
+  const root = document.documentElement;
+  picker.value = root.dataset.design;
+  if (!picker.value) picker.value = root.dataset.design = 'paper'; // unknown saved value
+  picker.addEventListener('change', () => {
+    root.dataset.design = picker.value;
+    try {
+      localStorage.setItem('design', picker.value);
+    } catch {
+      // Storage blocked: the choice lasts until reload.
+    }
+    window.dispatchEvent(new Event('resize')); // page height changed; refresh cached bounds
+  });
+}
+
 /* ─── TASK 3: DISCORD ID CLIPBOARD COPY ─── */
 function initDiscordCopy() {
   const btn = document.getElementById('discord-copy-btn');
@@ -857,6 +878,7 @@ const lenis = initSmoothScroll();
 initScrollObject();
 initProfileHud();
 document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+initDesignPicker();
 initProjects();
 initImageReveals();
 initScrollProgress();

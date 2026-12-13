@@ -189,7 +189,6 @@
             "@type": "SoftwareSourceCode",
             "name": "LinkDrop",
             "description": "Group plans and shared expenses on one live link: expense splitting, a real-time itinerary, RSVPs, polls and checklists.",
-            "codeRepository": "https://github.com/Amrit-droid-og/LinkDrop",
             "programmingLanguage": [
               "JavaScript",
               "React"
@@ -275,10 +274,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Pixelify+Sans:wght@400;600&family=Playfair+Display:wght@400;800&family=Space+Grotesk:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./designs.css" />
+    <!-- Apply the saved design before first paint -->
+    <script>
+      try { document.documentElement.dataset.design = localStorage.getItem('design') || 'paper'; }
+      catch { document.documentElement.dataset.design = 'paper'; }
+    </script>
   </head>
   <body>
     <!-- Feature 4: Scroll Progress Bar -->
@@ -298,6 +303,15 @@
     <header class="site-header">
       <div class="container site-header__inner">
         <a href="#top" class="site-brand">Amrit Prasad Panda</a>
+        <select id="design-picker" class="design-picker" aria-label="Site design">
+          <option value="paper">Paper</option>
+          <option value="minimal">Minimal</option>
+          <option value="pixel">Pixel</option>
+          <option value="blueprint">Blueprint</option>
+          <option value="newspaper">Newspaper</option>
+          <option value="brutalist">Brutalist</option>
+          <option value="classic">Classic</option>
+        </select>
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="#work" class="site-nav__link sweep-link">Work</a>
           <a href="#about" class="site-nav__link sweep-link">About</a>

@@ -1,0 +1,459 @@
+/* Switchable designs. <html data-design="…"> picks one; "classic" is style.css as it is.
+   Every design uses only the colour tokens from style.css, so light and dark both follow the device. */
+
+:root {
+  --font-slogan: 'Bricolage Grotesque', system-ui, sans-serif;
+  --slogan-weight: 700;
+  --line: color-mix(in srgb, var(--text-ink) 28%, transparent);
+}
+
+/* The new headline type */
+.hero__slogan {
+  font-family: var(--font-slogan);
+  font-weight: var(--slogan-weight);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero__title .highlight {
+  font-style: normal;
+}
+
+/* ─── Header picker ─── */
+.design-picker {
+  margin-left: auto;
+  min-height: 36px;
+  max-width: 130px;
+  padding: 0 8px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.design-picker + .site-nav {
+  margin-left: var(--space-2);
+}
+
+.site-brand {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .site-brand {
+    font-size: 1rem;
+  }
+
+  .design-picker {
+    max-width: 104px;
+  }
+}
+
+/* Smallest phones: the wide display fonts need the room */
+@media (max-width: 359px) {
+  .site-header__inner {
+    gap: var(--space-1);
+  }
+
+  .site-brand {
+    font-size: 0.8125rem;
+  }
+
+  .design-picker {
+    max-width: 84px;
+    padding: 0 4px;
+  }
+}
+
+/* ─── Shared by every design except classic: drop the decorative effects ─── */
+html:not([data-design='classic']) :is(.hero__floating-bg, .loader, #anime-transition, .scroll-object) {
+  display: none;
+}
+
+html:not([data-design='classic']) .hero {
+  background: none;
+  min-height: auto;
+}
+
+html:not([data-design='classic']) .status-badge .dot {
+  animation: none;
+}
+
+/* ═══ PAPER: ruled notebook, stacked sheets, tape, marker ═══ */
+[data-design='paper'] {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-slogan: 'Fraunces', Georgia, serif;
+  --slogan-weight: 600;
+}
+
+[data-design='paper'] body {
+  background-image: repeating-linear-gradient(transparent 0 31px, var(--border-hairline) 31px 32px);
+}
+
+[data-design='paper'] body::before {
+  opacity: 0.11;
+}
+
+[data-design='paper'] .hero__name {
+  font-family: 'Caveat', cursive;
+  font-size: 1.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-ink);
+}
+
+[data-design='paper'] .hero__title .highlight {
+  background: linear-gradient(transparent 76%, color-mix(in srgb, var(--accent) 24%, transparent) 76% 92%, transparent 92%);
+}
+
+[data-design='paper'] :is(.project-card, .pillar-card, .portrait-frame, .status-badge) {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 -1px var(--bg-surface), 4px 4px 0 0 var(--line), 8px 8px 0 -1px var(--bg-surface), 8px 8px 0 0 var(--border-hairline);
+}
+
+[data-design='paper'] .pillars-grid {
+  border: 0;
+  gap: var(--space-4);
+}
+
+/* A strip of tape on each sheet */
+[data-design='paper'] :is(.project-card, .pillar-card) {
+  position: relative;
+}
+
+[data-design='paper'] :is(.project-card, .pillar-card)::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: 84px;
+  height: 14px;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+[data-design='paper'] :is(.marquee, .section) {
+  border-color: var(--line);
+  border-top-style: dashed;
+}
+
+[data-design='paper'] :is(.hero-btn, .dialog-btn) {
+  border-radius: 3px 9px 4px 8px;
+}
+
+[data-design='paper'] .hero-btn--secondary {
+  border-color: var(--line);
+  background: var(--bg-surface);
+}
+
+/* ═══ MINIMAL: one sans, no boxes, lots of air ═══ */
+[data-design='minimal'] {
+  --font-display: 'Instrument Sans', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'Instrument Sans', system-ui, sans-serif;
+  --font-slogan: 'Instrument Sans', system-ui, sans-serif;
+  --slogan-weight: 500;
+}
+
+[data-design='minimal'] body::before,
+[data-design='minimal'] .marquee {
+  display: none;
+}
+
+[data-design='minimal'] :is(.site-header, .section, .site-footer) {
+  border-color: transparent;
+}
+
+[data-design='minimal'] .hero__container {
+  align-items: flex-start;
+  text-align: left;
+  padding-block: clamp(3rem, 12vh, 8rem) var(--space-6);
+}
+
+[data-design='minimal'] :is(.hero__title, .hero__lead, .founder-roles) {
+  margin-inline: 0;
+}
+
+[data-design='minimal'] .hero__actions {
+  justify-content: flex-start;
+}
+
+[data-design='minimal'] .status-badge {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+}
+
+[data-design='minimal'] :is(.project-card, .pillar-card) {
+  border: 0;
+  border-top: 1px solid var(--text-ink);
+  background: transparent;
+}
+
+[data-design='minimal'] :is(.project-card__caption, .pillar-card) {
+  padding-inline: 0;
+  border-left: 0;
+}
+
+[data-design='minimal'] .project-card__gallery-label {
+  margin-left: 0;
+}
+
+[data-design='minimal'] .project-card__shots {
+  padding-inline: 0;
+  scroll-padding-inline: 0;
+}
+
+[data-design='minimal'] .pillars-grid {
+  border: 0;
+  gap: var(--space-6);
+}
+
+[data-design='minimal'] .portrait-frame {
+  padding: 0;
+  border: 0;
+}
+
+/* ═══ PIXEL: square corners, chunky frames, stepped shadows ═══ */
+[data-design='pixel'] {
+  --font-display: 'Pixelify Sans', ui-monospace, monospace;
+  --font-slogan: 'Pixelify Sans', ui-monospace, monospace;
+  --font-body: 'JetBrains Mono', ui-monospace, monospace;
+  --slogan-weight: 600;
+}
+
+[data-design='pixel'] body {
+  background-image: conic-gradient(var(--border-hairline) 25%, transparent 0 50%, var(--border-hairline) 0 75%, transparent 0);
+  background-size: 8px 8px;
+}
+
+[data-design='pixel'] body::before {
+  display: none;
+}
+
+[data-design='pixel'] .hero__slogan {
+  letter-spacing: 0;
+}
+
+[data-design='pixel'] :is(.hero__lead, .founder-roles) {
+  font-size: 0.875rem;
+}
+
+[data-design='pixel'] :is(.project-card, .pillar-card, .portrait-frame, .status-badge, .project-dialog, .design-picker) {
+  border: 3px solid var(--text-ink);
+  border-radius: 0;
+}
+
+[data-design='pixel'] :is(.project-card, .pillar-card, .portrait-frame) {
+  background-color: var(--bg-surface);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+
+[data-design='pixel'] .pillars-grid {
+  border: 0;
+  gap: var(--space-4);
+}
+
+[data-design='pixel'] :is(.hero-btn, .dialog-btn) {
+  border: 3px solid var(--text-ink);
+  box-shadow: 4px 4px 0 var(--text-ink);
+}
+
+[data-design='pixel'] :is(.hero-btn, .dialog-btn):active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+[data-design='pixel'] :is(.project-card__shot, .stack-chip, .status-badge .dot) {
+  border-radius: 0;
+}
+
+[data-design='pixel'] :is(.marquee, .section, .site-header, .site-footer) {
+  border-width: 3px;
+  border-color: var(--text-ink);
+}
+
+/* ═══ BLUEPRINT: drafting grid, dashed construction lines ═══ */
+[data-design='blueprint'] {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-slogan: 'Space Grotesk', system-ui, sans-serif;
+  --slogan-weight: 500;
+}
+
+[data-design='blueprint'] body {
+  --grid: color-mix(in srgb, var(--accent) 13%, transparent);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-design='blueprint'] body::before {
+  display: none;
+}
+
+[data-design='blueprint'] :is(.project-card, .pillar-card, .portrait-frame, .status-badge) {
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background-color: var(--bg-surface);
+  outline: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 5px;
+}
+
+[data-design='blueprint'] .pillars-grid {
+  border: 0;
+  gap: var(--space-4);
+}
+
+[data-design='blueprint'] :is(.marquee, .section, .site-header, .site-footer) {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+[data-design='blueprint'] .hero__title .highlight {
+  border-bottom: 2px dashed var(--accent);
+}
+
+[data-design='blueprint'] :is(.hero-btn, .dialog-btn) {
+  border: 1px solid var(--accent);
+}
+
+/* ═══ NEWSPAPER: serif columns, double rules, drop cap ═══ */
+[data-design='newspaper'] {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-slogan: 'Playfair Display', Georgia, serif;
+  --font-body: 'Newsreader', Georgia, serif;
+  --slogan-weight: 800;
+}
+
+[data-design='newspaper'] :is(.site-header, .marquee) {
+  border-bottom: 4px double var(--text-ink);
+}
+
+[data-design='newspaper'] .section {
+  border-top: 4px double var(--text-ink);
+}
+
+[data-design='newspaper'] .hero__name {
+  padding-block: 6px;
+  border-block: 1px solid var(--text-ink);
+}
+
+[data-design='newspaper'] .hero__lead {
+  text-align: justify;
+  hyphens: auto;
+  font-size: 1.1875rem;
+}
+
+@media (max-width: 640px) {
+  [data-design='newspaper'] .hero__lead {
+    text-align: left;
+  }
+}
+
+[data-design='newspaper'] .hero__lead::first-letter {
+  float: left;
+  padding: 4px 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 3.6em;
+  line-height: 0.8;
+  color: var(--accent);
+}
+
+[data-design='newspaper'] :is(.project-card, .pillar-card) {
+  border: 0;
+  border-top: 3px solid var(--text-ink);
+  border-bottom: 1px solid var(--text-ink);
+  background: var(--bg-surface);
+}
+
+[data-design='newspaper'] .pillars-grid {
+  border: 0;
+  gap: var(--space-4);
+}
+
+[data-design='newspaper'] .status-badge {
+  border: 1px solid var(--text-ink);
+  border-radius: 0;
+}
+
+/* ═══ BRUTALIST: heavy type, thick rules, flat blocks ═══ */
+[data-design='brutalist'] {
+  --font-display: 'Archivo Black', Impact, sans-serif;
+  --font-slogan: 'Archivo Black', Impact, sans-serif;
+  --slogan-weight: 400;
+}
+
+[data-design='brutalist'] body::before {
+  display: none;
+}
+
+[data-design='brutalist'] .hero__slogan {
+  text-transform: uppercase;
+  font-size: 0.72em;
+}
+
+[data-design='brutalist'] .hero__title .highlight {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding-inline: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[data-design='brutalist'] :is(.section-title, .signature__heading, .project-card__title, .pillar-card__title) {
+  text-transform: uppercase;
+}
+
+[data-design='brutalist'] :is(.section-title, .signature__heading) {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+[data-design='brutalist'] :is(.project-card, .pillar-card, .portrait-frame, .status-badge, .hero-btn, .dialog-btn, .design-picker) {
+  border: 4px solid var(--text-ink);
+  border-radius: 0;
+}
+
+[data-design='brutalist'] .pillars-grid {
+  border: 0;
+  gap: var(--space-3);
+}
+
+[data-design='brutalist'] :is(.section, .site-header, .site-footer) {
+  border-width: 4px;
+  border-color: var(--text-ink);
+}
+
+[data-design='brutalist'] .marquee {
+  border: 0;
+  background: var(--text-ink);
+}
+
+[data-design='brutalist'] .marquee__item {
+  color: var(--bg-canvas);
+}
+
+[data-design='brutalist'] .project-card--featured .project-card__title {
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+/* Closed photo callouts can sit a pixel past a phone screen */
+#about {
+  overflow-x: clip;
+}
+
+/* The wider fonts would break the email address mid-word */
+html:not([data-design='classic']) .social-link[href^='mailto:'] {
+  font-size: clamp(0.9375rem, 4vw, 1.75rem);
+}
+
+@media (min-width: 768px) {
+  html:not([data-design='classic']) .social-link[href^='mailto:'] {
+    font-size: clamp(1.125rem, 1.8vw, 1.75rem);
+  }
+}
