@@ -5,7 +5,43 @@ import { createVideoFolderCard } from './video-folder.js';
 // Projects pulled from github.com/Amrit-droid-og (descriptions, stacks and links from each repo).
 // `githubUrl: ''` hides the source link (used for private repos).
 const CB = './projects/contextbridge';
+const SS = './projects/skillshelf';
 const PROJECTS = [
+  {
+    id: 'skillshelf',
+    featured: true,
+    status: 'v3.1 · free, ₹29 one-time Premium',
+    title: 'SkillShelf',
+    icon: `${SS}/icon.png`,
+    tagline: 'Give any AI a new skill. Tap. Type. Fire.',
+    oneLiner:
+      'One of my finest creations. I built this Android app to keep your AI “skills” in one library and fire them, with your task, into any AI app.',
+    keyPoints: [
+      ['Import from GitHub', 'one skill, or a whole repo at once.'],
+      ['AI skill maker', 'describe the skill you need and it drafts it, using your own Claude API key.'],
+      ['Self-updating', 'new versions arrive from GitHub releases.'],
+      ['Free', 'with a one-time ₹29 Premium, no subscription.'],
+    ],
+    techStack: ['Kotlin', 'Jetpack Compose'],
+    liveUrl: 'https://amrit-droid-og.github.io/SkillShelf/',
+    githubUrl: 'https://github.com/Amrit-droid-og/SkillShelf',
+    ad: { src: `${SS}/ad.mp4`, poster: `${SS}/ad-poster.jpg` },
+    galleryLabel: 'See it in action · tap to enlarge',
+    screenshots: [
+      ['demo.gif', 'Demo', 'Animation of typing a task on the Fire screen', 533, 'demo-still.png'],
+      ['library.png', 'Library', 'SkillShelf library listing skills with a lightning button on each', 640],
+      ['import.png', 'GitHub import', 'Twenty skills found in a GitHub repository, ticked for import', 640],
+      ['fire.png', 'Fire', 'Preview of the prompt built from a task and a summarization skill', 640],
+      ['offer.png', 'Premium', 'Table comparing Free and Premium, ₹29 once with no subscription', 764],
+    ].map(([file, caption, alt, height, still]) => ({
+      png: `${SS}/${file}`,
+      still: still && `${SS}/${still}`,
+      caption,
+      alt,
+      width: file === 'demo.gif' ? 300 : 360,
+      height,
+    })),
+  },
   {
     // Featured: renders full width with key points, buttons and a screenshot strip.
     id: 'contextbridge',
@@ -341,7 +377,8 @@ function initProjects() {
     if (project.featured) {
       card.classList.add('project-card--featured');
       card.innerHTML = featuredCardHTML(project);
-      card.querySelector('.project-card__open').addEventListener('click', () => {
+      // A card with an inline ad video has no media button and no dialog.
+      card.querySelector('.project-card__open')?.addEventListener('click', () => {
         triggerAnimeTransition(() => openProjectDialog(project));
       });
       card.querySelectorAll('.project-card__shot').forEach((btn) => {
@@ -497,8 +534,9 @@ function featuredCardHTML(p) {
       <li class="project-card__shot-item">
         <button type="button" class="project-card__shot" data-index="${i}" aria-label="Enlarge screenshot: ${s.caption}">
           <picture>
-            <source srcset="${s.webp}" type="image/webp" />
-            <img src="${s.png}" alt="${s.alt}" width="540" height="1111" loading="lazy" decoding="async" />
+            ${s.webp ? `<source srcset="${s.webp}" type="image/webp" />` : ''}
+            ${s.still ? `<source media="(prefers-reduced-motion: reduce)" srcset="${s.still}" />` : ''}
+            <img src="${s.png}" alt="${s.alt}" width="${s.width || 540}" height="${s.height || 1111}" loading="lazy" decoding="async" />
           </picture>
         </button>
         <span class="project-card__shot-caption">${s.caption}</span>
@@ -506,7 +544,12 @@ function featuredCardHTML(p) {
     )
     .join('');
 
-  return `
+  const media = p.ad
+    ? `
+    <div class="project-card__ad">
+      <video controls playsinline preload="none" poster="${p.ad.poster}" src="${p.ad.src}" aria-label="${p.title} ad video"></video>
+    </div>`
+    : `
     <button type="button" class="project-card__open" aria-label="Inspect ${p.title} and watch the demo video">
       <div class="project-card__media">
         <picture>
@@ -527,25 +570,33 @@ function featuredCardHTML(p) {
           <p class="project-card__overlay-tech">Watch the demo · ${p.overlayTech}</p>
         </div>
       </div>
-    </button>
+    </button>`;
+
+  const button = (href, style, label, hidden) =>
+    `<a class="dialog-btn dialog-btn--${style}" href="${href}" target="_blank" rel="noopener noreferrer">${label} ↗<span class="visually-hidden"> ${hidden}</span></a>`;
+  const actions = p.ad
+    ? button(p.githubUrl, 'primary', 'View on GitHub', `for ${p.title}`) +
+      button(p.liveUrl, 'secondary', 'Visit website', `for ${p.title}`)
+    : button(p.liveUrl, 'primary', p.liveLabel, `page for ${p.title}`) +
+      button(p.downloadUrl, 'secondary', 'Download APK', `of ${p.title}, latest release`) +
+      button(p.githubUrl, 'secondary', 'Source on GitHub', `for ${p.title}`);
+
+  return `
+    ${media}
     <div class="project-card__caption">
       <span class="project-card__status">Featured · ${p.status}</span>
-      <h3 class="project-card__title">${p.title}</h3>
+      <h3 class="project-card__title">${p.icon ? `<img class="project-card__icon" src="${p.icon}" alt="${p.title} icon" width="48" height="48" /> ` : ''}${p.title}</h3>
       <p class="project-card__tagline project-card__tagline--lead">${p.tagline}</p>
       <p class="project-card__summary">${p.oneLiner}</p>
       <ul class="project-card__points">${points}</ul>
       <div class="project-card__chips" aria-label="Tech stack">${chips}</div>
-      <div class="project-card__actions">
-        <a class="dialog-btn dialog-btn--primary" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">${p.liveLabel} ↗<span class="visually-hidden"> page for ${p.title}</span></a>
-        <a class="dialog-btn dialog-btn--secondary" href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer">Download APK ↗<span class="visually-hidden"> of ${p.title}, latest release</span></a>
-        <a class="dialog-btn dialog-btn--secondary" href="${p.githubUrl}" target="_blank" rel="noopener noreferrer">Source on GitHub ↗<span class="visually-hidden"> for ${p.title}</span></a>
-      </div>
-      <div class="project-card__links">
+      <div class="project-card__actions">${actions}</div>
+      ${p.privacyUrl ? `<div class="project-card__links">
         <a class="project-card__link" href="${p.privacyUrl}" target="_blank" rel="noopener noreferrer">Privacy policy ↗<span class="visually-hidden"> for ${p.title}</span></a>
-      </div>
+      </div>` : ''}
     </div>
     <div class="project-card__gallery">
-      <p class="project-card__gallery-label" id="${p.id}-shots-label">Screenshots · tap to enlarge</p>
+      <p class="project-card__gallery-label" id="${p.id}-shots-label">${p.galleryLabel || 'Screenshots · tap to enlarge'}</p>
       <ul class="project-card__shots" aria-labelledby="${p.id}-shots-label">${shots}</ul>
     </div>
   `;
@@ -568,7 +619,7 @@ function initScreenshotLightbox() {
   const show = (i) => {
     index = (i + items.length) % items.length;
     const s = items[index];
-    source.srcset = s.webp;
+    source.srcset = s.webp || ''; // empty srcset: the browser skips the source
     img.src = s.png;
     img.alt = s.alt;
     title.textContent = s.caption;

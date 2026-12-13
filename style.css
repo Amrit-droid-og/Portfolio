@@ -1105,6 +1105,26 @@ button {
   padding-top: 0;
 }
 
+/* Inline ad video (9:16), in place of the poster */
+.project-card__ad {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-canvas);
+}
+
+.project-card__ad video {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 9 / 16;
+}
+
+.project-card__icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
 /* Screenshot strip: scrolls sideways, snaps to each phone */
 .project-card__gallery {
   min-width: 0;
